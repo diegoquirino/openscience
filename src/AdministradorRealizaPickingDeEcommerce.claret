@@ -10,7 +10,7 @@ system "Bazooca", {
 		preCondition "Usuario Administrador esta logado no sistema."
 
 		basicFlow {
-			step 1, Administrador, 	"clica na opcao 'Central de Operacoes' no menu da tela principal", af[11]
+			step 1, Administrador, 	"clica na opcao 'Central de Operacoes' no menu da tela principal"
 			step 2, system, 		"exibe Dashboard do sistema"
 			step 3, Administrador, 	"clica em contador 'Geradas' na secao de 'Coletas'", af:[1,2,3,4]
 			step 4, system, 		"abre uma tela com as listas das 'Coletas'"
@@ -60,10 +60,6 @@ system "Bazooca", {
 
 		alternative 10, "Filtra coletas da lista", {
 			step 1, Administrador, "filtra as coletas por algum campo", bfs:4
-		}
-
-		alternative 11, "Clica em tab 'Picking' de menu principal", {
-			
 		}
 
 		postCondition "A ocorrencia esta registrada e nota esta com status de ocorrencia registrada"
