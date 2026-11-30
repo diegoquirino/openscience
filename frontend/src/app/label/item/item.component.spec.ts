@@ -419,6 +419,13 @@ describe('LabelItemComponent', () => {
     expect(root.querySelector('.precedence .order')?.textContent).toBe(
       'Flag > Remove > Merge > Split > Create > Update > Reassign > Keep',
     );
+
+    const afterNote = root.querySelector('[data-testid="panel-operation"] .after-note');
+    expect(afterNote?.getAttribute('role')).toBe('note');
+    expect(afterNote?.textContent?.replace(/\s+/g, ' ').trim()).toContain('regenerate-all');
+    expect(afterNote?.textContent?.replace(/\s+/g, ' ').trim()).toContain('substitute for that After view');
+    expect(root.querySelector('[data-testid="panel-change"] .columns[appsyncscroll]')).not.toBeNull();
+    expect(root.querySelector('[data-testid="panel-tests"] .columns[appsyncscroll]')).not.toBeNull();
   });
 
   it('restores unsaved choices over the stored draft', async () => {    const fixture = create({

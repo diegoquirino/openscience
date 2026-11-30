@@ -39,6 +39,7 @@ import {
 import { ItemClock } from './item-clock';
 import { ItemProgressComponent } from './item-progress.component';
 import { buildItemLayout, buildSuiteLayout } from './item-layout';
+import { SyncScrollDirective } from './sync-scroll.directive';
 import { UseCaseDialogComponent, UseCaseDialogData } from './usecase-dialog.component';
 
 export const COMMENT_MAX_LENGTH = 1000;
@@ -78,6 +79,7 @@ export function unsavedKey(taskId: number, position: number): string {
     MatRadioModule,
     RouterLink,
     ItemProgressComponent,
+    SyncScrollDirective,
   ],
   providers: [ItemClock],
   templateUrl: './item.component.html',

@@ -42,7 +42,7 @@
               @if (view.identical) {
                 <p class="no-difference" role="note" i18n="@@item.noDifference">No text difference in this part</p>
               }
-              <div class="columns">
+              <div class="columns" appSyncScroll>
                 @for (column of view.columns; track column.side) {
                   <section class="column" [attr.data-side]="column.side">
                     <div class="block">
@@ -156,7 +156,7 @@
                   No text difference in this suite
                 </p>
               }
-              <div class="columns">
+              <div class="columns" appSyncScroll>
                 @for (column of suite.columns; track column.side) {
                   <section class="column" [attr.data-side]="column.side">
                     <div class="block">
@@ -230,6 +230,9 @@
           </mat-expansion-panel-header>
           <fieldset class="question operation">
             <legend>{{ operationText }} <span class="required" aria-hidden="true">*</span></legend>
+            <p class="after-note" role="note" i18n="@@item.operation.afterNote">
+              The After column shows a partial result as if a regenerate-all strategy (rebuild everything from scratch) had been applied. The maintenance operation you choose is the ideal maintenance scenario you see for this edit, and therefore a substitute for that After view.
+            </p>
             <mat-radio-group
               name="operation"
               [value]="operation()"
