@@ -152,37 +152,67 @@ public class ClaretParser {
         return uc;
     }
 
+    // A step starts a line; its quoted text may span several physical lines
+    // (closed on a later line); the extras (af/ef/bs) stay on the closing line.
+    // Casos:
+    // step 1 emailUser "launches the login screen"
+    // step 3 emailUser "fills out the fields and click on the submit button" af[1]
+    // step 4 system "displays a successful message" ef[1,2]
+    // step 1 emailUser "selects a suggested user name, types password and click on the submit button" bs 4
+    // step 5, superAdmin, "preenche os campos", af:[1]
+    // step 2 system "Exibe a mensagem
+    //          de confirmacao." ef[1]
+    private static final Pattern STEP_REGEX = Pattern.compile(
+        "^[ \\t]*step\\s+([0-9]+)\\s*[:=,]?\\s*([^,\\s\":]+)\\s*,?\\s*\"([^\"]+)\"(?:[ \\t]*,?[ \\t]*([^\\n]*))?",
+        Pattern.MULTILINE
+    );
+    private static final Pattern LINE_BREAK = Pattern.compile("[ \\t]*\\n\\s*");
+
     private static void parseSteps(String content, List<Step> targetList) {
-        String[] lines = content.split("\n");
+        List<int[]> quoted = quotedSpans(content);
+        Matcher m = STEP_REGEX.matcher(content);
+        while (m.find()) {
+            if (inside(quoted, m.start(1))) {
+                continue; // a line starting with "step" inside another step's text
+            }
+            int num = Integer.parseInt(m.group(1));
+            String actor = m.group(2);
+            // each line break (with the indentation around it) becomes one space;
+            // single-line texts are kept verbatim
+            String action = LINE_BREAK.matcher(m.group(3)).replaceAll(" ");
+            Step step = new Step(num, actor, action);
 
-        // Casos:
-        // step 1 emailUser "launches the login screen"
-        // step 3 emailUser "fills out the fields and click on the submit button" af[1]
-        // step 4 system "displays a successful message" ef[1,2]
-        // step 1 emailUser "selects a suggested user name, types password and click on the submit button" bs 4
-        // step 5, superAdmin, "preenche os campos", af:[1]
-        Pattern stepRegex = Pattern.compile(
-            "step\\s+([0-9]+)\\s*[:=,]?\\s*([^,\\s\":]+)\\s*,?\\s*\"([^\"]+)\"(?:\\s*,?\\s*(.*))?"
-        );
+            String extra = m.group(4);
+            if (extra != null && !extra.isBlank()) {
+                parseStepExtras(extra, step);
+            }
+            targetList.add(step);
+        }
+    }
 
-        for (String line : lines) {
-            String trimmed = line.trim();
-            if (trimmed.startsWith("step")) {
-                Matcher m = stepRegex.matcher(trimmed);
-                if (m.find()) {
-                    int num = Integer.parseInt(m.group(1));
-                    String actor = m.group(2);
-                    String action = m.group(3);
-                    Step step = new Step(num, actor, action);
-
-                    String extra = m.group(4);
-                    if (extra != null && !extra.isBlank()) {
-                        parseStepExtras(extra, step);
-                    }
-                    targetList.add(step);
+    private static List<int[]> quotedSpans(String text) {
+        List<int[]> spans = new ArrayList<>();
+        int start = -1;
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) == '"' && (i == 0 || text.charAt(i - 1) != '\\')) {
+                if (start < 0) {
+                    start = i;
+                } else {
+                    spans.add(new int[]{start, i});
+                    start = -1;
                 }
             }
         }
+        return spans;
+    }
+
+    private static boolean inside(List<int[]> spans, int pos) {
+        for (int[] s : spans) {
+            if (s[0] < pos && pos < s[1]) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void parseStepExtras(String extra, Step step) {

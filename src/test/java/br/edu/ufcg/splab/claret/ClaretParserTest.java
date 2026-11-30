@@ -207,4 +207,31 @@ class ClaretParserTest {
         assertEquals("usuário", uc.getAlternatives().get(0).getSteps().get(0).getActor());
         assertEquals(4, uc.getAlternatives().get(0).getSteps().get(0).getBasicFlowStepReturn());
     }
+
+    @Test
+    @DisplayName("Should parse step texts that span several lines")
+    void testParseMultilineSteps() {
+        String content = "systemName \"S\"\n"
+            + "usecase \"U\" {\n"
+            + "\tbasic {\n"
+            + "\t\tstep 1 user \"opens the form\" af[1]\n"
+            + "\t\tstep 2 system \"Exibe a mensagem\n\t\t\tde confirmacao.\" ef[1]\n"
+            + "\t}\n"
+            + "\talternative 1 \"Alt\" {\n"
+            + "\t\tstep 1 user \"cancels\n\t\t\tthe form\" bs 4\n"
+            + "\t}\n"
+            + "\texception 1 \"Erro\" {\n"
+            + "\t\tstep 1 system \"Identifica o erro. \n\t\t\t\tExibe a MSG205.\"\n"
+            + "\t}\n"
+            + "}\n";
+        UseCase uc = ClaretParser.parseString(content).getUseCases().get(0);
+        assertEquals(2, uc.getBasicFlow().size());
+        assertEquals("Exibe a mensagem de confirmacao.", uc.getBasicFlow().get(1).getAction());
+        assertEquals(1, uc.getBasicFlow().get(1).getExceptionFlowIds().get(0));
+        Step alt = uc.getAlternatives().get(0).getSteps().get(0);
+        assertEquals("cancels the form", alt.getAction());
+        assertEquals(2, alt.getBasicFlowStepReturn());
+        assertEquals(1, uc.getExceptions().get(0).getSteps().size());
+        assertEquals("Identifica o erro. Exibe a MSG205.", uc.getExceptions().get(0).getSteps().get(0).getAction());
+    }
 }
