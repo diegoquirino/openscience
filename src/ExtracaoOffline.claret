@@ -10,10 +10,10 @@ system "SAFF Extractor", {
         basicFlow {
             step 1, operador, "inicia o SAFF Extractor e se autentica"
             step 2, system, "exibe pagina que requisita dados do terminal"
-            step 3, operador, "escolhe opcao Pre_Test para tipo de teste", af:[2,3,4,5,7,8]
+            step 3, operador, "escolhe opcao Pre_Test para tipo de teste", af:[2,3,4,5]
             step 4, system, "apresenta a marcacao da opcao escolhida"
             step 5, operador, "digita um product number e serial number validos e pressiona Extract (terminal em modo LLT)",af:[3,4,5,6]
-            step 4, system, "exibe tela para entrada em modo offline"ef[1,2]
+            step 6, system, "exibe tela para entrada em modo offline"ef[1,2]
         }
 
         exception 1, "Sem conexao e usuario deseja entrar em modo offline ", {
