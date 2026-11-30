@@ -187,40 +187,38 @@ h3 {
   vertical-align: middle;
 }
 
-/* Spec 019: typed MatSnackBar toasts (error / warn / info / success). */
-.toast.mat-mdc-snack-bar-container,
-.toast .mdc-snackbar__surface {
-  --mdc-snackbar-container-color: var(--mat-sys-inverse-surface);
-  --mdc-snackbar-supporting-text-color: var(--mat-sys-inverse-on-surface);
-  --mat-snack-bar-button-color: var(--mat-sys-inverse-primary);
+/* Spec 019 / 043: typed MatSnackBar toasts — colours must win over MDC defaults. */
+@mixin toast-surface($bg, $fg) {
+  --mdc-snackbar-container-color: #{$bg};
+  --mdc-snackbar-supporting-text-color: #{$fg};
+  --mat-snack-bar-button-color: #{$fg};
+
+  .mdc-snackbar__surface {
+    background-color: #{$bg} !important;
+    color: #{$fg} !important;
+  }
+
+  .mdc-snackbar__label,
+  .mat-mdc-button,
+  .mat-mdc-snack-bar-action {
+    color: #{$fg} !important;
+  }
 }
 
-.toast-error.mat-mdc-snack-bar-container,
-.toast-error .mdc-snackbar__surface {
-  --mdc-snackbar-container-color: var(--mat-sys-error);
-  --mdc-snackbar-supporting-text-color: var(--mat-sys-on-error);
-  --mat-snack-bar-button-color: var(--mat-sys-on-error);
+.mat-mdc-snack-bar-container.toast.toast-error {
+  @include toast-surface(var(--mat-sys-error), var(--mat-sys-on-error));
 }
 
-.toast-warn.mat-mdc-snack-bar-container,
-.toast-warn .mdc-snackbar__surface {
-  --mdc-snackbar-container-color: #8a5a00;
-  --mdc-snackbar-supporting-text-color: #fff8e8;
-  --mat-snack-bar-button-color: #fff8e8;
+.mat-mdc-snack-bar-container.toast.toast-warn {
+  @include toast-surface(#8a5a00, #fff8e8);
 }
 
-.toast-info.mat-mdc-snack-bar-container,
-.toast-info .mdc-snackbar__surface {
-  --mdc-snackbar-container-color: var(--mat-sys-secondary);
-  --mdc-snackbar-supporting-text-color: var(--mat-sys-on-secondary);
-  --mat-snack-bar-button-color: var(--mat-sys-on-secondary);
+.mat-mdc-snack-bar-container.toast.toast-info {
+  @include toast-surface(var(--mat-sys-secondary-container), var(--mat-sys-on-secondary-container));
 }
 
-.toast-success.mat-mdc-snack-bar-container,
-.toast-success .mdc-snackbar__surface {
-  --mdc-snackbar-container-color: #1b6b3a;
-  --mdc-snackbar-supporting-text-color: #e8f8ee;
-  --mat-snack-bar-button-color: #e8f8ee;
+.mat-mdc-snack-bar-container.toast.toast-success {
+  @include toast-surface(#1b6b3a, #e8f8ee);
 }
 
 img,

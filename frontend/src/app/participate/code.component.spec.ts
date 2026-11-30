@@ -201,6 +201,9 @@ describe('CodeComponent', () => {
 
     const toast = TestBed.inject(ToastService) as unknown as { error: ReturnType<typeof vi.fn> };
     expect(toast.error).toHaveBeenCalledWith('Wrong code; 3 attempts left');
+    fixture.detectChanges();
+    expect(element(fixture).querySelector('mat-error')?.textContent?.trim()).toBe('Check the access code');
+    expect(element(fixture).querySelector('mat-form-field')?.className).toMatch(/invalid/);
   });
 
   it('offers a new code when the code is no longer valid', async () => {
@@ -216,6 +219,8 @@ describe('CodeComponent', () => {
 
     const toast = TestBed.inject(ToastService) as unknown as { error: ReturnType<typeof vi.fn> };
     expect(toast.error).toHaveBeenCalledWith('This code is no longer valid');
+    fixture.detectChanges();
+    expect(element(fixture).querySelector('mat-error')?.textContent?.trim()).toBe('Check the access code');
     const sendNew = buttons(fixture)[1];
     expect(labelWithoutIcons(sendNew)).toBe('Send a new code');
     expect(sendNew.disabled).toBe(false);

@@ -108,6 +108,9 @@ export function fieldMessage(error: FieldError): string | undefined {
     case 'email':
       return $localize`:e-mail field of the sign-in form@@field.email.invalid:Enter a valid e-mail`;
     case 'code':
+      if (error.code === 'invalid' || error.code === 'expired') {
+        return $localize`:wrong or expired access code on the field@@field.code.invalid:Check the access code`;
+      }
       return $localize`:code field of the sign-in form@@field.code.required:Enter the 6-digit code`;
     case 'skill':
       return $localize`:skill field not chosen@@field.skill.invalid:Choose one option`;

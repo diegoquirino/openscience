@@ -65,6 +65,8 @@ describe('problem messages', () => {
     expect(fieldMessage({ field: 'name', code: 'size' })).toBe('Enter your name (2 to 120 characters)');
     expect(fieldMessage({ field: 'email', code: 'email' })).toBe('Enter a valid e-mail');
     expect(fieldMessage({ field: 'code', code: 'required' })).toBe('Enter the 6-digit code');
+    expect(fieldMessage({ field: 'code', code: 'invalid' })).toBe('Check the access code');
+    expect(fieldMessage({ field: 'code', code: 'expired' })).toBe('Check the access code');
     expect(fieldMessage({ field: 'other', code: 'required' })).toBeUndefined();
   });
 

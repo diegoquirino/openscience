@@ -20,7 +20,7 @@ import { SessionService } from '../core/session.service';
 import { codeValidator } from './access-validators';
 import { clearPendingCode, PendingCode, readPendingCode, savePendingCode } from './pending-code';
 
-/** Second step of the sign-in: the code received by e-mail (spec 004, US1). */
+/** Second step of the sign-in: the code received by e-mail (spec 004, US1 / 043). */
 @Component({
   selector: 'app-code',
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule],
@@ -33,7 +33,6 @@ export class CodeComponent {
   private readonly language = inject(LanguageService);
   private readonly toast = inject(ToastService);
 
-  protected readonly codeError = fieldMessage({ field: 'code', code: 'required' });
   protected readonly form = new FormGroup({
     code: new FormControl('', { nonNullable: true, validators: codeValidator }),
   });
@@ -56,6 +55,17 @@ export class CodeComponent {
     }
     const timer = setInterval(() => this.now.set(Date.now()), 1000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
+
+  /** Inline `mat-error` text: shape vs server rejection (spec 043). */
+  protected get codeError(): string {
+    if (this.code.hasError('invalid')) {
+      return fieldMessage({ field: 'code', code: 'invalid' })!;
+    }
+    if (this.code.hasError('expired')) {
+      return fieldMessage({ field: 'code', code: 'expired' })!;
+    }
+    return fieldMessage({ field: 'code', code: 'required' })!;
   }
 
   protected submit(): void {
@@ -136,8 +146,14 @@ export class CodeComponent {
         this.code.setErrors({ required: true });
         this.code.markAsTouched();
         return;
+      case 'invalid-code':
+        this.code.setErrors({ invalid: true });
+        this.code.markAsTouched();
+        break;
       case 'code-expired':
         this.codeExpired.set(true);
+        this.code.setErrors({ expired: true });
+        this.code.markAsTouched();
         break;
     }
     this.toast.error(problemMessage(problem) ?? unexpectedErrorMessage());
