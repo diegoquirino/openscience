@@ -128,11 +128,19 @@
               [attr.aria-required]="true"
             >
               @for (code of impacts; track code) {
-                <div class="option">
-                  <mat-radio-button [value]="code" [aria-describedby]="'impact-' + code"
+                <div class="option" [class.option-disabled]="!impactEnabled(code)">
+                  <mat-radio-button
+                    [value]="code"
+                    [disabled]="!impactEnabled(code)"
+                    [aria-describedby]="'impact-' + code"
                     ><span class="option-label">{{ impactLabel(code) }}</span></mat-radio-button
                   >
-                  <p class="explanation" [id]="'impact-' + code">{{ impactExplanation(code) }}</p>
+                  <p class="explanation" [id]="'impact-' + code">
+                    {{ impactExplanation(code) }}
+                    @if (impactBlockReason(code); as reason) {
+                      <span class="pair-block" role="note">{{ reason }}</span>
+                    }
+                  </p>
                 </div>
               }
             </mat-radio-group>
@@ -240,11 +248,19 @@
               [attr.aria-required]="true"
             >
               @for (code of operations; track code) {
-                <div class="option">
-                  <mat-radio-button [value]="code" [aria-describedby]="'operation-' + code"
+                <div class="option" [class.option-disabled]="!operationEnabled(code)">
+                  <mat-radio-button
+                    [value]="code"
+                    [disabled]="!operationEnabled(code)"
+                    [aria-describedby]="'operation-' + code"
                     ><span class="option-label">{{ operationLabel(code) }}</span></mat-radio-button
                   >
-                  <p class="explanation" [id]="'operation-' + code">{{ operationExplanation(code) }}</p>
+                  <p class="explanation" [id]="'operation-' + code">
+                    {{ operationExplanation(code) }}
+                    @if (operationBlockReason(code); as reason) {
+                      <span class="pair-block" role="note">{{ reason }}</span>
+                    }
+                  </p>
                 </div>
               }
             </mat-radio-group>

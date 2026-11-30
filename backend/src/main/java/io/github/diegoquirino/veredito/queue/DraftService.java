@@ -15,6 +15,7 @@ import io.github.diegoquirino.veredito.queue.TaskReservationService.TaskView;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -106,8 +107,7 @@ public class DraftService {
 
         Optional<String> invalid = ResponseCodes.firstError(changeImpact, maintenanceOperation, comment);
         if (invalid.isPresent()) {
-            String code = invalid.get();
-            throw ProblemException.invalidFields(Map.of(fieldOf(code), code));
+            throw ProblemException.invalidFields(fieldsOf(invalid.get()));
         }
 
         responses.upsertDraft(
@@ -124,11 +124,18 @@ public class DraftService {
         return reservations.view(renewed, now, null);
     }
 
-    private static String fieldOf(String code) {
+    /** Field(s) that carry the validation slug; the pair code marks both axes (spec 045). */
+    private static Map<String, String> fieldsOf(String code) {
         return switch (code) {
-            case "invalid-change-impact" -> "changeImpact";
-            case "invalid-maintenance-operation" -> "maintenanceOperation";
-            default -> "comment";
+            case "invalid-change-impact" -> Map.of("changeImpact", code);
+            case "invalid-maintenance-operation" -> Map.of("maintenanceOperation", code);
+            case "invalid-impact-operation-pair" -> {
+                Map<String, String> both = new LinkedHashMap<>();
+                both.put("changeImpact", code);
+                both.put("maintenanceOperation", code);
+                yield both;
+            }
+            default -> Map.of("comment", code);
         };
     }
 

@@ -428,6 +428,37 @@ describe('LabelItemComponent', () => {
     expect(root.querySelector('[data-testid="panel-tests"] .columns[appsyncscroll]')).not.toBeNull();
   });
 
+  it('disables incompatible operations for the chosen impact and clears an invalid pair', async () => {
+    const fixture = create();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const host = fixture.componentInstance;
+
+    host['setImpact']('LOW');
+    fixture.detectChanges();
+    const disabledOps = Array.from(
+      root.querySelectorAll<HTMLInputElement>('.operation input[type=radio]:disabled'),
+    ).map((input) => input.value);
+    expect(disabledOps.sort()).toEqual(['CREATE', 'FLAG', 'REMOVE']);
+    expect(root.querySelector('#operation-FLAG .pair-block')?.textContent).toContain('low impact');
+    expect(root.querySelector('#operation-KEEP .pair-block')).toBeNull();
+
+    host['setOperation']('KEEP');
+    fixture.detectChanges();
+    expect(host['canContinue']()).toBe(true);
+
+    host['setImpact']('HIGH');
+    fixture.detectChanges();
+    expect(host['operation']()).toBeNull();
+    expect(host['canContinue']()).toBe(false);
+    expect(root.querySelector('.operation input[type=radio][value=KEEP]')?.hasAttribute('disabled')).toBe(true);
+    expect(root.querySelector('#operation-KEEP .pair-block')?.textContent).toContain('high impact');
+
+    host['setOperation']('UPDATE');
+    fixture.detectChanges();
+    expect(host['canContinue']()).toBe(true);
+  });
+
   it('restores unsaved choices over the stored draft', async () => {    const fixture = create({
       draft: { changeImpact: 'LOW', maintenanceOperation: 'KEEP', comment: 'saved', language: 'pt-BR' },
       unsaved: { impact: 'HIGH', operation: 'FLAG', comment: 'typed' },

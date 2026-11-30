@@ -2,6 +2,8 @@ package io.github.diegoquirino.veredito.api.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.everyItem;
+import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasKey;
 import static org.hamcrest.Matchers.nullValue;
 
@@ -126,6 +128,35 @@ class TaskDraftTest extends ApiTestBase {
                 .body("type", equalTo(PROBLEM + "invalid-request"));
 
         assertThat(jdbc.sql("SELECT COUNT(*) FROM response").query(Long.class).single()).isZero();
+    }
+
+    @Test
+    void forbiddenImpactOperationPairsAreInvalidRequest() {
+        String a = eligibleParticipantSession();
+        Response task = reserve(a);
+        long itemId = itemId(a, task, 1);
+
+        for (String[] pair : new String[][] {
+            {"HIGH", "KEEP"},
+            {"LOW", "REMOVE"},
+            {"LOW", "CREATE"},
+            {"LOW", "FLAG"},
+        }) {
+            put(a, task, itemId, pair[0], pair[1], null).then().statusCode(400)
+                    .body("type", equalTo(PROBLEM + "invalid-request"))
+                    .body("errors.field", hasItems("changeImpact", "maintenanceOperation"))
+                    .body("errors.code", everyItem(equalTo("invalid-impact-operation-pair")));
+        }
+
+        put(a, task, itemId, "LOW", "KEEP", null).then().statusCode(200);
+        put(a, task, itemId, "HIGH", "UPDATE", null).then().statusCode(200)
+                .body("answeredCount", equalTo(1));
+
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM response WHERE task_id = ?")
+                        .param(task.<Integer>path("id"))
+                        .query(Long.class)
+                        .single())
+                .isEqualTo(1);
     }
 
     @Test

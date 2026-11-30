@@ -29,6 +29,13 @@ import { ToastService } from '../../core/toast.service';
 import { ItemBody, LabelService, NoActiveTaskError } from '../label.service';
 import { missingTestsLabel, missingUsecaseLabel } from '../../core/labels/item-labels';
 import {
+  impactPairBlockReason,
+  isAllowedPair,
+  isImpactAllowedForOperation,
+  isOperationAllowedForImpact,
+  operationPairBlockReason,
+} from '../../core/labels/impact-operation-pairs';
+import {
   OPERATION_PRECEDENCE,
   impactExplanation,
   impactStatement,
@@ -133,8 +140,7 @@ export class LabelItemComponent {
   protected readonly canContinue = computed(
     () =>
       this.item() !== null &&
-      this.impact() !== null &&
-      this.operation() !== null &&
+      isAllowedPair(this.impact(), this.operation()) &&
       this.comment().length <= COMMENT_MAX_LENGTH &&
       !this.saving(),
   );
@@ -177,11 +183,37 @@ export class LabelItemComponent {
   }
 
   protected setImpact(value: unknown): void {
-    this.impact.set(isChangeImpact(value) ? value : null);
+    const impact = isChangeImpact(value) ? value : null;
+    this.impact.set(impact);
+    const operation = this.operation();
+    if (operation && impact && !isAllowedPair(impact, operation)) {
+      this.operation.set(null);
+    }
   }
 
   protected setOperation(value: unknown): void {
-    this.operation.set(isMaintenanceOperation(value) ? value : null);
+    const operation = isMaintenanceOperation(value) ? value : null;
+    this.operation.set(operation);
+    const impact = this.impact();
+    if (impact && operation && !isAllowedPair(impact, operation)) {
+      this.impact.set(null);
+    }
+  }
+
+  protected operationEnabled(code: MaintenanceOperation): boolean {
+    return isOperationAllowedForImpact(this.impact(), code);
+  }
+
+  protected impactEnabled(code: ChangeImpact): boolean {
+    return isImpactAllowedForOperation(code, this.operation());
+  }
+
+  protected operationBlockReason(code: MaintenanceOperation): string {
+    return operationPairBlockReason(this.impact(), code);
+  }
+
+  protected impactBlockReason(code: ChangeImpact): string {
+    return impactPairBlockReason(code, this.operation());
   }
 
   protected onComment(event: Event): void {
@@ -315,10 +347,12 @@ export class LabelItemComponent {
     const taskId = this.labels.task()?.id ?? 0;
     const key = unsavedKey(taskId, item.position);
     const unsaved = this.language.takeUnsaved(key);
-    const impact = unsaved ? unsaved['impact'] : item.draft?.changeImpact;
-    const operation = unsaved ? unsaved['operation'] : item.draft?.maintenanceOperation;
-    this.impact.set(isChangeImpact(impact) ? impact : null);
-    this.operation.set(isMaintenanceOperation(operation) ? operation : null);
+    const impactRaw = unsaved ? unsaved['impact'] : item.draft?.changeImpact;
+    const operationRaw = unsaved ? unsaved['operation'] : item.draft?.maintenanceOperation;
+    const impact = isChangeImpact(impactRaw) ? impactRaw : null;
+    const operation = isMaintenanceOperation(operationRaw) ? operationRaw : null;
+    this.impact.set(impact);
+    this.operation.set(impact && operation && !isAllowedPair(impact, operation) ? null : operation);
     this.comment.set((unsaved ? unsaved['comment'] : item.draft?.comment) ?? '');
     runInInjectionContext(this.injector, () =>
       this.language.keepOnSwitch(key, () => ({

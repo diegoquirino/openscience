@@ -198,7 +198,7 @@ class ExportTest extends ApiTestBase {
     @Test
     void raterFilesKeepTextsExactlyAndOtherSystemsOut() {
         long ana = newRater("Ana Souza", "ana3-export@example.com");
-        completeBlock(1, 1, ana, "es-ES", p -> responseOf(p, "LOW", "FLAG", p == 1 ? "=SUM(A1), \"ok\"\nsegunda l�nea" : null));
+        completeBlock(1, 1, ana, "es-ES", p -> responseOf(p, "HIGH", "FLAG", p == 1 ? "=SUM(A1), \"ok\"\nsegunda l�nea" : null));
         insertOtherSystemItem("other");
 
         CsvFile rater1 = get("/api/v1/exports/rater1?system=minitest");
@@ -415,7 +415,7 @@ class ExportTest extends ApiTestBase {
         jdbc.sql("UPDATE participant SET preferred_language = NULL WHERE id = ?").param(bruno).update();
         completeBlock(1, 1, ana, "en-US", p -> responseOf(p, "HIGH", "UPDATE", "en comment " + p));
         completeBlock(1, 2, bruno, "es-ES", p -> responseOf(p, "LOW", "KEEP", "=oops"));
-        completeBlock(2, 1, ana, "pt-BR", p -> responseOf(p, "LOW", "FLAG", null));
+        completeBlock(2, 1, ana, "pt-BR", p -> responseOf(p, "HIGH", "FLAG", null));
         reserveWithDraft(3, 1, bruno);
 
         CsvFile file = download(index(), "export-long", null);
@@ -626,7 +626,7 @@ class ExportTest extends ApiTestBase {
         for (int block = 1; block <= 4; block++) {
             long rater = block == 1 ? participantId : newRater("Extra " + role + "-" + block, "extra-" + role + "-" + block
                     + "-" + System.nanoTime() + "@example.com");
-            completeBlock(block, role, rater, language, p -> responseOf(p, p % 2 == 0 ? "HIGH" : "LOW", "KEEP", commentPrefix + " " + p));
+            completeBlock(block, role, rater, language, p -> responseOf(p, p % 2 == 0 ? "HIGH" : "LOW", p % 2 == 0 ? "UPDATE" : "KEEP", commentPrefix + " " + p));
         }
     }
 

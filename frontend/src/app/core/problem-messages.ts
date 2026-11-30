@@ -129,6 +129,12 @@ export function fieldMessage(error: FieldError): string | undefined {
     case 'decision':
     case 'consentFormVersion':
       return $localize`:consent decision invalid@@field.decision.invalid:Choose whether you agree to participate`;
+    case 'changeImpact':
+    case 'maintenanceOperation':
+      if (error.code === 'invalid-impact-operation-pair') {
+        return $localize`:@@field.impactOperation.pair:This change impact and maintenance operation cannot be combined`;
+      }
+      return $localize`:@@field.impactOperation.invalid:Choose a valid option`;
     default:
       return undefined;
   }

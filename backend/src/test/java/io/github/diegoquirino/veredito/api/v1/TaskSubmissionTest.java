@@ -326,7 +326,13 @@ class TaskSubmissionTest extends ApiTestBase {
             if (skip.contains(position)) {
                 continue;
             }
-            put(token, task, itemId(token, task, position), position % 2 == 0 ? "HIGH" : "LOW", "KEEP", null)
+            put(
+                            token,
+                            task,
+                            itemId(token, task, position),
+                            position % 2 == 0 ? "HIGH" : "LOW",
+                            position % 2 == 0 ? "UPDATE" : "KEEP",
+                            null)
                     .then().statusCode(200);
         }
     }

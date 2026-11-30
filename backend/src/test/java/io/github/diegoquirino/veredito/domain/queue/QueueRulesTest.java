@@ -117,9 +117,23 @@ class QueueRulesTest {
         }
 
         @Test
+        void acceptsOneValidPairPerImpactAxis() {
+            assertThat(ResponseCodes.firstError("LOW", "UPDATE", null)).isEmpty();
+            assertThat(ResponseCodes.firstError("HIGH", "REMOVE", null)).isEmpty();
+        }
+
+        @Test
         void refusesInvalidImpactOrOperation() {
             assertThat(ResponseCodes.firstError("MEDIUM", "KEEP", null)).contains("invalid-change-impact");
             assertThat(ResponseCodes.firstError("LOW", "PATCH", null)).contains("invalid-maintenance-operation");
+        }
+
+        @Test
+        void refusesForbiddenImpactOperationPairs() {
+            assertThat(ResponseCodes.firstError("HIGH", "KEEP", null)).contains("invalid-impact-operation-pair");
+            assertThat(ResponseCodes.firstError("LOW", "REMOVE", null)).contains("invalid-impact-operation-pair");
+            assertThat(ResponseCodes.firstError("LOW", "CREATE", null)).contains("invalid-impact-operation-pair");
+            assertThat(ResponseCodes.firstError("LOW", "FLAG", null)).contains("invalid-impact-operation-pair");
         }
 
         @Test

@@ -67,6 +67,12 @@ describe('problem messages', () => {
     expect(fieldMessage({ field: 'code', code: 'required' })).toBe('Enter the 6-digit code');
     expect(fieldMessage({ field: 'code', code: 'invalid' })).toBe('Check the access code');
     expect(fieldMessage({ field: 'code', code: 'expired' })).toBe('Check the access code');
+    expect(fieldMessage({ field: 'changeImpact', code: 'invalid-impact-operation-pair' })).toContain(
+      'cannot be combined',
+    );
+    expect(fieldMessage({ field: 'maintenanceOperation', code: 'invalid-impact-operation-pair' })).toContain(
+      'cannot be combined',
+    );
     expect(fieldMessage({ field: 'other', code: 'required' })).toBeUndefined();
   });
 
