@@ -218,7 +218,7 @@ class ClaretParserTest {
             + "\t\tstep 2 system \"Exibe a mensagem\n\t\t\tde confirmacao.\" ef[1]\n"
             + "\t}\n"
             + "\talternative 1 \"Alt\" {\n"
-            + "\t\tstep 1 user \"cancels\n\t\t\tthe form\" bs 4\n"
+            + "\t\tstep 1 user \"cancels\n\t\t\tthe form\" bs 2\n"
             + "\t}\n"
             + "\texception 1 \"Erro\" {\n"
             + "\t\tstep 1 system \"Identifica o erro. \n\t\t\t\tExibe a MSG205.\"\n"
