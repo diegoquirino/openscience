@@ -21,11 +21,12 @@ graph TD
     end
 
     subgraph TranslatorEngine ["Translation & Normalization Engine"]
-        EXTRACT["Parse UCS Metadata, Actors & Sections"]
-        TEXT["Preserve Verbatim Step Prose<br/>(Zero rephrasing or synthesis)"]
+        EXTRACT["Parse UCS Metadata, Actors, Links & Sections"]
+        TEXT["Preserve Immutable Verbatim Original Steps<br/>(1-to-1 step utilization; zero merging/editing)"]
+        REQS["Map Triggers / Related Use Cases<br/>-> requirements '...' Clauses"]
         RULES["Map Validation/Format Constraints<br/>-> Exception & Alternative Flows"]
-        GOLDEN["Enforce Golden Rule Alternation<br/>(Actor &harr; System Strict Alternation)"]
-        EXTRACT --> TEXT --> RULES --> GOLDEN
+        GOLDEN["Enforce Golden Rule Alternation<br/>(Reflexive Intermediate Steps for Actor &harr; System)"]
+        EXTRACT --> TEXT --> REQS --> RULES --> GOLDEN
     end
 
     subgraph OutputDestination ["Target Repository Structure"]
@@ -49,11 +50,15 @@ graph TD
 
 ## 📋 Core Behavioral Guarantees & Constraints
 
-1. **Verbatim Step Text Preservation**:
-   - The exact sentences and lines of text written for each step in the natural language specification **must not be rephrased, shortened, or synthesized**.
-   - Text is preserved verbatim inside quotes, only cleaning internal formatting artifacts, bracket tags (like `[S1]`, `[E1]`), and escaping double quotes (`"` &rarr; `'`).
+1. **Immutable Verbatim Original Steps**:
+   - The text of every original step from the natural language specification **must never be altered, rephrased, shortened, or merged with another step**.
+   - Only newly synthesized reflexive intermediate steps may be authored; original steps only strip their leading step-number label (e.g. `P1.`, `P1.1.`, `A1.1.`, `E1.2.`), remove flow-branch tags (like `[S1]`, `[A1]`, `[E1]`) once converted to `af[...]`/`ef[...]`, normalize internal double quotes (`"` / `“` / `”` &rarr; `'`), and join multi-line continuations of that same step onto one line.
 
-2. **The Golden Rule (Strict Alternation)**:
+2. **Complete 1-to-1 Step Utilization**:
+   - **Every numbered step and numbered sub-step** across the main flow, alternative flows, and exception flows **must appear individually as its own `step`** in the generated `.claret` file.
+   - Merging consecutive same-party steps into one step or dropping any original step is prohibited.
+
+3. **The Golden Rule (Strict Alternation via Reflexive Intermediate Steps)**:
    - Steps must strictly alternate between actor actions and system responses:
      ```claret
      step 1 <actorId> "<user action>" af[...]
@@ -61,16 +66,20 @@ graph TD
      step 3 <actorId> "<user action>"
      step 4 system "<system response>"
      ```
-   - Consecutive steps performed by the same party are prohibited.
-   - `af` (Alternative Flows): Must always be initiated by an actor action and branch from an actor step in the basic flow (`af[n]`).
-   - `ef` (Exception Flows): Must always be initiated by a system action and branch from a system step in the basic flow (`ef[n]`).
+   - Consecutive steps performed by the same party are prohibited. Whenever a flow starts with `system` (in `basic` or `alternative`), or two consecutive original steps share the same party (`system -> system` or `actor -> actor`), insert a **reflexive, fluent intermediate step** of the opposite party that reuses the domain words/objects of the generating step so the entire use case reads naturally and coherently.
+   - `basic`: Must start with an actor step, end with a system step, and strictly alternate (`2k` steps).
+   - `af` (Alternative Flows): Must branch from an actor step in the basic flow (`af[n]`), start with an actor step, and strictly alternate (`actor <-> system`).
+   - `ef` (Exception Flows): Must branch from a system step in the basic flow (`ef[n]`), start with a system step, end with a system step, and strictly alternate (`system -> actor -> system`, odd step count). If `E#.1` describes an actor action or condition, prepend a reflexive `system` detection step so `step 1` is `system` while keeping `E#.1` verbatim as `step 2 <actorId>`.
    - `bs` (Return Step in Alternative Flow): If an alternative flow ends with an actor action, it returns to a system step in basic flow (`bs 2` or `bs 4`). If it ends with a system step, it returns to an actor step.
 
-3. **Handling Business Rules & Constraints**:
+4. **Triggers & Related Use Case / Requirement Links (`requirements`)**:
+   - Top-level triggers (such as `Gatilho`, `Este caso de uso é incluído por...`, `Este caso de uso faz extensão de...`, or `Este caso de uso é invocado...`) represent links to related requirements or use cases and **must be placed in `requirements "..."` clause(s)** inside `usecase "..." { ... }` (after `version ...` and before `actor ...`), rather than being folded into flow steps.
+
+5. **Handling Business Rules & Constraints**:
    - Rules specifying error conditions, format validation (e.g. Section Data Format), timeouts, or lockouts are mapped to **`exception` flows** (`ef[...]`).
    - Rules specifying alternate user choices (e.g. deleting instead of adding, choosing another mode) are mapped to **`alternative` flows** (`af[...]`).
 
-4. **Versioned Subdirectory Output Structure**:
+6. **Versioned Subdirectory Output Structure**:
    - Translated `.claret` files are saved into version-specific subdirectories under `claret_src/` (e.g. `claret_src/v1/`, `claret_src/v2/`), ensuring isolation across releases.
    - Files are named in PascalCase with technical acronym preservation (e.g. `UC1UserFunctionality.claret`, `UC2AuthenticateUsers.claret`).
 
