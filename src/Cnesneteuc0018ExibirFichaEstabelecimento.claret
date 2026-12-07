@@ -1,6 +1,6 @@
 systemName "CNES"
 usecase "EUC_0018 – Exibir Ficha de Estabelecimento" {
-  version "10.0" type "Modification" user "author-03" date "22/06/2022"
+  version "11.0" type "Modification" user "author-03" date "23/05/2022"
   actor usuario "Usuário - Profissionais dos estabelecimentos de saúde."
   preCondition "Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo."
   basic {
@@ -8,7 +8,7 @@ usecase "EUC_0018 – Exibir Ficha de Estabelecimento" {
     step 2 system "O Sistema exibe a página da Ficha de Estabelecimento"
     step 3 usuario "O Usuário seleciona o módulo" af[1, 2, 3]
     step 4 system "O Sistema exibe a página do módulo selecionado"
-    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso" af[4, 5, 6, 7]
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso" af[4, 5]
     step 6 system "Caso de Uso é finalizado"
   }
   alternative 1 "Filtro Competência" {
@@ -34,7 +34,7 @@ usecase "EUC_0018 – Exibir Ficha de Estabelecimento" {
   alternative 4 "Lista Profissionais Equipe" {
     step 1 usuario "O Usuário seleciona módulo de ‘Equipes’"
     step 2 system "O Sistema identifica módulo ‘Equipes’ selecionado"
-    step 3 usuario "O Usuário clica na opção ‘Profissionais da Equipe’ de um registro da lista de equipes"
+    step 3 usuario "O Usuário clica na opção ‘+’ de um registro da lista de equipes"
     step 4 system "O Sistema exibe lista de profissionais existentes na equipe"
     step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
     step 6 system "Caso de Uso é finalizado"
@@ -44,22 +44,6 @@ usecase "EUC_0018 – Exibir Ficha de Estabelecimento" {
     step 2 system "O Sistema identifica módulo ‘Residência Terapêutica’ selecionado"
     step 3 usuario "O Usuário clica na opção ‘+’ de um registro da lista de residência terapêutica"
     step 4 system "O Sistema exibe lista de profissionais existentes na residência terapêutica"
-    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 6 system "Caso de Uso é finalizado"
-  }
-  alternative 6 "Lista Informações Complementares de Equipe" {
-    step 1 usuario "O Usuário seleciona módulo de ‘Equipes’"
-    step 2 system "O Sistema identifica módulo ‘Equipes’ selecionado"
-    step 3 usuario "O Usuário clica na opção ‘Informações Complementares’ de um registro da lista de equipes"
-    step 4 system "O Sistema exibe informações de Unidades de Apoio, Vinculação de Equipes, Embarcações de Apoio e Mapeamento Indígena."
-    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 6 system "Caso de Uso é finalizado"
-  }
-  alternative 7 "Lista Profissionais Equipe" {
-    step 1 usuario "O Usuário seleciona módulo de ‘Equipes’"
-    step 2 system "O Sistema identifica módulo ‘Equipes’ selecionado"
-    step 3 usuario "O Usuário clica na opção ‘Profissionais da Equipe’ de um registro da lista de equipes"
-    step 4 system "O Sistema exibe lista de profissionais existentes na equipe"
     step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
     step 6 system "Caso de Uso é finalizado"
   }
