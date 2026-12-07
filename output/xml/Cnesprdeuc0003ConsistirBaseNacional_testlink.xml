@@ -233,4 +233,69 @@
       </step>
     </steps>
   </testcase>
+  <testcase name="TC4 - Exception Flow 1: Dados inconsistentes">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Dados inconsistentes]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Dados inconsistentes]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: O Usuário consiste a base]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com o prazo de validade]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com reclassificação de equipes]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com desativação de equipe]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com Forma de Contratação]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso ausência de contrato informado para determinado grupo]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
 </testsuite>
