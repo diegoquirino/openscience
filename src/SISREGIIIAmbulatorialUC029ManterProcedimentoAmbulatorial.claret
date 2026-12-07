@@ -1,6 +1,6 @@
 systemName "SISREG"
 usecase "UC029 – Manter Procedimento Ambulatorial" {
-  version "1.0" type "Creation" user "author-06" date "05/01/2017"
+  version "2.0" type "Modification" user "author-07" date "01/09/2021"
   actor administrador "É o responsável por importar procedimentos ambulatoriais, bem como realizar sua alteração."
   preCondition "O Ator precisa estar autenticado no Sistema."
   basic {
@@ -20,7 +20,7 @@ usecase "UC029 – Manter Procedimento Ambulatorial" {
     step 14 system "O sistema apresenta mensagem;"
     step 15 administrador "O ator confirma mensagem;"
     step 16 system "O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;" ef[1]
-    step 17 administrador "conclui a visualização e aguarda a finalização do caso de uso" af[1, 2]
+    step 17 administrador "conclui a visualização e aguarda a finalização do caso de uso" af[1, 2, 3, 4]
     step 18 system "O caso de Uso é finalizado."
   }
   alternative 1 "Excluir Procedimento Importado da central" {
@@ -46,6 +46,20 @@ usecase "UC029 – Manter Procedimento Ambulatorial" {
     step 10 system "O sistema salva as informações editadas;"
     step 11 administrador "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
     step 12 system "O fluxo retorna ao passo 2 do fluxo básico." bs 3
+  }
+  alternative 3 "Visualizar Histórico de Alteração de Parâmetros Ambulatoriais" {
+    step 1 administrador "O fluxo tem início após o ator selecionar um procedimento para importar/atualizar"
+    step 2 system "O sistema apesenta as informações do prcedimento"
+    step 3 administrador "O ator aciona o botão 'Histórico'"
+    step 4 system "O sistema recupera as informações na base de dados e apresenta as informações das alterações realizadas no registro selecionado"
+    step 5 administrador "acompanha e prossegue enquanto o sistema o fluxo é encerrado"
+    step 6 system "O fluxo é encerrado"
+  }
+  alternative 4 "Voltar" {
+    step 1 administrador "O fluxo tem início após o ator selecionar a opção histórico"
+    step 2 system "registra a ação anterior e disponibiliza a tela enquanto o usuário aciona o botão 'Voltar'"
+    step 3 administrador "O ator aciona o botão 'Voltar'"
+    step 4 system "O sistema retorna ao fluxo básico"
   }
   exception 1 "Erro Inesperado" {
     step 1 system "Nos passos 12 do fluxo básico, caso ocorra algum erro inesperado em banco de dados; O sistema exibe a mensagem;"

@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "UC075 – Importar Procedimento Ambulatorial" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "O Ator precisa estar autenticado no Sistema."
   POST_CONDITION: "Procedimento ambulatorial disponível no SIGTAP importado no Sistema."
 
@@ -17,7 +17,7 @@ ALTS_SPECIFICATION "UC075 – Importar Procedimento Ambulatorial" {
     S_BF_6 [flow: "basic", actor: "system", action: "O caso de uso é encerrado.", branches_ef: [1, 2, 3, 4, 5]]
     S_AF1_1 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "administradorFederal", action: "No passo 4 do fluxo básico, caso o ator queira importar um procedimento ambulatorial do SIGTAP; O Ator seleciona a opção 'Importar' na célula em que o procedimento esta disponível para importação;"]
     S_AF1_2 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "system", action: "O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"]
-    S_AF1_3 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "administradorFederal", action: "O Ator informa um código interno para o procedimento ambulatorial;"]
+    S_AF1_3 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "administradorFederal", action: "O Ator informa um código interno para o procedimento ambulatorial e o CBO correspondente"]
     S_AF1_4 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "system", action: "O Sistema habilita o botão 'Importar';"]
     S_AF1_5 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "administradorFederal", action: "aguarda a exibição da mensagem pelo sistema"]
     S_AF1_6 [flow: "alternative_1", description: "Importar procedimento ambulatorial", actor: "system", action: "O Sistema apresenta mensagem;"]
@@ -31,7 +31,7 @@ ALTS_SPECIFICATION "UC075 – Importar Procedimento Ambulatorial" {
     S_AF2_4 [flow: "alternative_2", description: "Detalhar procedimento ambulatorial", actor: "system", action: "O fluxo alternativo é finalizado."]
     S_AF3_1 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "administradorFederal", action: "Nos passos [FA02.2] e [FA08.1] do fluxo alternativo, caso o ator queira alterar um procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Editar' disponível na célula do procedimento ambulatorial que deseja alterar;"]
     S_AF3_2 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "system", action: "O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"]
-    S_AF3_3 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "administradorFederal", action: "O Ator altera a descrição do procedimento;"]
+    S_AF3_3 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "administradorFederal", action: "O Ator altera a descrição do procedimento e(ou) do CBO"]
     S_AF3_4 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "system", action: "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';"]
     S_AF3_5 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "administradorFederal", action: "O Ator seleciona a opção 'Salvar';"]
     S_AF3_6 [flow: "alternative_3", description: "Alterar procedimento ambulatorial", actor: "system", action: "O Sistema apresenta mensagem;"]
@@ -105,7 +105,7 @@ ALTS_SPECIFICATION "UC075 – Importar Procedimento Ambulatorial" {
     S_BF_6 -> S_EF4_1 [branch: "EF_4 - Procedimento possui escala cadastrada"]
     S_BF_6 -> S_EF5_1 [branch: "EF_5 - Procedimento possui teto cadastrado"]
     S_AF1_1 -> S_AF1_2 [event: "system: O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"]
-    S_AF1_2 -> S_AF1_3 [event: "administradorFederal: O Ator informa um código interno para o procedimento ambulatorial;"]
+    S_AF1_2 -> S_AF1_3 [event: "administradorFederal: O Ator informa um código interno para o procedimento ambulatorial e o CBO correspondente"]
     S_AF1_3 -> S_AF1_4 [event: "system: O Sistema habilita o botão 'Importar';"]
     S_AF1_4 -> S_AF1_5 [event: "administradorFederal: aguarda a exibição da mensagem pelo sistema"]
     S_AF1_5 -> S_AF1_6 [event: "system: O Sistema apresenta mensagem;"]
@@ -119,7 +119,7 @@ ALTS_SPECIFICATION "UC075 – Importar Procedimento Ambulatorial" {
     S_AF2_3 -> S_AF2_4 [event: "system: O fluxo alternativo é finalizado."]
     S_AF2_4 -> S_END [event: "Complete"]
     S_AF3_1 -> S_AF3_2 [event: "system: O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"]
-    S_AF3_2 -> S_AF3_3 [event: "administradorFederal: O Ator altera a descrição do procedimento;"]
+    S_AF3_2 -> S_AF3_3 [event: "administradorFederal: O Ator altera a descrição do procedimento e(ou) do CBO"]
     S_AF3_3 -> S_AF3_4 [event: "system: registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';"]
     S_AF3_4 -> S_AF3_5 [event: "administradorFederal: O Ator seleciona a opção 'Salvar';"]
     S_AF3_5 -> S_AF3_6 [event: "system: O Sistema apresenta mensagem;"]

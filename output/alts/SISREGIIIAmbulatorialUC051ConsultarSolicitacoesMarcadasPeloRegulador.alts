@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "UC051 – Consultar Solicitações Marcadas Pelo Regulador" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante."
   POST_CONDITION: "Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado."
 
@@ -22,7 +22,7 @@ ALTS_SPECIFICATION "UC051 – Consultar Solicitações Marcadas Pelo Regulador" 
     S_BF_6 [flow: "basic", actor: "system", action: "O sistema valida as informações preenchidas.", branches_ef: [2, 4, 5, 6]]
     S_BF_7 [flow: "basic", actor: "reguladorAutorizador", action: "acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas"]
     S_BF_8 [flow: "basic", actor: "system", action: "O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.", branches_ef: [3]]
-    S_BF_9 [flow: "basic", actor: "reguladorAutorizador", action: "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado", branches_af: [1, 2, 4]]
+    S_BF_9 [flow: "basic", actor: "reguladorAutorizador", action: "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado", branches_af: [1, 2]]
     S_BF_10 [flow: "basic", actor: "system", action: "O fluxo básico é encerrado."]
     S_AF1_1 [flow: "alternative_1", description: "Alterar Status de Aviso", actor: "ator", action: "O ator seleciona a opção 'Avisado' na frente da solicitação desejada."]
     S_AF1_2 [flow: "alternative_1", description: "Alterar Status de Aviso", actor: "system", action: "O sistema altera o novo status da solicitação."]
@@ -36,10 +36,6 @@ ALTS_SPECIFICATION "UC051 – Consultar Solicitações Marcadas Pelo Regulador" 
     S_AF3_2 [flow: "alternative_3", description: "Limpar", actor: "system", action: "O sistema limpa os campos preenchidos."]
     S_AF3_3 [flow: "alternative_3", description: "Limpar", actor: "reguladorAutorizador", action: "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"]
     S_AF3_4 [flow: "alternative_3", description: "Limpar", actor: "system", action: "O fluxo alternativo é encerrado."]
-    S_AF4_1 [flow: "alternative_4", description: "Visualizar Solicitação", actor: "ator", action: "O ator seleciona a solicitação que deseja visualizar."]
-    S_AF4_2 [flow: "alternative_4", description: "Visualizar Solicitação", actor: "system", action: "O sistema direciona para o UC173 – Visualizar Ficha de Solicitação."]
-    S_AF4_3 [flow: "alternative_4", description: "Visualizar Solicitação", actor: "reguladorAutorizador", action: "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"]
-    S_AF4_4 [flow: "alternative_4", description: "Visualizar Solicitação", actor: "system", action: "O fluxo alternativo é encerrado."]
     S_EF1_1 [flow: "exception_1", description: "Erro Inesperado", actor: "system", action: "O sistema verifica que não foi possível exibir a tela de agendados pela regulação."]
     S_EF1_2 [flow: "exception_1", description: "Erro Inesperado", actor: "reguladorAutorizador", action: "acompanha e prossegue enquanto o sistema exibe a mensagem"]
     S_EF1_3 [flow: "exception_1", description: "Erro Inesperado", actor: "system", action: "O sistema exibe a mensagem."]
@@ -93,7 +89,6 @@ ALTS_SPECIFICATION "UC051 – Consultar Solicitações Marcadas Pelo Regulador" 
     S_BF_9 -> S_BF_10 [event: "system: O fluxo básico é encerrado."]
     S_BF_9 -> S_AF1_1 [branch: "AF_1 - Alterar Status de Aviso"]
     S_BF_9 -> S_AF2_1 [branch: "AF_2 - Visualizar Autorização"]
-    S_BF_9 -> S_AF4_1 [branch: "AF_4 - Visualizar Solicitação"]
     S_BF_10 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: O sistema altera o novo status da solicitação."]
     S_AF1_2 -> S_AF1_3 [event: "reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"]
@@ -107,10 +102,6 @@ ALTS_SPECIFICATION "UC051 – Consultar Solicitações Marcadas Pelo Regulador" 
     S_AF3_2 -> S_AF3_3 [event: "reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"]
     S_AF3_3 -> S_AF3_4 [event: "system: O fluxo alternativo é encerrado."]
     S_AF3_4 -> S_END [event: "Complete"]
-    S_AF4_1 -> S_AF4_2 [event: "system: O sistema direciona para o UC173 – Visualizar Ficha de Solicitação."]
-    S_AF4_2 -> S_AF4_3 [event: "reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"]
-    S_AF4_3 -> S_AF4_4 [event: "system: O fluxo alternativo é encerrado."]
-    S_AF4_4 -> S_END [event: "Complete"]
     S_EF1_1 -> S_EF1_2 [event: "reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem"]
     S_EF1_2 -> S_EF1_3 [event: "system: O sistema exibe a mensagem."]
     S_EF1_3 -> S_EF1_4 [event: "ator: O ator confirma a operação."]

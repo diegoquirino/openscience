@@ -341,9 +341,157 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC4 - Exception Flow 1: Erro Inesperado">
+  <testcase name="TC4 - Alternative Flow 3: Visualizar Histórico de Alteração de Parâmetros Ambulatoriais">
     <node_order><![CDATA[4]]></node_order>
     <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Visualizar Histórico de Alteração de Parâmetros Ambulatoriais]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administrador: O ator informa o código interno para importação do procedimento ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administrador: O ator seleciona a opção 'Importar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida informação;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema grava o procedimento informado;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[administrador: O fluxo tem início após o ator selecionar um procedimento para importar/atualizar]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apesenta as informações do prcedimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[10]]></step_number>
+        <actions><![CDATA[administrador: O ator aciona o botão 'Histórico']]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema recupera as informações na base de dados e apresenta as informações das alterações realizadas no registro selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[11]]></step_number>
+        <actions><![CDATA[administrador: acompanha e prossegue enquanto o sistema o fluxo é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo é encerrado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: Voltar">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Voltar]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administrador: O ator informa o código interno para importação do procedimento ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administrador: O ator seleciona a opção 'Importar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida informação;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema grava o procedimento informado;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[administrador: O fluxo tem início após o ator selecionar a opção histórico]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário aciona o botão 'Voltar']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[10]]></step_number>
+        <actions><![CDATA[administrador: O ator aciona o botão 'Voltar']]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna ao fluxo básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Exception Flow 1: Erro Inesperado">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 1: Erro Inesperado]]></summary>
     <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -406,9 +554,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC5 - Exception Flow 2: Escala ativa vinculada ao procedimento">
-    <node_order><![CDATA[5]]></node_order>
-    <externalid><![CDATA[TC5]]></externalid>
+  <testcase name="TC7 - Exception Flow 2: Escala ativa vinculada ao procedimento">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 2: Escala ativa vinculada ao procedimento]]></summary>
     <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -441,9 +589,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC6 - Exception Flow 3: Procedimento não encontrado na central">
-    <node_order><![CDATA[6]]></node_order>
-    <externalid><![CDATA[TC6]]></externalid>
+  <testcase name="TC8 - Exception Flow 3: Procedimento não encontrado na central">
+    <node_order><![CDATA[8]]></node_order>
+    <externalid><![CDATA[TC8]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 3: Procedimento não encontrado na central]]></summary>
     <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -476,9 +624,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC7 - Exception Flow 4: Procedimento não encontrado na base Federal">
-    <node_order><![CDATA[7]]></node_order>
-    <externalid><![CDATA[TC7]]></externalid>
+  <testcase name="TC9 - Exception Flow 4: Procedimento não encontrado na base Federal">
+    <node_order><![CDATA[9]]></node_order>
+    <externalid><![CDATA[TC9]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 4: Procedimento não encontrado na base Federal]]></summary>
     <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -511,9 +659,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC8 - Exception Flow 5: Procedimento importado na central">
-    <node_order><![CDATA[8]]></node_order>
-    <externalid><![CDATA[TC8]]></externalid>
+  <testcase name="TC10 - Exception Flow 5: Procedimento importado na central">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 5: Procedimento importado na central]]></summary>
     <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -546,9 +694,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC9 - Exception Flow 6: Quantidade de retornos superior ao permitido">
-    <node_order><![CDATA[9]]></node_order>
-    <externalid><![CDATA[TC9]]></externalid>
+  <testcase name="TC11 - Exception Flow 6: Quantidade de retornos superior ao permitido">
+    <node_order><![CDATA[11]]></node_order>
+    <externalid><![CDATA[TC11]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 6: Quantidade de retornos superior ao permitido]]></summary>
     <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>

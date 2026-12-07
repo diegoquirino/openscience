@@ -344,9 +344,157 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC4 - Exception Flow 1: Erro Inesperado">
+    <testcase name="TC4 - Alternative Flow 3: Visualizar Histórico de Alteração de Parâmetros Ambulatoriais">
       <node_order><![CDATA[4]]></node_order>
       <externalid><![CDATA[TC4]]></externalid>
+      <version><![CDATA[1]]></version>
+      <summary><![CDATA[Alternative Flow 3: Visualizar Histórico de Alteração de Parâmetros Ambulatoriais]]></summary>
+      <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+      <execution_type><![CDATA[1]]></execution_type>
+      <importance><![CDATA[2]]></importance>
+      <steps>
+        <step>
+          <step_number><![CDATA[1]]></step_number>
+          <actions><![CDATA[administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[administrador: O ator informa o código interno para importação do procedimento ambulatorial;]]></actions>
+          <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
+          <actions><![CDATA[administrador: O ator seleciona a opção 'Importar';]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema valida informação;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[4]]></step_number>
+          <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[5]]></step_number>
+          <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[6]]></step_number>
+          <actions><![CDATA[administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema grava o procedimento informado;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[7]]></step_number>
+          <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[8]]></step_number>
+          <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[9]]></step_number>
+          <actions><![CDATA[administrador: O fluxo tem início após o ator selecionar um procedimento para importar/atualizar]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apesenta as informações do prcedimento]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[10]]></step_number>
+          <actions><![CDATA[administrador: O ator aciona o botão 'Histórico']]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema recupera as informações na base de dados e apresenta as informações das alterações realizadas no registro selecionado]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[11]]></step_number>
+          <actions><![CDATA[administrador: acompanha e prossegue enquanto o sistema o fluxo é encerrado]]></actions>
+          <expectedresults><![CDATA[SYSTEM O fluxo é encerrado]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+      </steps>
+    </testcase>
+    <testcase name="TC5 - Alternative Flow 4: Voltar">
+      <node_order><![CDATA[5]]></node_order>
+      <externalid><![CDATA[TC5]]></externalid>
+      <version><![CDATA[1]]></version>
+      <summary><![CDATA[Alternative Flow 4: Voltar]]></summary>
+      <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+      <execution_type><![CDATA[1]]></execution_type>
+      <importance><![CDATA[2]]></importance>
+      <steps>
+        <step>
+          <step_number><![CDATA[1]]></step_number>
+          <actions><![CDATA[administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[administrador: O ator informa o código interno para importação do procedimento ambulatorial;]]></actions>
+          <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
+          <actions><![CDATA[administrador: O ator seleciona a opção 'Importar';]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema valida informação;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[4]]></step_number>
+          <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[5]]></step_number>
+          <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[6]]></step_number>
+          <actions><![CDATA[administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema grava o procedimento informado;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[7]]></step_number>
+          <actions><![CDATA[administrador: aguarda a exibição da mensagem pelo sistema]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[8]]></step_number>
+          <actions><![CDATA[administrador: O ator confirma mensagem;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[9]]></step_number>
+          <actions><![CDATA[administrador: O fluxo tem início após o ator selecionar a opção histórico]]></actions>
+          <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário aciona o botão 'Voltar']]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[10]]></step_number>
+          <actions><![CDATA[administrador: O ator aciona o botão 'Voltar']]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema retorna ao fluxo básico]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+      </steps>
+    </testcase>
+    <testcase name="TC6 - Exception Flow 1: Erro Inesperado">
+      <node_order><![CDATA[6]]></node_order>
+      <externalid><![CDATA[TC6]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 1: Erro Inesperado]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -409,9 +557,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC5 - Exception Flow 2: Escala ativa vinculada ao procedimento">
-      <node_order><![CDATA[5]]></node_order>
-      <externalid><![CDATA[TC5]]></externalid>
+    <testcase name="TC7 - Exception Flow 2: Escala ativa vinculada ao procedimento">
+      <node_order><![CDATA[7]]></node_order>
+      <externalid><![CDATA[TC7]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 2: Escala ativa vinculada ao procedimento]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -444,9 +592,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC6 - Exception Flow 3: Procedimento não encontrado na central">
-      <node_order><![CDATA[6]]></node_order>
-      <externalid><![CDATA[TC6]]></externalid>
+    <testcase name="TC8 - Exception Flow 3: Procedimento não encontrado na central">
+      <node_order><![CDATA[8]]></node_order>
+      <externalid><![CDATA[TC8]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 3: Procedimento não encontrado na central]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -479,9 +627,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC7 - Exception Flow 4: Procedimento não encontrado na base Federal">
-      <node_order><![CDATA[7]]></node_order>
-      <externalid><![CDATA[TC7]]></externalid>
+    <testcase name="TC9 - Exception Flow 4: Procedimento não encontrado na base Federal">
+      <node_order><![CDATA[9]]></node_order>
+      <externalid><![CDATA[TC9]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 4: Procedimento não encontrado na base Federal]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -514,9 +662,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC8 - Exception Flow 5: Procedimento importado na central">
-      <node_order><![CDATA[8]]></node_order>
-      <externalid><![CDATA[TC8]]></externalid>
+    <testcase name="TC10 - Exception Flow 5: Procedimento importado na central">
+      <node_order><![CDATA[10]]></node_order>
+      <externalid><![CDATA[TC10]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 5: Procedimento importado na central]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -549,9 +697,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC9 - Exception Flow 6: Quantidade de retornos superior ao permitido">
-      <node_order><![CDATA[9]]></node_order>
-      <externalid><![CDATA[TC9]]></externalid>
+    <testcase name="TC11 - Exception Flow 6: Quantidade de retornos superior ao permitido">
+      <node_order><![CDATA[11]]></node_order>
+      <externalid><![CDATA[TC11]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 6: Quantidade de retornos superior ao permitido]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
@@ -1344,56 +1492,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC5 - Alternative Flow 4: Visualizar Solicitação">
+    <testcase name="TC5 - Exception Flow 1: Erro Inesperado">
       <node_order><![CDATA[5]]></node_order>
       <externalid><![CDATA[TC5]]></externalid>
-      <version><![CDATA[1]]></version>
-      <summary><![CDATA[Alternative Flow 4: Visualizar Solicitação]]></summary>
-      <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
-      <execution_type><![CDATA[1]]></execution_type>
-      <importance><![CDATA[2]]></importance>
-      <steps>
-        <step>
-          <step_number><![CDATA[1]]></step_number>
-          <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
-          <execution_type><![CDATA[1]]></execution_type>
-        </step>
-        <step>
-          <step_number><![CDATA[2]]></step_number>
-          <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
-          <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
-          <execution_type><![CDATA[1]]></execution_type>
-        </step>
-        <step>
-          <step_number><![CDATA[3]]></step_number>
-          <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema valida as informações preenchidas.]]></expectedresults>
-          <execution_type><![CDATA[1]]></execution_type>
-        </step>
-        <step>
-          <step_number><![CDATA[4]]></step_number>
-          <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.]]></expectedresults>
-          <execution_type><![CDATA[1]]></execution_type>
-        </step>
-        <step>
-          <step_number><![CDATA[5]]></step_number>
-          <actions><![CDATA[ator: O ator seleciona a solicitação que deseja visualizar.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC173 – Visualizar Ficha de Solicitação.]]></expectedresults>
-          <execution_type><![CDATA[1]]></execution_type>
-        </step>
-        <step>
-          <step_number><![CDATA[6]]></step_number>
-          <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado]]></actions>
-          <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
-          <execution_type><![CDATA[1]]></execution_type>
-        </step>
-      </steps>
-    </testcase>
-    <testcase name="TC6 - Exception Flow 1: Erro Inesperado">
-      <node_order><![CDATA[6]]></node_order>
-      <externalid><![CDATA[TC6]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 1: Erro Inesperado]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
@@ -1420,9 +1521,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC7 - Exception Flow 2: Período não preenchido">
-      <node_order><![CDATA[7]]></node_order>
-      <externalid><![CDATA[TC7]]></externalid>
+    <testcase name="TC6 - Exception Flow 2: Período não preenchido">
+      <node_order><![CDATA[6]]></node_order>
+      <externalid><![CDATA[TC6]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 2: Período não preenchido]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
@@ -1461,9 +1562,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC8 - Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada">
-      <node_order><![CDATA[8]]></node_order>
-      <externalid><![CDATA[TC8]]></externalid>
+    <testcase name="TC7 - Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada">
+      <node_order><![CDATA[7]]></node_order>
+      <externalid><![CDATA[TC7]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
@@ -1508,9 +1609,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC9 - Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias">
-      <node_order><![CDATA[9]]></node_order>
-      <externalid><![CDATA[TC9]]></externalid>
+    <testcase name="TC8 - Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias">
+      <node_order><![CDATA[8]]></node_order>
+      <externalid><![CDATA[TC8]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
@@ -1549,9 +1650,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC10 - Exception Flow 5: Data inicial ou Data final inválida">
-      <node_order><![CDATA[10]]></node_order>
-      <externalid><![CDATA[TC10]]></externalid>
+    <testcase name="TC9 - Exception Flow 5: Data inicial ou Data final inválida">
+      <node_order><![CDATA[9]]></node_order>
+      <externalid><![CDATA[TC9]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 5: Data inicial ou Data final inválida]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
@@ -1590,9 +1691,9 @@
         </step>
       </steps>
     </testcase>
-    <testcase name="TC11 - Exception Flow 6: Data inicial deve ser menor ou igual à data final">
-      <node_order><![CDATA[11]]></node_order>
-      <externalid><![CDATA[TC11]]></externalid>
+    <testcase name="TC10 - Exception Flow 6: Data inicial deve ser menor ou igual à data final">
+      <node_order><![CDATA[10]]></node_order>
+      <externalid><![CDATA[TC10]]></externalid>
       <version><![CDATA[1]]></version>
       <summary><![CDATA[Exception Flow 6: Data inicial deve ser menor ou igual à data final]]></summary>
       <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
@@ -2529,7 +2630,7 @@
         </step>
         <step>
           <step_number><![CDATA[4]]></step_number>
-          <actions><![CDATA[administradorFederal: O Ator informa um código interno para o procedimento ambulatorial;]]></actions>
+          <actions><![CDATA[administradorFederal: O Ator informa um código interno para o procedimento ambulatorial e o CBO correspondente]]></actions>
           <expectedresults><![CDATA[SYSTEM O Sistema habilita o botão 'Importar';]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
@@ -2617,7 +2718,7 @@
         </step>
         <step>
           <step_number><![CDATA[4]]></step_number>
-          <actions><![CDATA[administradorFederal: O Ator altera a descrição do procedimento;]]></actions>
+          <actions><![CDATA[administradorFederal: O Ator altera a descrição do procedimento e(ou) do CBO]]></actions>
           <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
@@ -2991,23 +3092,29 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
           <expectedresults><![CDATA[SYSTEM O caso de uso é encerrado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3026,41 +3133,47 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: seleciona e aciona a opção Procedimento não Regulado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[5]]></step_number>
+          <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[solicitante: aguarda a exibição da mensagem pelo sistema]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem. Quando não existir vagas o sistema deve apresentar a mensagem.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[6]]></step_number>
+          <step_number><![CDATA[7]]></step_number>
           <actions><![CDATA[ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[7]]></step_number>
+          <step_number><![CDATA[8]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado]]></actions>
           <expectedresults><![CDATA[SYSTEM O Fluxo é encerrado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3079,59 +3192,65 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: seleciona e aciona a opção Procedimento Regulado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema exibe a tela com os dados informados do paciente, do procedimento e da solicitação.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[5]]></step_number>
+          <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica que o perfil logado é diferente do perfil de]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica que o perfil logado é diferente do perfil de Regulador/Autorizador.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[6]]></step_number>
+          <step_number><![CDATA[7]]></step_number>
           <actions><![CDATA[solicitante: aguarda a exibição da mensagem pelo sistema]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema verifica que o procedimento é regulado e apresenta mensagem.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[7]]></step_number>
+          <step_number><![CDATA[8]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Solicitar'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para a realização da solicitação;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[8]]></step_number>
+          <step_number><![CDATA[9]]></step_number>
           <actions><![CDATA[ator: O ator altera/preenche as informações necessárias e seleciona a opção 'REGULAÇÃO' e aciona a opção 'Enviar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[9]]></step_number>
+          <step_number><![CDATA[10]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema direciona para o UC 173 Visualizar ficha de Solicitação;]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[10]]></step_number>
+          <step_number><![CDATA[11]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado]]></actions>
           <expectedresults><![CDATA[SYSTEM O Fluxo é encerrado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3150,35 +3269,41 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: seleciona e aciona a opção Selecionar Item de Procedimento de grupo]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela com os procedimentos disponíveis para seleção.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[5]]></step_number>
+          <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[ator: O ator seleciona os itens desejados e aciona a opção 'Confirmar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[6]]></step_number>
+          <step_number><![CDATA[7]]></step_number>
           <actions><![CDATA[solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o passo, conforme situação: Procedimento não regulado: passo 1 do fluxo FA01; Procedimento regulado: passo 1 do fluxo FA02.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3197,35 +3322,41 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: seleciona e aciona a opção Procedimento Regulado Perfil Regulador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[5]]></step_number>
+          <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[6]]></step_number>
+          <step_number><![CDATA[7]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado]]></actions>
           <expectedresults><![CDATA[SYSTEM O Fluxo é encerrado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3244,41 +3375,47 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[5]]></step_number>
+          <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Solicitar'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para a realização da solicitação;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[6]]></step_number>
+          <step_number><![CDATA[7]]></step_number>
           <actions><![CDATA[ator: O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[7]]></step_number>
+          <step_number><![CDATA[8]]></step_number>
           <actions><![CDATA[solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o passo, conforme situação: FA02 passo 5 para solicitar regulação;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3297,23 +3434,29 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[ator: O ator seleciona a opção 'Voltar'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para tela anterior.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3332,23 +3475,29 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[ator: O ator a qualquer momento pode acionar a opção para 'Exibir lista detalhada' dos telefones do paciente. Caso o ator não queira mais visualizar os telefones da lista é necessário acionar a opção 'Fechar'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA02, passo 5]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3367,29 +3516,35 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[solicitante: seleciona e aciona a opção Procedimento regulado encaminhado ao regulador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[5]]></step_number>
+          <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA04, passo 2.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3408,23 +3563,29 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema verifica que os campos obrigatórios não foram preenchidos.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a mensagem]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema apresenta a mensagem.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[4]]></step_number>
+          <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o passo, conforme origem: Fluxo Básico, passo 3; Fluxo FA02, passo 6; Fluxo FA03, passo 2.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3443,11 +3604,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado]]></actions>
           <expectedresults><![CDATA[SYSTEM O fluxo é encerrado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3466,17 +3633,23 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema verifica que o CID informado não é válido e apresenta mensagem]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado]]></actions>
           <expectedresults><![CDATA[SYSTEM O fluxo é encerrado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3495,11 +3668,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, pendente para o usuário e apresenta as mensagens juntas na tela de acordo com a regra.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, pendente para o usuário e apresenta as mensagens juntas na tela de acordo com a regra.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo básico, passo 2]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3518,11 +3697,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, marcada para o mesmo usuário e apresenta as mensagens juntas na tela.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, marcada para o mesmo usuário e apresenta as mensagens juntas na tela.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA01, passo 2 apresentando as vagas disponíveis.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3541,17 +3726,23 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que o procedimento não é regulado e foi encaminhado ao regulador por não haver vaga disponível, porém já possui um mesmo procedimento pendente para este paciente e apresenta as mensagens.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que o procedimento não é regulado e foi encaminhado ao regulador por não haver vaga disponível, porém já possui um mesmo procedimento pendente para este paciente e apresenta as mensagens.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para a tela anterior.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
           <expectedresults><![CDATA[SYSTEM O fluxo é finalizado.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3570,11 +3761,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que o sexo do paciente é incompatível com sexo configurado para o procedimento e apresenta mensagem na tela]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que o sexo do paciente é incompatível com sexo configurado para o procedimento e apresenta mensagem na tela]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo básico, passo 2]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3593,17 +3790,23 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que a idade do paciente é incompatível com a idade configurada para o procedimento e apresenta mensagem na tela]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que a idade do paciente é incompatível com a idade configurada para o procedimento e apresenta mensagem na tela]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo básico, passo 2]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o passo, conforme situação: Fluxo básico, passo 2 FA03, passo 1]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3622,11 +3825,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema verifica que não é possível realizar retorno de acordo com a configuração do procedimento e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema verifica que não é possível realizar retorno de acordo com a configuração do procedimento e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo básico, passo 2]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3645,11 +3854,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema verifica que a quantidade máxima de retornos no período e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema verifica que a quantidade máxima de retornos no período e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo básico, passo 2]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3668,11 +3883,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que o profissional selecionado para realizar o retorno é diferente do profissional que realizou a consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que o profissional selecionado para realizar o retorno é diferente do profissional que realizou a consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA01, passo 2.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3691,11 +3912,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que a data da consulta de retorno é no mesmo dia da data de consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que a data da consulta de retorno é no mesmo dia da data de consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA01, passo 2.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3714,11 +3941,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema verifica que a data da consulta de retorno é menor que a data de consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema verifica que a data da consulta de retorno é menor que a data de consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA01, passo 2.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3737,11 +3970,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que foi selecionado um ou mais itens no retorno do procedimento que não foram selecionados na consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que foi selecionado um ou mais itens no retorno do procedimento que não foram selecionados na consulta de primeira vez e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA03, passo 1.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3760,11 +3999,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que existe uma marcação dentro do intervalo configurado para o procedimento e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que existe uma marcação dentro do intervalo configurado para o procedimento e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA01, passo 2.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3783,17 +4028,23 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
-          <step_number><![CDATA[3]]></step_number>
+          <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'OK']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo Básico, passo 3;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3812,11 +4063,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'OK']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA03, passo 2;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3835,11 +4092,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema identifica que nenhum item do grupo foi selecionado e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema identifica que nenhum item do grupo foi selecionado e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator aciona a opção 'OK']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA03, passo 2;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3858,11 +4121,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema verifica que existe uma limitação de horário para o município pactuado e apresenta mensagem.]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema verifica que existe uma limitação de horário para o município pactuado e apresenta mensagem.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona a opção 'Voltar']]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna para o Fluxo Básico, passo 3;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
@@ -3881,11 +4150,17 @@
         <step>
           <step_number><![CDATA[1]]></step_number>
           <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-          <expectedresults><![CDATA[SYSTEM O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
+          <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+          <expectedresults><![CDATA[SYSTEM O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[ator: O ator seleciona a opção 'Voltar';]]></actions>
           <expectedresults><![CDATA[SYSTEM O sistema retorna ao Fluxo Básico, passo 1.]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>

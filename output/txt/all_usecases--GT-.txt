@@ -1,8 +1,8 @@
 System:	SISREG
 Use Case:	All Use Cases
-Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 103 test case(s)	Creation Date:	06/12/2026
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 104 test case(s)	Creation Date:	06/12/2026
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -18,7 +18,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 9	administrador: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O caso de Uso é finalizado.		
 Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Excluir Procedimento Importado da central			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -45,7 +45,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 20	administrador: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O caso de Uso é finalizado.		
 Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Editar Procedimento Importado na central			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -74,8 +74,43 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 22	administrador: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O caso de Uso é finalizado.		
 Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Visualizar Histórico de Alteração de Parâmetros Ambulatoriais			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+4	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+5	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+6	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+7	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+8	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+9	administrador: O fluxo tem início após o ator selecionar um procedimento para importar/atualizar		SYSTEM O sistema apesenta as informações do prcedimento		
+10	administrador: O ator aciona o botão 'Histórico'		SYSTEM O sistema recupera as informações na base de dados e apresenta as informações das alterações realizadas no registro selecionado		
+11	administrador: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado		
+Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
+
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Voltar			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+4	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+5	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+6	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+7	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+8	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+9	administrador: O fluxo tem início após o ator selecionar a opção histórico		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário aciona o botão 'Voltar'		
+10	administrador: O ator aciona o botão 'Voltar'		SYSTEM O sistema retorna ao fluxo básico		
+Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
+
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -90,8 +125,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 9	administrador: O ator confirma a operação;		SYSTEM O caso de uso é finalizado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
-Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Escala ativa vinculada ao procedimento			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -101,8 +136,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 12 do fluxo básico com as informações do procedimento selecionado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
-Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Procedimento não encontrado na central			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -112,8 +147,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
-Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Procedimento não encontrado na base Federal			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -123,8 +158,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
-Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Procedimento importado na central			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -134,8 +169,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
-Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	2.0
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Quantidade de retornos superior ao permitido			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -145,7 +180,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -158,7 +193,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	executante: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
 Postcondition:	Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos.
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Confirmar Agenda			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -172,7 +207,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 7	executante: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado		
 Postcondition:	Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos.
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Imprimir Agenda			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -186,7 +221,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 7	executante: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos.
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -199,7 +234,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Data inicial ou Data final não preenchida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -212,7 +247,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Data inicial ou Data final inválida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -225,7 +260,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Data inicial deve ser menor ou igual a data final			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -238,7 +273,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Campos obrigatórios para consultar ou confirmar a agenda			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -251,7 +286,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -264,7 +299,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 7: Agendamento não encontrado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -277,7 +312,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	executante: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 8: Intervalo especificado não pode exceder a 7 dias			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -290,7 +325,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC037 – Manter Agenda	Version:	1.0
+Use Case:	UC037 – Manter Agenda	Version:	2.0
 Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 9: Nenhum resultado encontrado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
@@ -304,7 +339,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 7	executante: O fluxo exceção é encerrado.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
@@ -316,7 +351,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Alterar Status de Aviso			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
@@ -329,7 +364,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Visualizar Autorização			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
@@ -342,7 +377,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 3: Limpar			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
@@ -353,21 +388,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 4	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
-Description:	Alternative Flow 4: Visualizar Solicitação			Execution Date:	
-Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
-#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
-2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
-3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema valida as informações preenchidas.		
-4	reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas		SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.		
-5	ator: O ator seleciona a solicitação que deseja visualizar.		SYSTEM O sistema direciona para o UC173 – Visualizar Ficha de Solicitação.		
-6	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
-Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
-
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
-Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -376,8 +398,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 3	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
-Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Período não preenchido			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -388,8 +410,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
-Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -401,8 +423,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	reguladorAutorizador: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
-Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -413,8 +435,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
-Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Data inicial ou Data final inválida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -425,8 +447,8 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
-Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	2.0
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Data inicial deve ser menor ou igual à data final			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -437,7 +459,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -449,7 +471,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Alterar Status de Aviso			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -462,7 +484,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Visualizar Autorização			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -475,7 +497,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -485,7 +507,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 3	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Data não preenchida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -497,7 +519,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Período não preenchido			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -509,7 +531,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -521,7 +543,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Data inválida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -533,7 +555,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Data inicial deve ser menor ou igual à data final			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -545,7 +567,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 7: Nenhuma Solicitação marcada pela fila de espera encontrada			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -558,7 +580,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	administradorMunicipal: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -570,7 +592,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Alterar Status de Aviso			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -583,7 +605,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Visualizar Autorização			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -596,7 +618,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -606,7 +628,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 3	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Data não preenchida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -618,7 +640,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Período não preenchido			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -630,7 +652,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -642,7 +664,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Data inválida			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -654,7 +676,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Data inicial deve ser menor ou igual à data final			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -666,7 +688,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	2.0
 Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 7: Nenhuma Solicitação marcada pela fila de espera encontrada			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
@@ -679,7 +701,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema. As informações de e
 6	administradorMunicipal: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -689,7 +711,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 3	administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado		SYSTEM O caso de uso é encerrado.		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Importar procedimento ambulatorial			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -697,13 +719,13 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 1	administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.		SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.		
 2	administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.		SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).		
 3	administradorFederal: No passo 4 do fluxo básico, caso o ator queira importar um procedimento ambulatorial do SIGTAP; O Ator seleciona a opção 'Importar' na célula em que o procedimento esta disponível para importação;		SYSTEM O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;		
-4	administradorFederal: O Ator informa um código interno para o procedimento ambulatorial;		SYSTEM O Sistema habilita o botão 'Importar';		
+4	administradorFederal: O Ator informa um código interno para o procedimento ambulatorial e o CBO correspondente		SYSTEM O Sistema habilita o botão 'Importar';		
 5	administradorFederal: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema apresenta mensagem;		
 6	administradorFederal: O Ator confirma a mensagem;		SYSTEM O Sistema apresenta mensagem;		
 7	administradorFederal: O Ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo [FA01.2] do fluxo alternativo .		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Detalhar procedimento ambulatorial			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -714,7 +736,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administradorFederal: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O fluxo alternativo é finalizado.		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 3: Alterar procedimento ambulatorial			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -722,13 +744,13 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 1	administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.		SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.		
 2	administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.		SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).		
 3	administradorFederal: Nos passos [FA02.2] e [FA08.1] do fluxo alternativo, caso o ator queira alterar um procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Editar' disponível na célula do procedimento ambulatorial que deseja alterar;		SYSTEM O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;		
-4	administradorFederal: O Ator altera a descrição do procedimento;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';		
+4	administradorFederal: O Ator altera a descrição do procedimento e(ou) do CBO		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';		
 5	administradorFederal: O Ator seleciona a opção 'Salvar';		SYSTEM O Sistema apresenta mensagem;		
 6	administradorFederal: O Ator confirma a mensagem;		SYSTEM O Sistema apresenta mensagem;		
 7	administradorFederal: O Ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo [FA03.2] do fluxo alternativo .		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 4: Excluir procedimento ambulatorial			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -742,7 +764,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 7	administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado		SYSTEM O caso de uso é encerrado.		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 5: Voltar			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -754,7 +776,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 5	administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado		SYSTEM O caso de uso é encerrado.		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 6: Sugerir número para procedimento interno			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -765,7 +787,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administradorFederal: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O fluxo retorna ao passo [FA01.4] do fluxo alternativo .		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 7: Cancelar			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -775,7 +797,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 3	administradorFederal: Nos passos [FA01.6] e [FA08.9] do fluxo alternativo, caso o ator queira cancelar a operação; O Ator seleciona a opção 'Cancelar';		SYSTEM O Sistema mantem na tela de origem.		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 8: Alterar código unificado			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -792,7 +814,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 10	administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado		SYSTEM O caso de uso é encerrado.		
 Postcondition:	Procedimento ambulatorial disponível no SIGTAP importado no Sistema.
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Erro não esperado ao excluir o procedimento.			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -803,7 +825,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administradorFederal: O Ator confirma mensagem;		SYSTEM O Sistema retorna ao passo [FA03.2] do fluxo alternativo .		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Código interno já existente			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -814,7 +836,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administradorFederal: O Ator confirma mensagem;		SYSTEM O Sistema retorna ao passo [FA03.2] do fluxo alternativo .		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Test Case ID:	TC13	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Procedimento possui escala cadastrada			Execution Date:	
 Precondition:	O Ator precisa estar autenticado no Sistema.
@@ -825,309 +847,338 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 4	administradorFederal: O Ator confirma mensagem;		SYSTEM O Sistema retorna ao passo [FA03.2] do fluxo alternativo .		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: acompanha e prossegue enquanto o sistema o caso de uso é encerrado		SYSTEM O caso de uso é encerrado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: acompanha e prossegue enquanto o sistema o caso de uso é encerrado		SYSTEM O caso de uso é encerrado.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Procedimento não Regulado			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: seleciona e aciona a opção Procedimento não Regulado		SYSTEM O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação.		
-5	solicitante: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem. Quando não existir vagas o sistema deve apresentar a mensagem.		
-6	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.		
-7	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: seleciona e aciona a opção Procedimento não Regulado		SYSTEM O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação.		
+6	solicitante: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem. Quando não existir vagas o sistema deve apresentar a mensagem.		
+7	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.		
+8	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Procedimento Regulado			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: seleciona e aciona a opção Procedimento Regulado		SYSTEM O sistema exibe a tela com os dados informados do paciente, do procedimento e da solicitação.		
-5	solicitante: acompanha e prossegue enquanto o sistema identifica que o perfil logado é diferente do perfil de		SYSTEM O sistema identifica que o perfil logado é diferente do perfil de Regulador/Autorizador.		
-6	solicitante: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema verifica que o procedimento é regulado e apresenta mensagem.		
-7	ator: O ator aciona a opção 'Solicitar'.		SYSTEM O sistema apresenta a tela para a realização da solicitação;		
-8	ator: O ator altera/preenche as informações necessárias e seleciona a opção 'REGULAÇÃO' e aciona a opção 'Enviar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior.		SYSTEM O sistema valida as informações inseridas.		
-9	solicitante: acompanha e prossegue enquanto o sistema direciona para o UC 173 Visualizar ficha de Solicitação;		SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;		
-10	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: seleciona e aciona a opção Procedimento Regulado		SYSTEM O sistema exibe a tela com os dados informados do paciente, do procedimento e da solicitação.		
+6	solicitante: acompanha e prossegue enquanto o sistema identifica que o perfil logado é diferente do perfil de		SYSTEM O sistema identifica que o perfil logado é diferente do perfil de Regulador/Autorizador.		
+7	solicitante: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema verifica que o procedimento é regulado e apresenta mensagem.		
+8	ator: O ator aciona a opção 'Solicitar'.		SYSTEM O sistema apresenta a tela para a realização da solicitação;		
+9	ator: O ator altera/preenche as informações necessárias e seleciona a opção 'REGULAÇÃO' e aciona a opção 'Enviar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior.		SYSTEM O sistema valida as informações inseridas.		
+10	solicitante: acompanha e prossegue enquanto o sistema direciona para o UC 173 Visualizar ficha de Solicitação;		SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;		
+11	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 3: Selecionar Item de Procedimento de grupo			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: seleciona e aciona a opção Selecionar Item de Procedimento de grupo		SYSTEM O sistema apresenta a tela com os procedimentos disponíveis para seleção.		
-5	ator: O ator seleciona os itens desejados e aciona a opção 'Confirmar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema valida as informações inseridas.		
-6	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: Procedimento não regulado: passo 1 do fluxo FA01; Procedimento regulado: passo 1 do fluxo FA02.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: seleciona e aciona a opção Selecionar Item de Procedimento de grupo		SYSTEM O sistema apresenta a tela com os procedimentos disponíveis para seleção.		
+6	ator: O ator seleciona os itens desejados e aciona a opção 'Confirmar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema valida as informações inseridas.		
+7	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: Procedimento não regulado: passo 1 do fluxo FA01; Procedimento regulado: passo 1 do fluxo FA02.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 4: Procedimento Regulado Perfil Regulador			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: seleciona e aciona a opção Procedimento Regulado Perfil Regulador		SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem.		
-5	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.		
-6	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: seleciona e aciona a opção Procedimento Regulado Perfil Regulador		SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem.		
+6	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.		
+7	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 5: Procedimento não regulado encaminhado ao regulador			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador		SYSTEM O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'.		
-5	ator: O ator aciona a opção 'Solicitar'.		SYSTEM O sistema apresenta a tela para a realização da solicitação;		
-6	ator: O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar'		SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;		
-7	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: FA02 passo 5 para solicitar regulação;		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador		SYSTEM O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'.		
+6	ator: O ator aciona a opção 'Solicitar'.		SYSTEM O sistema apresenta a tela para a realização da solicitação;		
+7	ator: O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar'		SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;		
+8	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: FA02 passo 5 para solicitar regulação;		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 6: Voltar			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	ator: O ator seleciona a opção 'Voltar'.		SYSTEM O sistema retorna para tela anterior.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	ator: O ator seleciona a opção 'Voltar'.		SYSTEM O sistema retorna para tela anterior.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 7: Exibir listada detalhada Telefones			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	ator: O ator a qualquer momento pode acionar a opção para 'Exibir lista detalhada' dos telefones do paciente. Caso o ator não queira mais visualizar os telefones da lista é necessário acionar a opção 'Fechar'.		SYSTEM O sistema retorna para o FA02, passo 5		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	ator: O ator a qualquer momento pode acionar a opção para 'Exibir lista detalhada' dos telefones do paciente. Caso o ator não queira mais visualizar os telefones da lista é necessário acionar a opção 'Fechar'.		SYSTEM O sistema retorna para o FA02, passo 5		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 8: Procedimento regulado encaminhado ao regulador			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-3	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-4	solicitante: seleciona e aciona a opção Procedimento regulado encaminhado ao regulador		SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.		
-5	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o FA04, passo 2.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
+4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
+5	solicitante: seleciona e aciona a opção Procedimento regulado encaminhado ao regulador		SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.		
+6	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o FA04, passo 2.		
 Postcondition:	Não se aplica.
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Campos obrigatórios			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema verifica que os campos obrigatórios não foram preenchidos.		
-3	solicitante: acompanha e prossegue enquanto o sistema apresenta a mensagem		SYSTEM O sistema apresenta a mensagem.		
-4	ator: O ator aciona a opção 'OK'.		SYSTEM O sistema retorna para o passo, conforme origem: Fluxo Básico, passo 3; Fluxo FA02, passo 6; Fluxo FA03, passo 2.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema verifica que os campos obrigatórios não foram preenchidos.		
+4	solicitante: acompanha e prossegue enquanto o sistema apresenta a mensagem		SYSTEM O sistema apresenta a mensagem.		
+5	ator: O ator aciona a opção 'OK'.		SYSTEM O sistema retorna para o passo, conforme origem: Fluxo Básico, passo 3; Fluxo FA02, passo 6; Fluxo FA03, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Paciente com registro de Óbito			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;		
-2	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;		
+3	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: CID inválido			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema verifica que o CID informado não é válido e apresenta mensagem		
-3	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema verifica que o CID informado não é válido e apresenta mensagem		
+4	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC13	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Existência de uma solicitação pendente			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, pendente para o usuário e apresenta as mensagens juntas na tela de acordo com a regra.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, pendente para o usuário e apresenta as mensagens juntas na tela de acordo com a regra.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC14	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Existência de solicitação marcada para o usuário.			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, marcada para o mesmo usuário e apresenta as mensagens juntas na tela.		
-2	ator: O ator aciona a opção 'Voltar'.		SYSTEM O sistema retorna para o FA01, passo 2 apresentando as vagas disponíveis.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, marcada para o mesmo usuário e apresenta as mensagens juntas na tela.		
+3	ator: O ator aciona a opção 'Voltar'.		SYSTEM O sistema retorna para o FA01, passo 2 apresentando as vagas disponíveis.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC15	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Procedimento não regulado pendente na regulação			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que o procedimento não é regulado e foi encaminhado ao regulador por não haver vaga disponível, porém já possui um mesmo procedimento pendente para este paciente e apresenta as mensagens.		
-2	ator: O ator aciona a opção 'Voltar'.		SYSTEM O sistema retorna para a tela anterior.		
-3	solicitante: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O fluxo é finalizado.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que o procedimento não é regulado e foi encaminhado ao regulador por não haver vaga disponível, porém já possui um mesmo procedimento pendente para este paciente e apresenta as mensagens.		
+3	ator: O ator aciona a opção 'Voltar'.		SYSTEM O sistema retorna para a tela anterior.		
+4	solicitante: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O fluxo é finalizado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC16	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 7: Sexo do paciente incompatível com o procedimento			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que o sexo do paciente é incompatível com sexo configurado para o procedimento e apresenta mensagem na tela		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que o sexo do paciente é incompatível com sexo configurado para o procedimento e apresenta mensagem na tela		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC17	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 8: Idade do paciente incompatível com o procedimento			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que a idade do paciente é incompatível com a idade configurada para o procedimento e apresenta mensagem na tela		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
-3	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: Fluxo básico, passo 2 FA03, passo 1		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que a idade do paciente é incompatível com a idade configurada para o procedimento e apresenta mensagem na tela		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
+4	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: Fluxo básico, passo 2 FA03, passo 1		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC18	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 9: Retorno não permitido para o procedimento			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema verifica que não é possível realizar retorno de acordo com a configuração do procedimento e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que não é possível realizar retorno de acordo com a configuração do procedimento e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC19	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 10: Quantidade máxima de retornos atingida			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema verifica que a quantidade máxima de retornos no período e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que a quantidade máxima de retornos no período e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC20	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 11: Profissional de retorno diferente do profissional da 1º vez			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que o profissional selecionado para realizar o retorno é diferente do profissional que realizou a consulta de primeira vez e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que o profissional selecionado para realizar o retorno é diferente do profissional que realizou a consulta de primeira vez e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC21	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 12: Data de retorno é no mesmo dia da consulta de 1º vez			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que a data da consulta de retorno é no mesmo dia da data de consulta de primeira vez e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que a data da consulta de retorno é no mesmo dia da data de consulta de primeira vez e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC22	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 13: Data de retorno é anterior à data de primeira vez			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema verifica que a data da consulta de retorno é menor que a data de consulta de primeira vez e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que a data da consulta de retorno é menor que a data de consulta de primeira vez e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC23	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 14: Consulta de 1ª vez inexistente para um ou mais itens			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que foi selecionado um ou mais itens no retorno do procedimento que não foram selecionados na consulta de primeira vez e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA03, passo 1.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que foi selecionado um ou mais itens no retorno do procedimento que não foram selecionados na consulta de primeira vez e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA03, passo 1.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC24	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 15: Existência de uma marcação recente para o usuário			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que existe uma marcação dentro do intervalo configurado para o procedimento e apresenta mensagem.		
-2	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que existe uma marcação dentro do intervalo configurado para o procedimento e apresenta mensagem.		
+3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC25	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 16: Data inválida			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-2	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.		
-3	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o Fluxo Básico, passo 3;		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
+3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.		
+4	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o Fluxo Básico, passo 3;		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC26	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 17: Quantidade de itens selecionados maior que o permitido			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.		
-2	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o FA03, passo 2;		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que a data informada é inválida e apresenta mensagem.		
+3	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o FA03, passo 2;		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC27	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 18: Nenhum item de grupo selecionado			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema identifica que nenhum item do grupo foi selecionado e apresenta mensagem.		
-2	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o FA03, passo 2;		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que nenhum item do grupo foi selecionado e apresenta mensagem.		
+3	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o FA03, passo 2;		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC28	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 19: Horário de acesso para os municípios pactuados não permitido			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema verifica que existe uma limitação de horário para o município pactuado e apresenta mensagem.		
-2	ator: O ator seleciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo Básico, passo 3;		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que existe uma limitação de horário para o município pactuado e apresenta mensagem.		
+3	ator: O ator seleciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo Básico, passo 3;		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	1.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
 Test Case ID:	TC29	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 20: Solicitação já existente para o usuário.			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;		
-2	ator: O ator seleciona a opção 'Voltar';		SYSTEM O sistema retorna ao Fluxo Básico, passo 1.		
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;		
+3	ator: O ator seleciona a opção 'Voltar';		SYSTEM O sistema retorna ao Fluxo Básico, passo 1.		
 Postcondition:	Flow interrupted due to exception / error
 
-Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	1.0
+Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	2.0
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
@@ -1138,7 +1189,7 @@ Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis a
 4	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
 Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
 
-Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	1.0
+Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	2.0
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Visualizar Ficha de Autorização Reduzida			Execution Date:	
 Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
@@ -1150,7 +1201,7 @@ Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis a
 5	ator: O ator visualiza a ficha de autorização reduzida;		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
 
-Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	1.0
+Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	2.0
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Exibir Lista Detalhada de Telefones			Execution Date:	
 Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
@@ -1162,7 +1213,7 @@ Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis a
 5	ator: O ator visualiza tela (pop-up) lista detalhada de telefones;		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
 
-Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	1.0
+Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	2.0
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 3: Exibir Histórico de Observações			Execution Date:	
 Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
@@ -1174,7 +1225,7 @@ Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis a
 5	ator: O ator visualiza a tela (pop-up) de observações;		SYSTEM O fluxo alternativo é encerrado.		
 Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
 
-Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	1.0
+Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	2.0
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 4: Fechar			Execution Date:	
 Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.

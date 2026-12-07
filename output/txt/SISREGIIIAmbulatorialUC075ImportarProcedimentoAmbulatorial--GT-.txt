@@ -1,5 +1,5 @@
 System:	SISREG
-Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	1.0
+Use Case:	UC075 – Importar Procedimento Ambulatorial	Version:	2.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 12 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
@@ -18,7 +18,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 1	administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.		SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.		
 2	administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.		SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).		
 3	administradorFederal: No passo 4 do fluxo básico, caso o ator queira importar um procedimento ambulatorial do SIGTAP; O Ator seleciona a opção 'Importar' na célula em que o procedimento esta disponível para importação;		SYSTEM O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;		
-4	administradorFederal: O Ator informa um código interno para o procedimento ambulatorial;		SYSTEM O Sistema habilita o botão 'Importar';		
+4	administradorFederal: O Ator informa um código interno para o procedimento ambulatorial e o CBO correspondente		SYSTEM O Sistema habilita o botão 'Importar';		
 5	administradorFederal: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema apresenta mensagem;		
 6	administradorFederal: O Ator confirma a mensagem;		SYSTEM O Sistema apresenta mensagem;		
 7	administradorFederal: O Ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo [FA01.2] do fluxo alternativo .		
@@ -41,7 +41,7 @@ Precondition:	O Ator precisa estar autenticado no Sistema.
 1	administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.		SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.		
 2	administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.		SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).		
 3	administradorFederal: Nos passos [FA02.2] e [FA08.1] do fluxo alternativo, caso o ator queira alterar um procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Editar' disponível na célula do procedimento ambulatorial que deseja alterar;		SYSTEM O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;		
-4	administradorFederal: O Ator altera a descrição do procedimento;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';		
+4	administradorFederal: O Ator altera a descrição do procedimento e(ou) do CBO		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';		
 5	administradorFederal: O Ator seleciona a opção 'Salvar';		SYSTEM O Sistema apresenta mensagem;		
 6	administradorFederal: O Ator confirma a mensagem;		SYSTEM O Sistema apresenta mensagem;		
 7	administradorFederal: O Ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo [FA03.2] do fluxo alternativo .		

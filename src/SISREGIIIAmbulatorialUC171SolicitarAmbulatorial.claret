@@ -1,7 +1,7 @@
 systemName "SISREG"
 usecase "UC171 – Solicitar Ambulatorial" {
-  version "1.0" type "Creation" user "author-05" date "19/01/2017"
-  requirements "PE01 – UC174 – Visualizar Ficha de Autorização PE02 – UC173 – Visualizar Ficha de Solicitação PI03 – UC175 – Executar Rotina Fila de Espera"
+  version "2.0" type "Modification" user "author-06" date "05/02/2018"
+  requirements "PE01 – UC174 – Visualizar Ficha de Autorização PE02 – UC173 – Visualizar Ficha de Solicitação PI01 – UC169 – Manter Paciente no CadSus Web"
   actor ator "Ator"
   actor executanteSolicitante "Perfil responsável por solicitar e ou agendar procedimentos ambulatoriais."
   actor reguladorAutorizador "Perfil responsável por solicitar e ou autorizar procedimentos ambulatoriais."
@@ -9,13 +9,15 @@ usecase "UC171 – Solicitar Ambulatorial" {
   preCondition "Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;"
   basic {
     step 1 ator "Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial."
-    step 2 system "O sistema apresenta a tela para solicitação de consulta ambulatorial." ef[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]
-    step 3 ator "O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'."
-    step 4 system "O sistema valida as informações inseridas." ef[1, 3, 16]
-    step 5 solicitante "acompanha e prossegue enquanto o sistema identifica o procedimento selecionado"
-    step 6 system "O sistema identifica o procedimento selecionado."
-    step 7 solicitante "acompanha e prossegue enquanto o sistema o caso de uso é encerrado" af[1, 2, 3, 4, 5, 6, 7, 8]
-    step 8 system "O caso de uso é encerrado."
+    step 2 system "O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente."
+    step 3 solicitante "acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial"
+    step 4 system "O sistema apresenta a tela para solicitação de consulta ambulatorial." ef[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]
+    step 5 ator "O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'."
+    step 6 system "O sistema valida as informações inseridas." ef[1, 3, 16]
+    step 7 solicitante "acompanha e prossegue enquanto o sistema identifica o procedimento selecionado"
+    step 8 system "O sistema identifica o procedimento selecionado."
+    step 9 solicitante "acompanha e prossegue enquanto o sistema o caso de uso é encerrado" af[1, 2, 3, 4, 5, 6, 7, 8]
+    step 10 system "O caso de uso é encerrado."
   }
   alternative 1 "Procedimento não Regulado" {
     step 1 solicitante "seleciona e aciona a opção Procedimento não Regulado"

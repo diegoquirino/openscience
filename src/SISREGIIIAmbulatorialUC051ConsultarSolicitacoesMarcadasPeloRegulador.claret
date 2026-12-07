@@ -1,7 +1,7 @@
 systemName "SISREG"
 usecase "UC051 – Consultar Solicitações Marcadas Pelo Regulador" {
-  version "1.0" type "Creation" user "author-06" date "23/03/2018"
-  requirements "PE01 – UC174 Visualizar Ficha de Autorização. PE02 – UC173 Visualizar Ficha de Solicitação."
+  version "2.0" type "Modification" user "author-06" date "03/04/2018"
+  requirements "PE01 – UC174 Visualizar Ficha de Autorização."
   actor administradorMunicipal "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
   actor ator "Ator"
   actor coordenadorDeUnidade "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
@@ -18,7 +18,7 @@ usecase "UC051 – Consultar Solicitações Marcadas Pelo Regulador" {
     step 6 system "O sistema valida as informações preenchidas." ef[2, 4, 5, 6]
     step 7 reguladorAutorizador "acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas"
     step 8 system "O sistema apresenta o resultado da pesquisa conforme as informações preenchidas." ef[3]
-    step 9 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado" af[1, 2, 4]
+    step 9 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado" af[1, 2]
     step 10 system "O fluxo básico é encerrado."
   }
   alternative 1 "Alterar Status de Aviso" {
@@ -36,12 +36,6 @@ usecase "UC051 – Consultar Solicitações Marcadas Pelo Regulador" {
   alternative 3 "Limpar" {
     step 1 ator "O ator seleciona a opção 'Limpar'."
     step 2 system "O sistema limpa os campos preenchidos."
-    step 3 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
-    step 4 system "O fluxo alternativo é encerrado."
-  }
-  alternative 4 "Visualizar Solicitação" {
-    step 1 ator "O ator seleciona a solicitação que deseja visualizar."
-    step 2 system "O sistema direciona para o UC173 – Visualizar Ficha de Solicitação."
     step 3 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
     step 4 system "O fluxo alternativo é encerrado."
   }

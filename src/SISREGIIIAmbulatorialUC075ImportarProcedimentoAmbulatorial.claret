@@ -1,6 +1,6 @@
 systemName "SISREG"
 usecase "UC075 – Importar Procedimento Ambulatorial" {
-  version "1.0" type "Creation" user "author-05" date "11/11/2015"
+  version "2.0" type "Modification" user "author-06" date "25/07/2019"
   actor administradorFederal "Ator responsável por consultar, detalhar, importar, alterar ou excluir um procedimento ambulatorial."
   preCondition "O Ator precisa estar autenticado no Sistema."
   basic {
@@ -14,7 +14,7 @@ usecase "UC075 – Importar Procedimento Ambulatorial" {
   alternative 1 "Importar procedimento ambulatorial" {
     step 1 administradorFederal "No passo 4 do fluxo básico, caso o ator queira importar um procedimento ambulatorial do SIGTAP; O Ator seleciona a opção 'Importar' na célula em que o procedimento esta disponível para importação;"
     step 2 system "O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"
-    step 3 administradorFederal "O Ator informa um código interno para o procedimento ambulatorial;"
+    step 3 administradorFederal "O Ator informa um código interno para o procedimento ambulatorial e o CBO correspondente"
     step 4 system "O Sistema habilita o botão 'Importar';"
     step 5 administradorFederal "aguarda a exibição da mensagem pelo sistema"
     step 6 system "O Sistema apresenta mensagem;"
@@ -32,7 +32,7 @@ usecase "UC075 – Importar Procedimento Ambulatorial" {
   alternative 3 "Alterar procedimento ambulatorial" {
     step 1 administradorFederal "Nos passos [FA02.2] e [FA08.1] do fluxo alternativo, caso o ator queira alterar um procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Editar' disponível na célula do procedimento ambulatorial que deseja alterar;"
     step 2 system "O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"
-    step 3 administradorFederal "O Ator altera a descrição do procedimento;"
+    step 3 administradorFederal "O Ator altera a descrição do procedimento e(ou) do CBO"
     step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';"
     step 5 administradorFederal "O Ator seleciona a opção 'Salvar';"
     step 6 system "O Sistema apresenta mensagem;"
