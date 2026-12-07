@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="UC019 – Consultar Profissional">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Geral">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Geral]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica em Consultas > Profissionais > Vínculos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a página com opções de consulta]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário seleciona a opção 'Geral']]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 1 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Mais 2 Vínculos Públicos">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Mais 2 Vínculos Públicos]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário seleciona a opção 'Mais 2 Vínculos Públicos']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a página de busca]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa UF e/ou Município e clica em pesquisar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais com mais de dois vínculos públicos no mesmo estado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Mais 5 Vínculos Particulares">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Mais 5 Vínculos Particulares]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário seleciona a opção 'Mais 5 Vínculos Particulares']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a página de busca]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa UF e/ou Município e clica em pesquisar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais com mais de cinco vínculos públicos no mesmo estado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: CHS Superior a 168 Horas">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: CHS Superior a 168 Horas]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário seleciona a opção 'CHS Superior a 168 horas']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a página de busca]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa UF e/ou Município e clica em pesquisar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais com carga horária superior a 168 horas]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Alternative Flow 5: Equipe Mais de 3 Vínculos">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 5: Equipe Mais de 3 Vínculos]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário seleciona a opção 'Equipe mais de 3 Vínculos']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a página de busca]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa UF e/ou Município e clica em pesquisar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais com mais de três vínculos ativos no mesmo estado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Alternative Flow 6: Vínculos Ativos">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 6: Vínculos Ativos]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica no botão '+ Vínculos Ativos']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe página com os vínculos do profissional]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC8 - Alternative Flow 7: Histórico de Vínculos">
+    <node_order><![CDATA[8]]></node_order>
+    <externalid><![CDATA[TC8]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 7: Histórico de Vínculos]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica no botão '= Histórico de Vínculos']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe página com os dados do vínculo do profissional em cada competência]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC9 - Alternative Flow 8: Vínculos com Equipes">
+    <node_order><![CDATA[9]]></node_order>
+    <externalid><![CDATA[TC9]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 8: Vínculos com Equipes]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica no botão Vínculos com Equipes]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe página com os vínculos do profissional]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC10 - Alternative Flow 9: Extração">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 9: Extração]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica no botão 'Exportar CSV']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema abre tela para download]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica em OK]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema baixa o arquivo ‘*.CSV’ de acordo com os dados provenientes de cada solicitação de origem]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC11 - Alternative Flow 10: Imprimir Vínculos Profissionais Ativos">
+    <node_order><![CDATA[11]]></node_order>
+    <externalid><![CDATA[TC11]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 10: Imprimir Vínculos Profissionais Ativos]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema valida os dados desejados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica no botão 'Gerar PDF']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema abre tela para download]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica em OK]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC13 - Exception Flow 1: Critério de busca">
+    <node_order><![CDATA[12]]></node_order>
+    <externalid><![CDATA[TC13]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Critério de busca]]></summary>
+    <preconditions><![CDATA[Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema identifica que são necessárias ao menos duas palavras como critério de busca]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem de erro]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: Usuário confirma leitura da mensagem selecionando opção 'OK']]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

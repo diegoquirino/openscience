@@ -1,0 +1,102 @@
+systemName "CNES"
+usecase "UC019 – Consultar Profissional" {
+  version "1.0" type "Creation" user "author-03" date "23/08/2022"
+  actor usuario "Profissionais dos estabelecimentos de saúde"
+  preCondition "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca"
+  basic {
+    step 1 usuario "Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'"
+    step 2 system "Sistema valida os dados desejados" ef[1]
+    step 3 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 4 system "Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso" af[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    step 6 system "Finaliza caso de uso"
+  }
+  alternative 1 "Geral" {
+    step 1 usuario "Usuário clica em Consultas > Profissionais > Vínculos"
+    step 2 system "Sistema exibe a página com opções de consulta"
+    step 3 usuario "Usuário seleciona a opção 'Geral'"
+    step 4 system "Retorna ao passo 1 do Fluxo Básico" bs 1
+  }
+  alternative 2 "Mais 2 Vínculos Públicos" {
+    step 1 usuario "Usuário seleciona a opção 'Mais 2 Vínculos Públicos'"
+    step 2 system "Sistema exibe a página de busca"
+    step 3 usuario "Usuário informa UF e/ou Município e clica em pesquisar"
+    step 4 system "Sistema retorna a lista de profissionais com mais de dois vínculos públicos no mesmo estado"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  alternative 3 "Mais 5 Vínculos Particulares" {
+    step 1 usuario "Usuário seleciona a opção 'Mais 5 Vínculos Particulares'"
+    step 2 system "Sistema exibe a página de busca"
+    step 3 usuario "Usuário informa UF e/ou Município e clica em pesquisar"
+    step 4 system "Sistema retorna a lista de profissionais com mais de cinco vínculos públicos no mesmo estado"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  alternative 4 "CHS Superior a 168 Horas" {
+    step 1 usuario "Usuário seleciona a opção 'CHS Superior a 168 horas'"
+    step 2 system "Sistema exibe a página de busca"
+    step 3 usuario "Usuário informa UF e/ou Município e clica em pesquisar"
+    step 4 system "Sistema retorna a lista de profissionais com carga horária superior a 168 horas"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  alternative 5 "Equipe Mais de 3 Vínculos" {
+    step 1 usuario "Usuário seleciona a opção 'Equipe mais de 3 Vínculos'"
+    step 2 system "Sistema exibe a página de busca"
+    step 3 usuario "Usuário informa UF e/ou Município e clica em pesquisar"
+    step 4 system "Sistema retorna a lista de profissionais com mais de três vínculos ativos no mesmo estado"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  alternative 6 "Vínculos Ativos" {
+    step 1 usuario "Usuário clica no botão '+ Vínculos Ativos'"
+    step 2 system "Sistema exibe página com os vínculos do profissional"
+    step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "Finaliza caso de uso."
+  }
+  alternative 7 "Histórico de Vínculos" {
+    step 1 usuario "Usuário clica no botão '= Histórico de Vínculos'"
+    step 2 system "Sistema exibe página com os dados do vínculo do profissional em cada competência"
+    step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "Finaliza caso de uso."
+  }
+  alternative 8 "Vínculos com Equipes" {
+    step 1 usuario "Usuário clica no botão Vínculos com Equipes"
+    step 2 system "Sistema exibe página com os vínculos do profissional"
+    step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "Finaliza caso de uso."
+  }
+  alternative 9 "Extração" {
+    step 1 usuario "Usuário clica no botão 'Exportar CSV'"
+    step 2 system "Sistema abre tela para download"
+    step 3 usuario "Usuário clica em OK"
+    step 4 system "Sistema baixa o arquivo ‘*.CSV’ de acordo com os dados provenientes de cada solicitação de origem"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  alternative 10 "Imprimir Vínculos Profissionais Ativos" {
+    step 1 usuario "Usuário clica no botão 'Gerar PDF'"
+    step 2 system "Sistema abre tela para download"
+    step 3 usuario "Usuário clica em OK"
+    step 4 system "Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  alternative 11 "Imprimir Histórico Vínculo Profissionais" {
+    step 1 usuario "Usuário clica no botão 'Gerar PDF'"
+    step 2 system "Sistema abre tela para download"
+    step 3 usuario "Usuário clica em OK"
+    step 4 system "Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Finaliza caso de uso."
+  }
+  exception 1 "Critério de busca" {
+    step 1 system "Sistema identifica que são necessárias ao menos duas palavras como critério de busca"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "Sistema exibe mensagem de erro"
+    step 4 usuario "Usuário confirma leitura da mensagem selecionando opção 'OK'"
+    step 5 system "Finaliza caso de uso"
+  }
+  postCondition "Não se aplica."
+}

@@ -1,0 +1,768 @@
+System:	CNES
+Use Case:	EUC_0031 – Manter Profissional	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 32 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema realiza crítica sobre as informações, persiste os dados, e informa mensagem de sucesso.		
+23	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Alterar Profissional			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona opção 'Alterar'		SYSTEM O Sistema executa o Caso de Uso Pesquisar Profissionais para que o Usuário possa selecionar um registro para edição		
+3	usuario: acompanha e prossegue enquanto o sistema carrega na tela as informações do Profissional		SYSTEM O Sistema carrega na tela as informações do Profissional		
+4	usuario: O Usuário altera as informações desejadas		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário o Usuário, altera opcionalmente as informações de Dados Pessoais na		
+5	usuario: O Usuário, altera opcionalmente as informações de Dados Pessoais na aba Identificação Complementar.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Gravar		
+6	usuario: O Usuário seleciona o botão Gravar		SYSTEM O Sistema realiza crítica sobre as informações, atualiza os dados, e informa mensagem de sucesso.		
+7	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Excluir Profissional			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona opção 'Excluir'		SYSTEM O Sistema executa o Caso de Uso Pesquisar Profissionais para que o Usuário possa selecionar um registro para exclusão		
+3	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de confirmação		
+4	usuario: O Usuário confirma a exclusão selecionando o botão 'Sim'		SYSTEM O Sistema exclui o Profissional		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Alterar Vínculo do Profissional			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona um vínculo na lista de Vínculos Cadastrados e seleciona o botão 'Alterar'		SYSTEM O Sistema carregar em tela, para edição, as informações do vínculo		
+3	usuario: O Usuário edita as informações desejadas e seleciona o botão 'Salvar alteração'		SYSTEM O Sistema exibe mensagem de confirmação		
+4	usuario: O Usuário confirma a alteração selecionando o botão 'Sim'		SYSTEM O Sistema atualiza lista de Vínculos Cadastrados		
+5	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao passo 4 do FA01		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Excluir Vínculo do Profissional			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona um vínculo na lista de Vínculos Cadastrados e seleciona o botão 'Excluir'		SYSTEM O Sistema exibe mensagem de confirmação		
+3	usuario: O Usuário confirma a alteração selecionando o botão 'Sim'		SYSTEM O Sistema atualiza lista de Vínculos Cadastrados		
+4	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao passo 4 do FA01		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 5: Justificar Vinculação Com Mais de 5 (cinco) Estabelecimentos Privados			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: seleciona e aciona a opção Justificar Vinculação Com Mais de 5 (cinco) Estabelecimentos Privados		SYSTEM O Sistema identifica que o profissional apresenta na base de dados nacional do SCNES vinculação com mais de 5 (cinco) estabelecimentos privados, e exibe mensagem		
+3	usuario: O Usuário seleciona o botão 'Justificativa (Portaria 134)'		SYSTEM O Sistema apresenta tela para preenchimento da Justificativa		
+4	usuario: O Usuário preenche a justificativa e seleciona o botão 'Gravar'		SYSTEM O Sistema salva a Justificativa		
+5	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao passo 3 do FA01		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 6: Justificar Vinculação em Mais de 3 (três) Estabelecimentos Públicos ou Privados			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: seleciona e aciona a opção Justificar Vinculação em Mais de 3 (três) Estabelecimentos Públicos ou Privados		SYSTEM O Sistema identifica que o profissional apresenta na base de dados nacional do SCNES vinculação em mais de 3 (três) estabelecimentos públicos ou privados, e exibe mensagem		
+3	usuario: O Usuário seleciona o botão 'Justificativa (Portaria 134)'		SYSTEM O Sistema apresenta tela para preenchimento da Justificativa		
+4	usuario: O Usuário preenche a justificativa e seleciona o botão 'Gravar'		SYSTEM O Sistema salva a Justificativa		
+5	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao passo 3 do FA01		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 7: Justificar Não Desvinculação do Profissional			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: seleciona e aciona a opção Justificar Não Desvinculação do Profissional		SYSTEM O Sistema identifica que o Profissional solicitou o próprio desligamento.		
+3	usuario: O Usuário em discordância com o pedido seleciona o botão 'Justificativa de não desligamento do vínculo'		SYSTEM O Sistema apresenta tela para preenchimento da Justificativa		
+4	usuario: O Usuário preenche a justificativa e seleciona o botão 'Gravar'		SYSTEM O Sistema salva a Justificativa		
+5	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao passo 3 do FA01		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 8: Consistir Informações de Cadastro			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Consistência		SYSTEM O Sistema executa o Caso de Uso Consistir Base Local para aplicar crítica das informações armazenadas e acusar em tela possíveis problemas no cadastro.		
+3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 9: Advertir Informações de Cadastro			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Advertência		SYSTEM O Sistema executa o Caso de Uso Advertir Base Local para aplicar crítica de advertência sobre as informações armazenadas e alertar em tela possíveis problemas no cadastro.		
+3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 10: Imprimir Ficha			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Imprimir		SYSTEM O Sistema exibe relatório da ficha do Profissional		
+3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
+Postcondition:	O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas.
+
+Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campos Obrigatórios			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica campo obrigatório não preenchido		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro de acordo com o campo.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC14	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Profissional Possui Vínculos			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o Profissional possui vínculos cadastrados.		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC15	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Estabelecimento Inativo			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o Estabelecimento selecionado está inativo		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC16	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Profissional Possui Vínculos Com Equipes			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o Profissional possui vínculos com Equipes.		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem		
+24	usuario: O Usuário confirma o desligamento do Profissional com a Equipe		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC17	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 6: Registro de Conselho de Classe Inválido			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o Registro de Conselho e UF do Registro informados, inclusive os desativados, não são válidos.		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC18	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 7: Profissional Possui Associação com Comissão			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o Profissional está associado ao Cadastro de Comissões.		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC19	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 8: Nome do Profissional com Palavra Imprópria			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está com palavra imprópria		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC20	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 9: Nome do Profissional Com Letra Avulsa Diferente de 'E' ou 'Y'			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está com letra avulsa diferente de 'E' ou 'Y'		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC21	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 10: Nome do Profissional com Espaço Duplicado			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está com espaço duplicado		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC22	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 11: Nome do Profissional com 3 Letras Iguais			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está com 3 letras iguais		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC23	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 12: Nome do Profissional com Menos de 3 Caracteres			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está com menos de 3 caracteres		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC24	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 13: Nome do Profissional com 3 Consoantes Seguidas			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está com 3 consoantes seguidas		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC25	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 14: Nome do Profissional Iniciado com Consoante e 3 Vogais			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está iniciado com consoante e 3 vogais		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC26	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 15: Nome do Profissional Iniciado com 2 Termos de Apenas 1 Caractere			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está iniciado com 2 termos de apenas 1 caractere		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC27	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 16: Nome do Profissional Iniciado com 2 Termos com Apenas 2 Caracteres			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está iniciado com 2 termos com apenas 2 caracteres		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC28	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 17: Nome do Profissional Possui um Termo só com Consoantes			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional possui um termo só com consoantes		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC29	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 18: Nome do Profissional Iniciado com Consoantes			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está iniciado com consoantes		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC30	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 19: Nome do Profissional Incompatível com a Receita Federal			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que o nome do Profissional está incompatível com a Receita Federal		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC31	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 20: Profissional com Mais de 2 (dois) Cargos ou Empregos Públicos			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica que profissional apresenta mais de 2 (dois) cargos ou empregos públicos.		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro.		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC32	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 21: Dados inconsistentes - Carga Horária Superior 168hs			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica profissional com soma de carga horária semanal superior a 168 horas		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC33	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 22: Cbos Não Permitidos			Execution Date:	
+Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
+2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
+3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
+4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
+5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
+7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
+8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
+9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
+10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
+11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
+12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
+13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
+14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
+15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
+16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
+17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
+18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
+19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
+20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
+21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
+22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica CBOs não permitidos		
+23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro		
+24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
+Postcondition:	Flow interrupted due to exception / error
+

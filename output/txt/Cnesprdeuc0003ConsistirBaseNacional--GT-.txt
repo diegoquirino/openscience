@@ -1,0 +1,51 @@
+System:	CNES
+Use Case:	EUC_0003 – Consistir Base Nacional	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 3 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Credenciais de acesso ao SCNES de Produção.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	analistaDeSistemas: Analista de Sistemas acessa menu ‘Movimento > Consistência’		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok'		
+2	analistaDeSistemas: Analista de Sistemas clica no botão 'Ok'		SYSTEM Sistema verifica que sistema executor é COMPLETO		
+3	usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados		SYSTEM Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da base nacional		
+4	usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos		SYSTEM Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos		
+5	usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos		SYSTEM Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos		
+6	usuario: acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente		SYSTEM Sistema limpa informações de consistência gravadas anteriormente		
+7	usuario: acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;		SYSTEM Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’		
+8	usuario: acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou		SYSTEM Sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou (Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’		
+9	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+Postcondition:	O Sistema fica disponível realizar a Carga Definitiva.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Crítica em exceção			Execution Date:	
+Precondition:	Credenciais de acesso ao SCNES de Produção.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	analistaDeSistemas: Analista de Sistemas acessa menu ‘Movimento > Consistência’		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok'		
+2	analistaDeSistemas: Analista de Sistemas clica no botão 'Ok'		SYSTEM Sistema verifica que sistema executor é COMPLETO		
+3	usuario: seleciona e aciona a opção Crítica em exceção		SYSTEM Sistema verifica que sistema executor é SIMPLIFICADO		
+4	usuario: acompanha e prossegue enquanto o sistema não realiza validação da crítica ‘CR1194’		SYSTEM Sistema não realiza validação da crítica ‘CR1194’		
+5	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Retorna ao passo 4 do Fluxo Básico		
+6	usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos		SYSTEM Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos		
+7	usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos		SYSTEM Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos		
+8	usuario: acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente		SYSTEM Sistema limpa informações de consistência gravadas anteriormente		
+9	usuario: acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;		SYSTEM Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’		
+10	usuario: acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou		SYSTEM Sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou (Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’		
+11	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+Postcondition:	O Sistema fica disponível realizar a Carga Definitiva.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Não Consistidos			Execution Date:	
+Precondition:	Credenciais de acesso ao SCNES de Produção.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	analistaDeSistemas: Analista de Sistemas acessa menu ‘Movimento > Consistência’		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok'		
+2	analistaDeSistemas: Analista de Sistemas clica no botão 'Ok'		SYSTEM Sistema verifica que sistema executor é COMPLETO		
+3	usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados		SYSTEM Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da base nacional		
+4	usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos		SYSTEM Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos		
+5	usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos		SYSTEM Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos		
+6	usuario: acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente		SYSTEM Sistema limpa informações de consistência gravadas anteriormente		
+7	usuario: acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;		SYSTEM Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’		
+8	usuario: seleciona e aciona a opção Não Consistidos		SYSTEM Sistema atualiza os estabelecimentos que não foram criticados com Status = ‘2-Consistido’		
+9	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+Postcondition:	O Sistema fica disponível realizar a Carga Definitiva.
+

@@ -1,0 +1,131 @@
+System:	CNES
+Use Case:	UC019 – Consultar Profissional	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 12 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Geral			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário clica em Consultas > Profissionais > Vínculos		SYSTEM Sistema exibe a página com opções de consulta		
+4	usuario: Usuário seleciona a opção 'Geral'		SYSTEM Retorna ao passo 1 do Fluxo Básico		
+5	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+6	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+7	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Mais 2 Vínculos Públicos			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário seleciona a opção 'Mais 2 Vínculos Públicos'		SYSTEM Sistema exibe a página de busca		
+4	usuario: Usuário informa UF e/ou Município e clica em pesquisar		SYSTEM Sistema retorna a lista de profissionais com mais de dois vínculos públicos no mesmo estado		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Mais 5 Vínculos Particulares			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário seleciona a opção 'Mais 5 Vínculos Particulares'		SYSTEM Sistema exibe a página de busca		
+4	usuario: Usuário informa UF e/ou Município e clica em pesquisar		SYSTEM Sistema retorna a lista de profissionais com mais de cinco vínculos públicos no mesmo estado		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: CHS Superior a 168 Horas			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário seleciona a opção 'CHS Superior a 168 horas'		SYSTEM Sistema exibe a página de busca		
+4	usuario: Usuário informa UF e/ou Município e clica em pesquisar		SYSTEM Sistema retorna a lista de profissionais com carga horária superior a 168 horas		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 5: Equipe Mais de 3 Vínculos			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário seleciona a opção 'Equipe mais de 3 Vínculos'		SYSTEM Sistema exibe a página de busca		
+4	usuario: Usuário informa UF e/ou Município e clica em pesquisar		SYSTEM Sistema retorna a lista de profissionais com mais de três vínculos ativos no mesmo estado		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 6: Vínculos Ativos			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário clica no botão '+ Vínculos Ativos'		SYSTEM Sistema exibe página com os vínculos do profissional		
+4	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 7: Histórico de Vínculos			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário clica no botão '= Histórico de Vínculos'		SYSTEM Sistema exibe página com os dados do vínculo do profissional em cada competência		
+4	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 8: Vínculos com Equipes			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário clica no botão Vínculos com Equipes		SYSTEM Sistema exibe página com os vínculos do profissional		
+4	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 9: Extração			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário clica no botão 'Exportar CSV'		SYSTEM Sistema abre tela para download		
+4	usuario: Usuário clica em OK		SYSTEM Sistema baixa o arquivo ‘*.CSV’ de acordo com os dados provenientes de cada solicitação de origem		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 10: Imprimir Vínculos Profissionais Ativos			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema valida os dados desejados		
+2	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos		
+3	usuario: Usuário clica no botão 'Gerar PDF'		SYSTEM Sistema abre tela para download		
+4	usuario: Usuário clica em OK		SYSTEM Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+Postcondition:	Não se aplica.
+
+Test Case ID:	TC13	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Critério de busca			Execution Date:	
+Precondition:	Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	usuario: Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'		SYSTEM Sistema identifica que são necessárias ao menos duas palavras como critério de busca		
+2	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM Sistema exibe mensagem de erro		
+3	usuario: Usuário confirma leitura da mensagem selecionando opção 'OK'		SYSTEM Finaliza caso de uso		
+Postcondition:	Flow interrupted due to exception / error
+

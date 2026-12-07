@@ -1,0 +1,306 @@
+systemName "CNES"
+usecase "EUC_0031 – Manter Profissional" {
+  version "1.0" type "Creation" user "author-03" date "06/09/2022"
+  requirements "PE1 CNES_SCNES_EUC_0015_Consistir_Base_Local - No passo 2 do FA08 para aplicar críticas nos dados da base local."
+  requirements "PE2 CNES_SCNES_EUC_0018_Advertir_Base_Local - No passo 2 do FA09 para aplicar advertências nos dados da base local."
+  requirements "PI1 CNES_SCNES_EUC_0303_Pesquisar_Estabelecimento - No passo 8 do FB01 para obter informações de um Estabelecimento."
+  requirements "PI2 CNES_SCNES_EUC_0304_Pesquisar_Ocupacao - No passo 11 do FB01 para obter informações de uma Ocupação (CBO)."
+  requirements "PI3 CNES_SCNES_EUC_0302_Pesquisar_Municipio - No passo 28 e 30 do FB01 para obter informações do Município de Nascimento e de Residência."
+  requirements "PI4 CNES_SCNES_EUC_0305_Pesquisar_Profissional - No passo 2 do FA01 e no passo 2 do FA02 para obter informações de Profissionais."
+  actor cns "CNS - Sistema Cartão Nacional de Saúde."
+  actor usuario "Usuário - Profissionais dos estabelecimentos de saúde."
+  preCondition "O Usuário deve ter credenciais para acesso ao Sistema."
+  basic {
+    step 1 usuario "O Usuário acessa menu ‘Cadastro > Profissionais’"
+    step 2 system "O Sistema apresenta a Tela de Cadastro de Profissionais"
+    step 3 usuario "O Usuário seleciona o botão Incluir" af[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    step 4 system "O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar"
+    step 5 usuario "O Usuário preenche o campo CPF e seleciona o botão Obter CNS"
+    step 6 system "O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF"
+    step 7 usuario "O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento."
+    step 8 system "O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento"
+    step 9 usuario "acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com"
+    step 10 system "O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado"
+    step 11 usuario "O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação"
+    step 12 system "O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional"
+    step 13 usuario "acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com"
+    step 14 system "O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado"
+    step 15 usuario "O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento"
+    step 16 system "registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal"
+    step 17 usuario "O Usuário preenche as informações de Carga Horária Semanal."
+    step 18 system "registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS"
+    step 19 usuario "O Usuário informa se existe vínculo ou não com o SUS"
+    step 20 system "registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe"
+    step 21 usuario "O Usuário informa se o Profissional é Preceptor na Equipe"
+    step 22 system "registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe"
+    step 23 usuario "O Usuário informa se o Profissional é Residente na Equipe"
+    step 24 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento"
+    step 25 usuario "O Usuário seleciona a Forma de Contratação com o Estabelecimento"
+    step 26 system "O Sistema filtra as opções de Forma de Contratação com o Empregado"
+    step 27 usuario "O Usuário seleciona a Forma de Contratação com o Empregado"
+    step 28 system "O Sistema filtra o Detalhamento da Forma de Contratação"
+    step 29 usuario "O Usuário seleciona o Detalhamento da Forma de Contratação"
+    step 30 system "registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação"
+    step 31 usuario "O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija."
+    step 32 system "registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija"
+    step 33 usuario "O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija."
+    step 34 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir"
+    step 35 usuario "O Usuário seleciona o botão Incluir"
+    step 36 system "O Sistema inclui o vínculo na lista de Vínculos cadastrados"
+    step 37 usuario "O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais"
+    step 38 system "O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional"
+    step 39 usuario "O Usuário preenche opcionalmente as informações de Endereço"
+    step 40 system "O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional"
+    step 41 usuario "O Usuário preenche opcionalmente as informações de Dados Bancários"
+    step 42 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar"
+    step 43 usuario "O Usuário seleciona o botão gravar"
+    step 44 system "O Sistema realiza crítica sobre as informações, persiste os dados, e informa mensagem de sucesso." ef[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    step 45 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 46 system "Caso de Uso é finalizado"
+  }
+  alternative 1 "Alterar Profissional" {
+    step 1 usuario "O Usuário seleciona opção 'Alterar'"
+    step 2 system "O Sistema executa o Caso de Uso Pesquisar Profissionais para que o Usuário possa selecionar um registro para edição"
+    step 3 usuario "acompanha e prossegue enquanto o sistema carrega na tela as informações do Profissional"
+    step 4 system "O Sistema carrega na tela as informações do Profissional"
+    step 5 usuario "O Usuário altera as informações desejadas"
+    step 6 system "registra a ação anterior e disponibiliza a tela enquanto o usuário o Usuário, altera opcionalmente as informações de Dados Pessoais na"
+    step 7 usuario "O Usuário, altera opcionalmente as informações de Dados Pessoais na aba Identificação Complementar."
+    step 8 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Gravar"
+    step 9 usuario "O Usuário seleciona o botão Gravar"
+    step 10 system "O Sistema realiza crítica sobre as informações, atualiza os dados, e informa mensagem de sucesso."
+    step 11 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 12 system "Caso de Uso é finalizado"
+  }
+  alternative 2 "Excluir Profissional" {
+    step 1 usuario "O Usuário seleciona opção 'Excluir'"
+    step 2 system "O Sistema executa o Caso de Uso Pesquisar Profissionais para que o Usuário possa selecionar um registro para exclusão"
+    step 3 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 4 system "O Sistema exibe mensagem de confirmação"
+    step 5 usuario "O Usuário confirma a exclusão selecionando o botão 'Sim'"
+    step 6 system "O Sistema exclui o Profissional"
+    step 7 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 8 system "Caso de Uso é finalizado"
+  }
+  alternative 3 "Alterar Vínculo do Profissional" {
+    step 1 usuario "O Usuário seleciona um vínculo na lista de Vínculos Cadastrados e seleciona o botão 'Alterar'"
+    step 2 system "O Sistema carregar em tela, para edição, as informações do vínculo"
+    step 3 usuario "O Usuário edita as informações desejadas e seleciona o botão 'Salvar alteração'"
+    step 4 system "O Sistema exibe mensagem de confirmação"
+    step 5 usuario "O Usuário confirma a alteração selecionando o botão 'Sim'"
+    step 6 system "O Sistema atualiza lista de Vínculos Cadastrados"
+    step 7 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 8 system "O Sistema retorna ao passo 4 do FA01"
+  }
+  alternative 4 "Excluir Vínculo do Profissional" {
+    step 1 usuario "O Usuário seleciona um vínculo na lista de Vínculos Cadastrados e seleciona o botão 'Excluir'"
+    step 2 system "O Sistema exibe mensagem de confirmação"
+    step 3 usuario "O Usuário confirma a alteração selecionando o botão 'Sim'"
+    step 4 system "O Sistema atualiza lista de Vínculos Cadastrados"
+    step 5 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 6 system "O Sistema retorna ao passo 4 do FA01"
+  }
+  alternative 5 "Justificar Vinculação Com Mais de 5 (cinco) Estabelecimentos Privados" {
+    step 1 usuario "seleciona e aciona a opção Justificar Vinculação Com Mais de 5 (cinco) Estabelecimentos Privados"
+    step 2 system "O Sistema identifica que o profissional apresenta na base de dados nacional do SCNES vinculação com mais de 5 (cinco) estabelecimentos privados, e exibe mensagem"
+    step 3 usuario "O Usuário seleciona o botão 'Justificativa (Portaria 134)'"
+    step 4 system "O Sistema apresenta tela para preenchimento da Justificativa"
+    step 5 usuario "O Usuário preenche a justificativa e seleciona o botão 'Gravar'"
+    step 6 system "O Sistema salva a Justificativa"
+    step 7 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 8 system "O Sistema retorna ao passo 3 do FA01"
+  }
+  alternative 6 "Justificar Vinculação em Mais de 3 (três) Estabelecimentos Públicos ou Privados" {
+    step 1 usuario "seleciona e aciona a opção Justificar Vinculação em Mais de 3 (três) Estabelecimentos Públicos ou Privados"
+    step 2 system "O Sistema identifica que o profissional apresenta na base de dados nacional do SCNES vinculação em mais de 3 (três) estabelecimentos públicos ou privados, e exibe mensagem"
+    step 3 usuario "O Usuário seleciona o botão 'Justificativa (Portaria 134)'"
+    step 4 system "O Sistema apresenta tela para preenchimento da Justificativa"
+    step 5 usuario "O Usuário preenche a justificativa e seleciona o botão 'Gravar'"
+    step 6 system "O Sistema salva a Justificativa"
+    step 7 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 8 system "O Sistema retorna ao passo 3 do FA01"
+  }
+  alternative 7 "Justificar Não Desvinculação do Profissional" {
+    step 1 usuario "seleciona e aciona a opção Justificar Não Desvinculação do Profissional"
+    step 2 system "O Sistema identifica que o Profissional solicitou o próprio desligamento."
+    step 3 usuario "O Usuário em discordância com o pedido seleciona o botão 'Justificativa de não desligamento do vínculo'"
+    step 4 system "O Sistema apresenta tela para preenchimento da Justificativa"
+    step 5 usuario "O Usuário preenche a justificativa e seleciona o botão 'Gravar'"
+    step 6 system "O Sistema salva a Justificativa"
+    step 7 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 8 system "O Sistema retorna ao passo 3 do FA01"
+  }
+  alternative 8 "Consistir Informações de Cadastro" {
+    step 1 usuario "O Usuário seleciona o botão Consistência"
+    step 2 system "O Sistema executa o Caso de Uso Consistir Base Local para aplicar crítica das informações armazenadas e acusar em tela possíveis problemas no cadastro."
+    step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "Caso de Uso é finalizado"
+  }
+  alternative 9 "Advertir Informações de Cadastro" {
+    step 1 usuario "O Usuário seleciona o botão Advertência"
+    step 2 system "O Sistema executa o Caso de Uso Advertir Base Local para aplicar crítica de advertência sobre as informações armazenadas e alertar em tela possíveis problemas no cadastro."
+    step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "Caso de Uso é finalizado"
+  }
+  alternative 10 "Imprimir Ficha" {
+    step 1 usuario "O Usuário seleciona o botão Imprimir"
+    step 2 system "O Sistema exibe relatório da ficha do Profissional"
+    step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "Caso de Uso é finalizado"
+  }
+  exception 1 "Campos Obrigatórios" {
+    step 1 system "O Sistema identifica campo obrigatório não preenchido"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro de acordo com o campo."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 2 "Dados Inválidos" {
+    step 1 system "O Sistema identifica campo obrigatório não preenchido"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro de acordo com o campo."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 3 "Profissional Possui Vínculos" {
+    step 1 system "O Sistema identifica que o Profissional possui vínculos cadastrados."
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 4 "Estabelecimento Inativo" {
+    step 1 system "O Sistema identifica que o Estabelecimento selecionado está inativo"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 5 "Profissional Possui Vínculos Com Equipes" {
+    step 1 system "O Sistema identifica que o Profissional possui vínculos com Equipes."
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem"
+    step 4 usuario "O Usuário confirma o desligamento do Profissional com a Equipe"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 6 "Registro de Conselho de Classe Inválido" {
+    step 1 system "O Sistema identifica que o Registro de Conselho e UF do Registro informados, inclusive os desativados, não são válidos."
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 7 "Profissional Possui Associação com Comissão" {
+    step 1 system "O Sistema identifica que o Profissional está associado ao Cadastro de Comissões."
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 8 "Nome do Profissional com Palavra Imprópria" {
+    step 1 system "O Sistema identifica que o nome do Profissional está com palavra imprópria"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 9 "Nome do Profissional Com Letra Avulsa Diferente de 'E' ou 'Y'" {
+    step 1 system "O Sistema identifica que o nome do Profissional está com letra avulsa diferente de 'E' ou 'Y'"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 10 "Nome do Profissional com Espaço Duplicado" {
+    step 1 system "O Sistema identifica que o nome do Profissional está com espaço duplicado"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 11 "Nome do Profissional com 3 Letras Iguais" {
+    step 1 system "O Sistema identifica que o nome do Profissional está com 3 letras iguais"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 12 "Nome do Profissional com Menos de 3 Caracteres" {
+    step 1 system "O Sistema identifica que o nome do Profissional está com menos de 3 caracteres"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 13 "Nome do Profissional com 3 Consoantes Seguidas" {
+    step 1 system "O Sistema identifica que o nome do Profissional está com 3 consoantes seguidas"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 14 "Nome do Profissional Iniciado com Consoante e 3 Vogais" {
+    step 1 system "O Sistema identifica que o nome do Profissional está iniciado com consoante e 3 vogais"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 15 "Nome do Profissional Iniciado com 2 Termos de Apenas 1 Caractere" {
+    step 1 system "O Sistema identifica que o nome do Profissional está iniciado com 2 termos de apenas 1 caractere"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 16 "Nome do Profissional Iniciado com 2 Termos com Apenas 2 Caracteres" {
+    step 1 system "O Sistema identifica que o nome do Profissional está iniciado com 2 termos com apenas 2 caracteres"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 17 "Nome do Profissional Possui um Termo só com Consoantes" {
+    step 1 system "O Sistema identifica que o nome do Profissional possui um termo só com consoantes"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 18 "Nome do Profissional Iniciado com Consoantes" {
+    step 1 system "O Sistema identifica que o nome do Profissional está iniciado com consoantes"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 19 "Nome do Profissional Incompatível com a Receita Federal" {
+    step 1 system "O Sistema identifica que o nome do Profissional está incompatível com a Receita Federal"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 20 "Profissional com Mais de 2 (dois) Cargos ou Empregos Públicos" {
+    step 1 system "O Sistema identifica que profissional apresenta mais de 2 (dois) cargos ou empregos públicos."
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro."
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 21 "Dados inconsistentes - Carga Horária Superior 168hs" {
+    step 1 system "O Sistema identifica profissional com soma de carga horária semanal superior a 168 horas"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  exception 22 "Cbos Não Permitidos" {
+    step 1 system "O Sistema identifica CBOs não permitidos"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O Sistema retorna ao fluxo chamador"
+  }
+  postCondition "O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas."
+}
