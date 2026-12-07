@@ -22,10 +22,6 @@
 22 22
 23 23
 24 24
-25 25
-26 26
-27 27
-28 28
 #
 1 2 [c] [trecho omitido: controle de acesso]
 2 3 [s] ator aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação
@@ -37,13 +33,7 @@
 8 9 [s] ator Ator seleciona a atividade [Solicitação Atendida]
 9 10 [e] system Sistema atualiza tela [Tela de Solicitação Atendida]
 10 11 [s] ator Ator preenche campos e pressiona [Concluir] ou similar
-11 12 [e] system Sistema invoca caso de uso CDU-Validar Dados de Cumprimento dos Beneficiados da Ação para validar dados dos Beneficiados
-12 13 [s] ator aguarda o armazenamento dos dados da confirmação
-13 14 [e] system Sistema armazena os dados da confirmação conforme regra(s): - [regra ou mensagem referenciada]
-14 15 [s] ator aguarda a eliminação de histórico de alteração
-15 16 [e] system Sistema elimina histórico de alteração conforme regra(s): - [regra ou mensagem referenciada]
-16 17 [s] ator aguarda a atualização da tarefa
-17 18 [e] system Sistema atualiza a tarefa [trecho omitido: integração]
-18 19 [s] ator conclui a visualização e encerra a execução do caso de uso
-19 20 [e] system Fim do caso de uso
-20 21 [c] Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral
+11 12 [e] system Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral
+12 13 [s] ator conclui a visualização e encerra a execução do caso de uso
+13 14 [e] system Fim do caso de uso
+14 15 [c] Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral

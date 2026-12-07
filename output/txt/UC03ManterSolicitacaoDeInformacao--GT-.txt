@@ -1,6 +1,6 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	Manter Solicitação de Informação	Version:	1.0
-Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 6 test case(s)	Creation Date:	06/12/2026
+Use Case:	Manter Solicitação de Informação	Version:	2.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 7 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
@@ -11,6 +11,7 @@ Precondition:	[trecho omitido: controle de acesso]
 3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
 4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
 5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+6	ator: aguarda o fornecimento de opção para dar ciência da resposta		SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
@@ -30,6 +31,7 @@ Precondition:	[trecho omitido: controle de acesso]
 11	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
 12	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
 13	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+14	ator: aguarda o fornecimento de opção para dar ciência da resposta		SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
@@ -49,6 +51,7 @@ Precondition:	[trecho omitido: controle de acesso]
 11	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
 12	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
 13	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+14	ator: aguarda o fornecimento de opção para dar ciência da resposta		SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
@@ -67,9 +70,22 @@ Precondition:	[trecho omitido: controle de acesso]
 10	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
 11	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
 12	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+13	ator: aguarda o fornecimento de opção para dar ciência da resposta		SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Ciência da resposta			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+6	ator: No passo P3.4, o ator selecionou a opção para dar ciência à resposta.		SYSTEM O sistema encerra a tarefa pendente do ator.		
+Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Campos Obrigatórios não informados			Execution Date:	
 Precondition:	[trecho omitido: controle de acesso]
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -77,12 +93,13 @@ Precondition:	[trecho omitido: controle de acesso]
 2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
 3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
 4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
-5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Em A1.4 o sistema verifica que um campo obrigatório não foi informado		
-6	ator: aguarda a exibição da mensagem do sistema		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo.		
-7	ator: toma ciência e aguarda o retorno aos passos A1		SYSTEM Retorna aos passos A1.2		
+5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+6	ator: aguarda o fornecimento de opção para dar ciência da resposta		SYSTEM Em A1.4 o sistema verifica que um campo obrigatório não foi informado		
+7	ator: aguarda a exibição da mensagem do sistema		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo.		
+8	ator: toma ciência e aguarda o retorno aos passos A1		SYSTEM Retorna aos passos A1.2		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Data Limite Inválida			Execution Date:	
 Precondition:	[trecho omitido: controle de acesso]
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -90,8 +107,9 @@ Precondition:	[trecho omitido: controle de acesso]
 2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
 3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
 4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
-5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM verifica a condição de exceção: Data Limite Inválida		
-6	ator: Em A1.4, o ator informou uma data inválida para o campo 'Data Limite'.		SYSTEM O sistema exibe a mensagem: [regra ou mensagem referenciada] .		
-7	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2.		
+5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+6	ator: aguarda o fornecimento de opção para dar ciência da resposta		SYSTEM verifica a condição de exceção: Data Limite Inválida		
+7	ator: Em A1.4, o ator informou uma data inválida para o campo 'Data Limite'.		SYSTEM O sistema exibe a mensagem: [regra ou mensagem referenciada] .		
+8	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2.		
 Postcondition:	Flow interrupted due to exception / error
 

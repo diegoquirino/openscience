@@ -1,101 +1,78 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	2.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 9 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
-6	ator: aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos		SYSTEM Sistema encerra a vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos, conforme regras(s) : - [regra ou mensagem referenciada]		
-7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
-8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
-9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
-10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+2	ator: aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos		SYSTEM Sistema encerra a vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos, conforme regras(s) : - [regra ou mensagem referenciada]		
+3	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+4	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+5	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+6	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+7	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Devolver ao Confirmador Financeiro			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui caráter Financeiro; e - Trâmite não possui Caráter Misto		SYSTEM Sistema remove Rubricas Financeiras		
-6	ator: aguarda a execução do caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha		SYSTEM Sistema invoca caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha		
-7	ator: aguarda a criação de tarefa para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral		
-8	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
-9	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
-10	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
-11	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
-12	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-13	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+2	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui caráter Financeiro; e - Trâmite não possui Caráter Misto		SYSTEM Sistema remove Rubricas Financeiras		
+3	ator: aguarda a execução do caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha		SYSTEM Sistema invoca caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha		
+4	ator: aguarda a criação de tarefa para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral		
+5	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+6	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+7	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+9	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+10	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Devolver ao Confirmador Cadastral			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui Caráter Cadastral ou Caráter Misto		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] e envia para o Confirmador Cadastral Geral		
-6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
-7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
-8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
-9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
-10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+2	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui Caráter Cadastral ou Caráter Misto		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] e envia para o Confirmador Cadastral Geral		
+3	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+4	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+5	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+6	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+7	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+8	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 3: Retornar ao Homologador Confirmação Financeira			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Homologador] ou similar		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Homologação da Ação Judicial] e envia para o Homologador dos órgãos selecionados ,observado as regra(s) : - [regra ou mensagem referenciada]		
-6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
-7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
-8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
-9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
-10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+2	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Homologador] ou similar		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Homologação da Ação Judicial] e envia para o Homologador dos órgãos selecionados ,observado as regra(s) : - [regra ou mensagem referenciada]		
+3	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+4	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+5	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+6	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+7	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+8	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 4: Executar Tarefa de Solicitação de Cancelamento da Confirmação			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: aciona o fluxo alternativo quando Caso de uso foi invocado pela atividade [Avaliar Pedido de Cancelamento da Confirmação] - Ator deseja atender a uma solicitação de Cancelamento da Confirmação		SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		
 2	ator: aguarda a exibição da tela [Tela de Dados da Solicitação]		SYSTEM Sistema exibe tela [Tela de Dados da Solicitação]		
 3	ator: Ator pressiona [Assumir Tarefa] ou similar		SYSTEM Sistema atualiza a tarefa [trecho omitido: integração]		
 4	ator: aguarda a atualização da tela [Tela de Seleção Atividade]		SYSTEM Sistema atualiza tela [Tela de Seleção Atividade]		
 5	ator: prossegue para dar continuidade no fluxo de cancelamento ou rejeição da solicitação		SYSTEM Sistema permite ao Ator dar continuidade no fluxo de cancelamento ou rejeição da solicitação		
-6	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-7	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-8	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-9	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
-10	ator: aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos		SYSTEM Sistema encerra a vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos, conforme regras(s) : - [regra ou mensagem referenciada]		
-11	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
-12	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
-13	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
-14	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-15	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 5: Rejeitar a solicitação			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: Ator seleciona atividade [Rejeitar Solicitação] ou similar		SYSTEM Sistema exibe formulário para o preenchimento da justificativa.		
 2	ator: Ator preenche formulário e pressiona [Concluir] ou similar		SYSTEM Sistema grava a a justificativa		
@@ -105,42 +82,31 @@ Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 6: Devolver ao(s) Executor(es) em razão de Cancelamento Automático para Parametrização de Pagamentos Variáveis Mensai			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: aciona o fluxo alternativo quando Ação teve confirmação de trâmites automaticamente canceladas pelo caso de uso CDU-Cancelar Automaticamente Confirmação de Ações com Objetos com Parcela Variável Mensal		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Incluir Dados de Cumprimento] e envia para o para os Executores do Órgãos/UPAGs que tiveram os trâmites cancelados		
-6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
-7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
-8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
-9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
-10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+2	ator: aciona o fluxo alternativo quando Ação teve confirmação de trâmites automaticamente canceladas pelo caso de uso CDU-Cancelar Automaticamente Confirmação de Ações com Objetos com Parcela Variável Mensal		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Incluir Dados de Cumprimento] e envia para o para os Executores do Órgãos/UPAGs que tiveram os trâmites cancelados		
+3	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+4	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+5	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+6	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+7	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+8	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
 
 Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Nenhum Trâmite de Órgão selecionado			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema Exibe mensagem ' [regra ou mensagem referenciada] '		
-6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Caso de Uso retorna ao Fluxo Originário		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema Exibe mensagem ' [regra ou mensagem referenciada] '		
+2	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Caso de Uso retorna ao Fluxo Originário		
 Postcondition:	Flow interrupted due to exception / error
 
 Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Bloquear funcionalidade em razão de processamento de Folha			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
-2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
-3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
-4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
-5	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-6	ator: toma ciência e aguarda o encerramento do caso de uso		SYSTEM Caso de Uso é encerrado		
+1	ator: aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+2	ator: toma ciência e aguarda o encerramento do caso de uso		SYSTEM Caso de Uso é encerrado		
 Postcondition:	Flow interrupted due to exception / error
 

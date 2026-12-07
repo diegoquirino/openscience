@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "Manter Solicitação de Informação" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "[trecho omitido: controle de acesso]"
   POST_CONDITION: "A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial."
 
@@ -18,7 +18,9 @@ ALTS_SPECIFICATION "Manter Solicitação de Informação" {
     S_BF_7 [flow: "basic", actor: "ator", action: "aguarda a exibição de dados das respostas, se houverem", branches_af: [2]]
     S_BF_8 [flow: "basic", actor: "system", action: "Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] ."]
     S_BF_9 [flow: "basic", actor: "ator", action: "aguarda o fornecimento de opção para encerrar solicitação", branches_af: [3]]
-    S_BF_10 [flow: "basic", actor: "system", action: "Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]", branches_ef: [1, 2]]
+    S_BF_10 [flow: "basic", actor: "system", action: "Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]"]
+    S_BF_11 [flow: "basic", actor: "ator", action: "aguarda o fornecimento de opção para dar ciência da resposta", branches_af: [4]]
+    S_BF_12 [flow: "basic", actor: "system", action: "Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .", branches_ef: [1, 2]]
     S_AF1_1 [flow: "alternative_1", description: "Incluir Solicitação", actor: "ator", action: "Em P2, o ator selecionou a opção 'Incluir'."]
     S_AF1_2 [flow: "alternative_1", description: "Incluir Solicitação", actor: "system", action: "O sistema exibe os campos para criação de uma nova solicitação, conforme regra [regra ou mensagem referenciada] e a opção de 'Gravar'."]
     S_AF1_3 [flow: "alternative_1", description: "Incluir Solicitação", actor: "ator", action: "O ator preenche os dados necessários e seleciona a opção de gravar."]
@@ -47,6 +49,8 @@ ALTS_SPECIFICATION "Manter Solicitação de Informação" {
     S_AF3_4 [flow: "alternative_3", description: "Encerrar Solicitação", actor: "system", action: "O sistema encerra solicitação conforme regra [regra ou mensagem referenciada] ."]
     S_AF3_5 [flow: "alternative_3", description: "Encerrar Solicitação", actor: "ator", action: "toma ciência e aguarda o retorno ao Passo P1"]
     S_AF3_6 [flow: "alternative_3", description: "Encerrar Solicitação", actor: "system", action: "Retorna ao Passo P1.", returns_to_bf: 1]
+    S_AF4_1 [flow: "alternative_4", description: "Ciência da resposta", actor: "ator", action: "No passo P3.4, o ator selecionou a opção para dar ciência à resposta."]
+    S_AF4_2 [flow: "alternative_4", description: "Ciência da resposta", actor: "system", action: "O sistema encerra a tarefa pendente do ator."]
     S_EF1_1 [flow: "exception_1", description: "Campos Obrigatórios não informados", actor: "system", action: "Em A1.4 o sistema verifica que um campo obrigatório não foi informado"]
     S_EF1_2 [flow: "exception_1", description: "Campos Obrigatórios não informados", actor: "ator", action: "aguarda a exibição da mensagem do sistema"]
     S_EF1_3 [flow: "exception_1", description: "Campos Obrigatórios não informados", actor: "system", action: "O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo."]
@@ -74,9 +78,12 @@ ALTS_SPECIFICATION "Manter Solicitação de Informação" {
     S_BF_8 -> S_BF_9 [event: "ator: aguarda o fornecimento de opção para encerrar solicitação"]
     S_BF_9 -> S_BF_10 [event: "system: Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]"]
     S_BF_9 -> S_AF3_1 [branch: "AF_3 - Encerrar Solicitação"]
-    S_BF_10 -> S_END [event: "Complete"]
-    S_BF_10 -> S_EF1_1 [branch: "EF_1 - Campos Obrigatórios não informados"]
-    S_BF_10 -> S_EF2_1 [branch: "EF_2 - Data Limite Inválida"]
+    S_BF_10 -> S_BF_11 [event: "ator: aguarda o fornecimento de opção para dar ciência da resposta"]
+    S_BF_11 -> S_BF_12 [event: "system: Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] ."]
+    S_BF_11 -> S_AF4_1 [branch: "AF_4 - Ciência da resposta"]
+    S_BF_12 -> S_END [event: "Complete"]
+    S_BF_12 -> S_EF1_1 [branch: "EF_1 - Campos Obrigatórios não informados"]
+    S_BF_12 -> S_EF2_1 [branch: "EF_2 - Data Limite Inválida"]
     S_AF1_1 -> S_AF1_2 [event: "system: O sistema exibe os campos para criação de uma nova solicitação, conforme regra [regra ou mensagem referenciada] e a opção de 'Gravar'."]
     S_AF1_2 -> S_AF1_3 [event: "ator: O ator preenche os dados necessários e seleciona a opção de gravar."]
     S_AF1_3 -> S_AF1_4 [event: "system: Grava os dados da solicitação;"]
@@ -105,6 +112,8 @@ ALTS_SPECIFICATION "Manter Solicitação de Informação" {
     S_AF3_4 -> S_AF3_5 [event: "ator: toma ciência e aguarda o retorno ao Passo P1"]
     S_AF3_5 -> S_AF3_6 [event: "system: Retorna ao Passo P1."]
     S_AF3_6 -> S_BF_1 [resume_basic_flow: 1]
+    S_AF4_1 -> S_AF4_2 [event: "system: O sistema encerra a tarefa pendente do ator."]
+    S_AF4_2 -> S_END [event: "Complete"]
     S_EF1_1 -> S_EF1_2 [event: "ator: aguarda a exibição da mensagem do sistema"]
     S_EF1_2 -> S_EF1_3 [event: "system: O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo."]
     S_EF1_3 -> S_EF1_4 [event: "ator: toma ciência e aguarda o retorno aos passos A1"]

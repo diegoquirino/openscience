@@ -1,6 +1,6 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Manter Solicitação de Informação" {
-  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
   actor ator "Ator"
   preCondition "[trecho omitido: controle de acesso]"
   basic {
@@ -13,7 +13,9 @@ usecase "Manter Solicitação de Informação" {
     step 7 ator "aguarda a exibição de dados das respostas, se houverem" af[2]
     step 8 system "Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] ."
     step 9 ator "aguarda o fornecimento de opção para encerrar solicitação" af[3]
-    step 10 system "Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]" ef[1, 2]
+    step 10 system "Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]"
+    step 11 ator "aguarda o fornecimento de opção para dar ciência da resposta" af[4]
+    step 12 system "Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] ." ef[1, 2]
   }
   alternative 1 "Incluir Solicitação" {
     step 1 ator "Em P2, o ator selecionou a opção 'Incluir'."
@@ -48,6 +50,10 @@ usecase "Manter Solicitação de Informação" {
     step 4 system "O sistema encerra solicitação conforme regra [regra ou mensagem referenciada] ."
     step 5 ator "toma ciência e aguarda o retorno ao Passo P1"
     step 6 system "Retorna ao Passo P1." bs 1
+  }
+  alternative 4 "Ciência da resposta" {
+    step 1 ator "No passo P3.4, o ator selecionou a opção para dar ciência à resposta."
+    step 2 system "O sistema encerra a tarefa pendente do ator."
   }
   exception 1 "Campos Obrigatórios não informados" {
     step 1 system "Em A1.4 o sistema verifica que um campo obrigatório não foi informado"

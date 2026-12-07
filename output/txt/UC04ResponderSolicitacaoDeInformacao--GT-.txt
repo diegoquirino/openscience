@@ -1,5 +1,5 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	Responder Solicitação de Informação	Version:	1.0
+Use Case:	Responder Solicitação de Informação	Version:	2.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 7 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
@@ -14,7 +14,8 @@ Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a 
 6	ator: aguarda a gravação das informações da resposta		SYSTEM Grava as informações da resposta.		
 7	ator: aguarda a eliminação da Solicitação da lista de tarefas pendentes do SIGEPE		SYSTEM Elimina a Solicitação da lista de tarefas pendentes do SIGEPE.		
 8	ator: aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações		SYSTEM Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações.		
-9	ator: aguarda a exibição de mensagem		SYSTEM Exibe mensagem [regra ou mensagem referenciada] .		
+9	ator: aguarda a criação de uma tarefa pendente para dar ciência da resposta ao ator solicitante		SYSTEM Cria uma tarefa pendente para dar ciência da resposta ao ator solicitante.		
+10	ator: aguarda a exibição de mensagem		SYSTEM Exibe mensagem [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	

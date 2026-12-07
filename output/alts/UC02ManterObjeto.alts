@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "Manter Objeto" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "Nenhuma precondição identificada."
   POST_CONDITION: "Nenhuma pós-condição identificada."
 
@@ -14,7 +14,7 @@ ALTS_SPECIFICATION "Manter Objeto" {
     S_BF_3 [flow: "basic", actor: "ator", action: "Ator preenche os campos e seleciona opção para pesquisar."]
     S_BF_4 [flow: "basic", actor: "system", action: "Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]", branches_ef: [2]]
     S_BF_5 [flow: "basic", actor: "ator", action: "Ator seleciona um dos objetos listados.", branches_af: [1, 2, 3, 4, 5, 6]]
-    S_BF_6 [flow: "basic", actor: "system", action: "Sistema exibe informações do objeto selecionado de acordo com a regra [regra ou mensagem referenciada] . As opções para alterar e para encerrar também poderão estar disponíveis de acordo com as regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .", branches_ef: [1, 3, 4, 5]]
+    S_BF_6 [flow: "basic", actor: "system", action: "Sistema exibe informações do objeto selecionado conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]", branches_ef: [1, 3, 4, 5]]
     S_AF1_1 [flow: "alternative_1", description: "Alterar objeto", actor: "ator", action: "No passo P5, o ator selecionou a opção para alterar o objeto."]
     S_AF1_2 [flow: "alternative_1", description: "Alterar objeto", actor: "system", action: "Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas."]
     S_AF1_3 [flow: "alternative_1", description: "Alterar objeto", actor: "ator", action: "aguarda a disponibilização de opção para gravar alterações"]
@@ -86,7 +86,7 @@ ALTS_SPECIFICATION "Manter Objeto" {
     S_BF_3 -> S_BF_4 [event: "system: Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]"]
     S_BF_4 -> S_BF_5 [event: "ator: Ator seleciona um dos objetos listados."]
     S_BF_4 -> S_EF2_1 [branch: "EF_2 - Nenhum objeto filtrado"]
-    S_BF_5 -> S_BF_6 [event: "system: Sistema exibe informações do objeto selecionado de acordo com a regra [regra ou mensagem referenciada] . As opções para alterar e para encerrar também poderão estar disponíveis de acordo com as regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ."]
+    S_BF_5 -> S_BF_6 [event: "system: Sistema exibe informações do objeto selecionado conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]"]
     S_BF_5 -> S_AF1_1 [branch: "AF_1 - Alterar objeto"]
     S_BF_5 -> S_AF2_1 [branch: "AF_2 - Encerrar objeto"]
     S_BF_5 -> S_AF3_1 [branch: "AF_3 - Incluir objeto"]

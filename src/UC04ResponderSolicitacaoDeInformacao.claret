@@ -1,6 +1,6 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Responder Solicitação de Informação" {
-  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
   actor ator "Ator"
   preCondition "[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ."
   basic {
@@ -20,8 +20,10 @@ usecase "Responder Solicitação de Informação" {
     step 14 system "Elimina a Solicitação da lista de tarefas pendentes do SIGEPE."
     step 15 ator "aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações"
     step 16 system "Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações."
-    step 17 ator "aguarda a exibição de mensagem"
-    step 18 system "Exibe mensagem [regra ou mensagem referenciada] ."
+    step 17 ator "aguarda a criação de uma tarefa pendente para dar ciência da resposta ao ator solicitante"
+    step 18 system "Cria uma tarefa pendente para dar ciência da resposta ao ator solicitante."
+    step 19 ator "aguarda a exibição de mensagem"
+    step 20 system "Exibe mensagem [regra ou mensagem referenciada] ."
   }
   alternative 1 "Encaminhar Solicitação" {
     step 1 ator "Em P1.2, o ator selecionou a opção 'Encaminhar'."

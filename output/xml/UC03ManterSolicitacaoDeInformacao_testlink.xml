@@ -41,6 +41,12 @@
         <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para dar ciência da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
     </steps>
   </testcase>
   <testcase name="TC2 - Alternative Flow 1: Incluir Solicitação">
@@ -128,6 +134,12 @@
         <step_number><![CDATA[13]]></step_number>
         <actions><![CDATA[ator: aguarda o fornecimento de opção para encerrar solicitação]]></actions>
         <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[14]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para dar ciência da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
     </steps>
@@ -219,6 +231,12 @@
         <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
+      <step>
+        <step_number><![CDATA[14]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para dar ciência da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
     </steps>
   </testcase>
   <testcase name="TC4 - Alternative Flow 3: Encerrar Solicitação">
@@ -302,11 +320,64 @@
         <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
+      <step>
+        <step_number><![CDATA[13]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para dar ciência da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
     </steps>
   </testcase>
-  <testcase name="TC5 - Exception Flow 1: Campos Obrigatórios não informados">
+  <testcase name="TC5 - Alternative Flow 4: Ciência da resposta">
     <node_order><![CDATA[5]]></node_order>
     <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Ciência da resposta]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso]]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção 'Incluir']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona uma das solicitações listadas.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de dados das respostas, se houverem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para encerrar solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: No passo P3.4, o ator selecionou a opção para dar ciência à resposta.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema encerra a tarefa pendente do ator.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Exception Flow 1: Campos Obrigatórios não informados">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 1: Campos Obrigatórios não informados]]></summary>
     <preconditions><![CDATA[[trecho omitido: controle de acesso]]]></preconditions>
@@ -340,26 +411,32 @@
       <step>
         <step_number><![CDATA[5]]></step_number>
         <actions><![CDATA[ator: aguarda o fornecimento de opção para encerrar solicitação]]></actions>
-        <expectedresults><![CDATA[SYSTEM Em A1.4 o sistema verifica que um campo obrigatório não foi informado]]></expectedresults>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
         <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para dar ciência da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM Em A1.4 o sistema verifica que um campo obrigatório não foi informado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
         <actions><![CDATA[ator: aguarda a exibição da mensagem do sistema]]></actions>
         <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo.]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[7]]></step_number>
+        <step_number><![CDATA[8]]></step_number>
         <actions><![CDATA[ator: toma ciência e aguarda o retorno aos passos A1]]></actions>
         <expectedresults><![CDATA[SYSTEM Retorna aos passos A1.2]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
     </steps>
   </testcase>
-  <testcase name="TC6 - Exception Flow 2: Data Limite Inválida">
-    <node_order><![CDATA[6]]></node_order>
-    <externalid><![CDATA[TC6]]></externalid>
+  <testcase name="TC7 - Exception Flow 2: Data Limite Inválida">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 2: Data Limite Inválida]]></summary>
     <preconditions><![CDATA[[trecho omitido: controle de acesso]]]></preconditions>
@@ -393,17 +470,23 @@
       <step>
         <step_number><![CDATA[5]]></step_number>
         <actions><![CDATA[ator: aguarda o fornecimento de opção para encerrar solicitação]]></actions>
-        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Data Limite Inválida]]></expectedresults>
+        <expectedresults><![CDATA[SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
         <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda o fornecimento de opção para dar ciência da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Data Limite Inválida]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
         <actions><![CDATA[ator: Em A1.4, o ator informou uma data inválida para o campo 'Data Limite'.]]></actions>
         <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem: [regra ou mensagem referenciada] .]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[7]]></step_number>
+        <step_number><![CDATA[8]]></step_number>
         <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo A1]]></actions>
         <expectedresults><![CDATA[SYSTEM Retorna ao passo A1.2.]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>

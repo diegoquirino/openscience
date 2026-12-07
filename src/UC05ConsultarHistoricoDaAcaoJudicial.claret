@@ -1,6 +1,6 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Consultar Histórico da Ação Judicial" {
-  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
   requirements "Gatilho 1: Este caso de uso é invocado pelo caso de uso CDU-Pesquisar Ações Judiciais quando [Detalhar] ou similar é pressionado, então:"
   requirements "Gatilho 2: Este caso de uso é invocado pelo caso de uso CDU-Consultar Ação Judicial quando a aba [Histórico] ou similar é pressionada, então:"
   actor ator "Ator"
@@ -10,8 +10,8 @@ usecase "Consultar Histórico da Ação Judicial" {
     step 2 system "[trecho omitido: controle de acesso]"
     step 3 ator "aguarda a recuperação de registros de histórico da ação"
     step 4 system "Sistema recupera registros de histórico da ação"
-    step 5 ator "aguarda a exibição da listagem de histórico da ação judicial"
-    step 6 system "Sistema exibe a listagem de histórico da ação judicial conforme regra(s):"
+    step 5 ator "aguarda a exibição de [Listagem de Histórico] ordenado decrescente por dada de ocorrência"
+    step 6 system "Sistema exibe [Listagem de Histórico] ordenado decrescente por dada de ocorrência"
     step 7 ator "Ator seleciona a opção para detalhar um item de histórico"
     step 8 system "Sistema exibe os detalhes do histórico"
     step 9 ator "conclui a visualização e encerra a execução do caso de uso"

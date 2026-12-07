@@ -108,4 +108,45 @@
       </step>
     </steps>
   </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Nova decisão cadastrada">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Nova decisão cadastrada]]></summary>
+    <preconditions><![CDATA[Não possui]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: solicita a consulta de dados básicos da Ação Judicial selecionada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: prossegue quando Existe uma Decisão Nova e posterior à decisão que motivou a complementação das informações]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: conclui a etapa e aguarda o retorno ao fluxo de origem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso retorna ao Fluxo Originário]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: conclui a visualização e encerra a execução do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
 </testsuite>

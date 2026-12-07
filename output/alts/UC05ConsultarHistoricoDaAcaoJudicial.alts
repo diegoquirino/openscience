@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "Consultar Histórico da Ação Judicial" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "[trecho omitido: controle de acesso] ; Ação para consulta devidamente selecionada."
   POST_CONDITION: "Não possui"
 
@@ -13,8 +13,8 @@ ALTS_SPECIFICATION "Consultar Histórico da Ação Judicial" {
     S_BF_2 [flow: "basic", actor: "system", action: "[trecho omitido: controle de acesso]"]
     S_BF_3 [flow: "basic", actor: "ator", action: "aguarda a recuperação de registros de histórico da ação"]
     S_BF_4 [flow: "basic", actor: "system", action: "Sistema recupera registros de histórico da ação"]
-    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a exibição da listagem de histórico da ação judicial"]
-    S_BF_6 [flow: "basic", actor: "system", action: "Sistema exibe a listagem de histórico da ação judicial conforme regra(s):"]
+    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a exibição de [Listagem de Histórico] ordenado decrescente por dada de ocorrência"]
+    S_BF_6 [flow: "basic", actor: "system", action: "Sistema exibe [Listagem de Histórico] ordenado decrescente por dada de ocorrência"]
     S_BF_7 [flow: "basic", actor: "ator", action: "Ator seleciona a opção para detalhar um item de histórico"]
     S_BF_8 [flow: "basic", actor: "system", action: "Sistema exibe os detalhes do histórico"]
     S_BF_9 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
@@ -35,8 +35,8 @@ ALTS_SPECIFICATION "Consultar Histórico da Ação Judicial" {
     S_BF_1 -> S_BF_2 [event: "system: [trecho omitido: controle de acesso]"]
     S_BF_2 -> S_BF_3 [event: "ator: aguarda a recuperação de registros de histórico da ação"]
     S_BF_3 -> S_BF_4 [event: "system: Sistema recupera registros de histórico da ação"]
-    S_BF_4 -> S_BF_5 [event: "ator: aguarda a exibição da listagem de histórico da ação judicial"]
-    S_BF_5 -> S_BF_6 [event: "system: Sistema exibe a listagem de histórico da ação judicial conforme regra(s):"]
+    S_BF_4 -> S_BF_5 [event: "ator: aguarda a exibição de [Listagem de Histórico] ordenado decrescente por dada de ocorrência"]
+    S_BF_5 -> S_BF_6 [event: "system: Sistema exibe [Listagem de Histórico] ordenado decrescente por dada de ocorrência"]
     S_BF_6 -> S_BF_7 [event: "ator: Ator seleciona a opção para detalhar um item de histórico"]
     S_BF_7 -> S_BF_8 [event: "system: Sistema exibe os detalhes do histórico"]
     S_BF_8 -> S_BF_9 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]

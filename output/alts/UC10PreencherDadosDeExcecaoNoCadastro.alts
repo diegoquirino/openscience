@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "CDU-Preencher Dados de Exceção no Cadastro" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro"
   POST_CONDITION: "Não possui"
 
@@ -18,7 +18,9 @@ ALTS_SPECIFICATION "CDU-Preencher Dados de Exceção no Cadastro" {
     S_BF_7 [flow: "basic", actor: "ator", action: "aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados"]
     S_BF_8 [flow: "basic", actor: "system", action: "Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]", branches_ef: [1, 2]]
     S_BF_9 [flow: "basic", actor: "ator", action: "Ator preenche dados e pressiona [Gravar] ou similar"]
-    S_BF_10 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
+    S_BF_10 [flow: "basic", actor: "system", action: "Sistema registra [Registros de Cumprimento para Exceção de Cadastro] para os metadados informados"]
+    S_BF_11 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_12 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
     S_AF1_1 [flow: "alternative_1", description: "Recuperar Lista de Opções de Combobox", actor: "ator", action: "informa campos quando houver metadados do tipo Combobox"]
     S_AF1_2 [flow: "alternative_1", description: "Recuperar Lista de Opções de Combobox", actor: "system", action: "Sistema recupera [Opções para Metadados de Exceções de Cadastro do Tipo Combobox] do combobox"]
     S_AF1_3 [flow: "alternative_1", description: "Recuperar Lista de Opções de Combobox", actor: "ator", action: "conclui a etapa e aguarda o retorno ao fluxo de origem"]
@@ -45,8 +47,10 @@ ALTS_SPECIFICATION "CDU-Preencher Dados de Exceção no Cadastro" {
     S_BF_8 -> S_BF_9 [event: "ator: Ator preenche dados e pressiona [Gravar] ou similar"]
     S_BF_8 -> S_EF1_1 [branch: "EF_1 - Campos obrigatórios não preenchidos"]
     S_BF_8 -> S_EF2_1 [branch: "EF_2 - Campos preenchidos com valores inválidos"]
-    S_BF_9 -> S_BF_10 [event: "system: Fim do caso de uso"]
-    S_BF_10 -> S_END [event: "Complete"]
+    S_BF_9 -> S_BF_10 [event: "system: Sistema registra [Registros de Cumprimento para Exceção de Cadastro] para os metadados informados"]
+    S_BF_10 -> S_BF_11 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_11 -> S_BF_12 [event: "system: Fim do caso de uso"]
+    S_BF_12 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: Sistema recupera [Opções para Metadados de Exceções de Cadastro do Tipo Combobox] do combobox"]
     S_AF1_2 -> S_AF1_3 [event: "ator: conclui a etapa e aguarda o retorno ao fluxo de origem"]
     S_AF1_3 -> S_AF1_4 [event: "system: Retorna ao fluxo de origem"]

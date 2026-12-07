@@ -38,29 +38,11 @@
       <step>
         <step_number><![CDATA[5]]></step_number>
         <actions><![CDATA[ator: Ator preenche campos e pressiona [Concluir] ou similar]]></actions>
-        <expectedresults><![CDATA[SYSTEM Sistema invoca caso de uso CDU-Validar Dados de Cumprimento dos Beneficiados da Ação para validar dados dos Beneficiados]]></expectedresults>
+        <expectedresults><![CDATA[SYSTEM Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
         <step_number><![CDATA[6]]></step_number>
-        <actions><![CDATA[ator: aguarda o armazenamento dos dados da confirmação]]></actions>
-        <expectedresults><![CDATA[SYSTEM Sistema armazena os dados da confirmação conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[7]]></step_number>
-        <actions><![CDATA[ator: aguarda a eliminação de histórico de alteração]]></actions>
-        <expectedresults><![CDATA[SYSTEM Sistema elimina histórico de alteração conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[8]]></step_number>
-        <actions><![CDATA[ator: aguarda a atualização da tarefa]]></actions>
-        <expectedresults><![CDATA[SYSTEM Sistema atualiza a tarefa [trecho omitido: integração]]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[9]]></step_number>
         <actions><![CDATA[ator: conclui a visualização e encerra a execução do caso de uso]]></actions>
         <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
@@ -103,17 +85,23 @@
       <step>
         <step_number><![CDATA[5]]></step_number>
         <actions><![CDATA[ator: Ator preenche os campos e seleciona opção [Concluir] ou similar]]></actions>
-        <expectedresults><![CDATA[SYSTEM Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral]]></expectedresults>
+        <expectedresults><![CDATA[SYSTEM Sistema armazena dados do não atendimento da solicitação]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
         <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a criação ou atualização de tarefa, , [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
         <actions><![CDATA[ator: aguarda a atualização da tarefa atual]]></actions>
         <expectedresults><![CDATA[SYSTEM Sistema atualiza a tarefa atual [trecho omitido: integração]]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[7]]></step_number>
+        <step_number><![CDATA[8]]></step_number>
         <actions><![CDATA[ator: toma ciência e aguarda o encerramento do caso de uso]]></actions>
         <expectedresults><![CDATA[SYSTEM Caso de Uso é encerrado]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>

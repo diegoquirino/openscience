@@ -1,6 +1,6 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	1.0
-Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 2 test case(s)	Creation Date:	06/12/2026
+Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	2.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 3 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
@@ -26,5 +26,16 @@ Precondition:	Não possui
 8	ator: aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]		
 9	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
 10	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Nova decisão cadastrada			Execution Date:	
+Precondition:	Não possui
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
+2	ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]		
+3	ator: prossegue quando Existe uma Decisão Nova e posterior à decisão que motivou a complementação das informações		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+4	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Caso de Uso retorna ao Fluxo Originário		
+5	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Não possui
 

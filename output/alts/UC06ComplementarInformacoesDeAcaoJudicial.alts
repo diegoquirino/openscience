@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "Complementar Informações de Ação Judicial" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração]."
   POST_CONDITION: "A ação judicial possui todos os campos necessários para o trâmite nos órgãos."
 
@@ -10,14 +10,14 @@ ALTS_SPECIFICATION "Complementar Informações de Ação Judicial" {
   STATES {
     S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração]."]
     S_BF_1 [flow: "basic", actor: "ator", action: "aguarda a exibição da mensagem do sistema"]
-    S_BF_2 [flow: "basic", actor: "system", action: "Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';"]
+    S_BF_2 [flow: "basic", actor: "system", action: "Exibe mensagem 'É necessário complementar os dados das partes da ação judicial.';"]
     S_BF_3 [flow: "basic", actor: "ator", action: "aguarda a exibição de apenas para consulta os dados da ação judicial"]
-    S_BF_4 [flow: "basic", actor: "system", action: "Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] ."]
-    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial"]
-    S_BF_6 [flow: "basic", actor: "system", action: "Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] ."]
-    S_BF_7 [flow: "basic", actor: "ator", action: "aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação"]
-    S_BF_8 [flow: "basic", actor: "system", action: "Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação."]
-    S_BF_9 [flow: "basic", actor: "ator", action: "Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.", branches_af: [1]]
+    S_BF_4 [flow: "basic", actor: "system", action: "Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e dados da decisão conforme regra [regra ou mensagem referenciada] ."]
+    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a exibição de campos abertos para preenchimento"]
+    S_BF_6 [flow: "basic", actor: "system", action: "Exibe campos abertos para preenchimento conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ."]
+    S_BF_7 [flow: "basic", actor: "ator", action: "aguarda a disponibilização de opções para encaminhar, para consultar o histórico e para manter pedidos de informação"]
+    S_BF_8 [flow: "basic", actor: "system", action: "Exibe opções para encaminhar, para consultar o histórico e para manter pedidos de informação."]
+    S_BF_9 [flow: "basic", actor: "ator", action: "Ator complementa os campos e seleciona opção para encaminhar.", branches_af: [1]]
     S_BF_10 [flow: "basic", actor: "system", action: "Sistema armazena os dados e encaminha a ação judicial para trâmite nos órgãos.", branches_ef: [1]]
     S_AF1_1 [flow: "alternative_1", description: "Consultar Histórico da Ação Judicial", actor: "ator", action: "No passo P1.3, o ator selecionou opção para visualizar o histórico da ação judicial no SIGEPE."]
     S_AF1_2 [flow: "alternative_1", description: "Consultar Histórico da Ação Judicial", actor: "system", action: "Sistema exibe histórico conforme regra [regra ou mensagem referenciada] ."]
@@ -31,14 +31,14 @@ ALTS_SPECIFICATION "Complementar Informações de Ação Judicial" {
 
   TRANSITIONS {
     S_INIT -> S_BF_1 [trigger: "Start"]
-    S_BF_1 -> S_BF_2 [event: "system: Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';"]
+    S_BF_1 -> S_BF_2 [event: "system: Exibe mensagem 'É necessário complementar os dados das partes da ação judicial.';"]
     S_BF_2 -> S_BF_3 [event: "ator: aguarda a exibição de apenas para consulta os dados da ação judicial"]
-    S_BF_3 -> S_BF_4 [event: "system: Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] ."]
-    S_BF_4 -> S_BF_5 [event: "ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial"]
-    S_BF_5 -> S_BF_6 [event: "system: Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] ."]
-    S_BF_6 -> S_BF_7 [event: "ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação"]
-    S_BF_7 -> S_BF_8 [event: "system: Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação."]
-    S_BF_8 -> S_BF_9 [event: "ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar."]
+    S_BF_3 -> S_BF_4 [event: "system: Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e dados da decisão conforme regra [regra ou mensagem referenciada] ."]
+    S_BF_4 -> S_BF_5 [event: "ator: aguarda a exibição de campos abertos para preenchimento"]
+    S_BF_5 -> S_BF_6 [event: "system: Exibe campos abertos para preenchimento conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ."]
+    S_BF_6 -> S_BF_7 [event: "ator: aguarda a disponibilização de opções para encaminhar, para consultar o histórico e para manter pedidos de informação"]
+    S_BF_7 -> S_BF_8 [event: "system: Exibe opções para encaminhar, para consultar o histórico e para manter pedidos de informação."]
+    S_BF_8 -> S_BF_9 [event: "ator: Ator complementa os campos e seleciona opção para encaminhar."]
     S_BF_9 -> S_BF_10 [event: "system: Sistema armazena os dados e encaminha a ação judicial para trâmite nos órgãos."]
     S_BF_9 -> S_AF1_1 [branch: "AF_1 - Consultar Histórico da Ação Judicial"]
     S_BF_10 -> S_END [event: "Complete"]

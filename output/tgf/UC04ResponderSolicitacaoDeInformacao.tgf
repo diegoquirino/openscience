@@ -43,6 +43,8 @@
 43 43
 44 44
 45 45
+46 46
+47 47
 #
 1 2 [c] [trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
 2 3 [s] ator acessa a tela para exibição de cabeçalho com dados básicos da ação judicial
@@ -61,6 +63,8 @@
 15 16 [e] system Elimina a Solicitação da lista de tarefas pendentes do SIGEPE.
 16 17 [s] ator aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações
 17 18 [e] system Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações.
-18 19 [s] ator aguarda a exibição de mensagem
-19 20 [e] system Exibe mensagem [regra ou mensagem referenciada] .
-20 21 [c] A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
+18 19 [s] ator aguarda a criação de uma tarefa pendente para dar ciência da resposta ao ator solicitante
+19 20 [e] system Cria uma tarefa pendente para dar ciência da resposta ao ator solicitante.
+20 21 [s] ator aguarda a exibição de mensagem
+21 22 [e] system Exibe mensagem [regra ou mensagem referenciada] .
+22 23 [c] A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.

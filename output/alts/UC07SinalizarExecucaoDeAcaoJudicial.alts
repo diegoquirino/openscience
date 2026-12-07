@@ -1,6 +1,6 @@
 ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
-  VERSION: "1.0"
-  PRE_CONDITION: "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
+  VERSION: "2.0"
+  PRE_CONDITION: "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para Sinalizar Execução e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
   POST_CONDITION: "A ação judicial foi marcada como executada para a determinada UPAG do Executor."
 
   ACTORS {
@@ -8,17 +8,17 @@ ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
   }
 
   STATES {
-    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."]
+    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para Sinalizar Execução e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."]
     S_BF_1 [flow: "basic", actor: "ator", action: "acessa a tela para exibição de cabeçalho com dados da ação judicial", branches_af: [2]]
     S_BF_2 [flow: "basic", actor: "system", action: "Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;"]
     S_BF_3 [flow: "basic", actor: "ator", action: "aguarda a exibição de informações sobre os beneficiados e objetos"]
     S_BF_4 [flow: "basic", actor: "system", action: "Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] ."]
     S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação"]
     S_BF_6 [flow: "basic", actor: "system", action: "Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."]
-    S_BF_7 [flow: "basic", actor: "ator", action: "Ator seleciona opção para sinalizar execução.", branches_af: [1]]
+    S_BF_7 [flow: "basic", actor: "ator", action: "Ator seleciona opção para sinalizar execução.", branches_af: [1, 3]]
     S_BF_8 [flow: "basic", actor: "system", action: "Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar."]
     S_BF_9 [flow: "basic", actor: "ator", action: "Ator preenche campos e seleciona opção para confirmar."]
-    S_BF_10 [flow: "basic", actor: "system", action: "Armazena os dados informados pelo ator;", branches_ef: [1]]
+    S_BF_10 [flow: "basic", actor: "system", action: "Armazena os dados informados pelo ator;", branches_ef: [1, 2]]
     S_BF_11 [flow: "basic", actor: "ator", action: "aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial"]
     S_BF_12 [flow: "basic", actor: "system", action: "Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial."]
     S_AF1_1 [flow: "alternative_1", description: "Consultar ação judicial", actor: "ator", action: "No passo P1.3, o ator selecionou opção para consultar ação judicial."]
@@ -27,11 +27,16 @@ ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
     S_AF2_2 [flow: "alternative_2", description: "Nova decisão cadastrada", actor: "system", action: "Sistema exibe mensagem [regra ou mensagem referenciada] ."]
     S_AF2_3 [flow: "alternative_2", description: "Nova decisão cadastrada", actor: "ator", action: "toma ciência e aguarda o retorno ao passo P1"]
     S_AF2_4 [flow: "alternative_2", description: "Nova decisão cadastrada", actor: "system", action: "Retorna ao passo P1.", returns_to_bf: 1]
+    S_AF3_1 [flow: "alternative_3", description: "Liberar tarefa", actor: "ator", action: "No passo P2, o ator já assumiu a tarefa, ele seleciona a opção para liberar a tarefa."]
+    S_AF3_2 [flow: "alternative_3", description: "Liberar tarefa", actor: "system", action: "O sistema confirma a ação do ator e libera a tarefa, removendo a marcação do responsável."]
     S_EF1_1 [flow: "exception_1", description: "Campos obrigatórios não preenchidos", actor: "system", action: "verifica a condição de exceção: Campos obrigatórios não preenchidos"]
     S_EF1_2 [flow: "exception_1", description: "Campos obrigatórios não preenchidos", actor: "ator", action: "No passo P4, o ator não preencheu todos os campos obrigatórios."]
     S_EF1_3 [flow: "exception_1", description: "Campos obrigatórios não preenchidos", actor: "system", action: "Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo ."]
     S_EF1_4 [flow: "exception_1", description: "Campos obrigatórios não preenchidos", actor: "ator", action: "toma ciência e aguarda o retorno ao passo P1"]
     S_EF1_5 [flow: "exception_1", description: "Campos obrigatórios não preenchidos", actor: "system", action: "Retorna ao passo P1."]
+    S_EF2_1 [flow: "exception_2", description: "Ator não é responsável pela tarefa", actor: "system", action: "No passo P5, o ator não é o responsável pela tarefa pendente no momento da conclusão."]
+    S_EF2_2 [flow: "exception_2", description: "Ator não é responsável pela tarefa", actor: "ator", action: "aguarda a exibição da mensagem"]
+    S_EF2_3 [flow: "exception_2", description: "Ator não é responsável pela tarefa", actor: "system", action: "O sistema exibe a mensagem [regra ou mensagem referenciada] [regra ou mensagem referenciada]"]
     S_END [terminal, guard: "A ação judicial foi marcada como executada para a determinada UPAG do Executor."]
   }
 
@@ -46,10 +51,12 @@ ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
     S_BF_6 -> S_BF_7 [event: "ator: Ator seleciona opção para sinalizar execução."]
     S_BF_7 -> S_BF_8 [event: "system: Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar."]
     S_BF_7 -> S_AF1_1 [branch: "AF_1 - Consultar ação judicial"]
+    S_BF_7 -> S_AF3_1 [branch: "AF_3 - Liberar tarefa"]
     S_BF_8 -> S_BF_9 [event: "ator: Ator preenche campos e seleciona opção para confirmar."]
     S_BF_9 -> S_BF_10 [event: "system: Armazena os dados informados pelo ator;"]
     S_BF_10 -> S_BF_11 [event: "ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial"]
     S_BF_10 -> S_EF1_1 [branch: "EF_1 - Campos obrigatórios não preenchidos"]
+    S_BF_10 -> S_EF2_1 [branch: "EF_2 - Ator não é responsável pela tarefa"]
     S_BF_11 -> S_BF_12 [event: "system: Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial."]
     S_BF_12 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: Sistema exibe detalhamento da ação judicial conforme regra [regra ou mensagem referenciada] e opção para alterar ação judicial."]
@@ -58,10 +65,15 @@ ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
     S_AF2_2 -> S_AF2_3 [event: "ator: toma ciência e aguarda o retorno ao passo P1"]
     S_AF2_3 -> S_AF2_4 [event: "system: Retorna ao passo P1."]
     S_AF2_4 -> S_BF_1 [resume_basic_flow: 1]
+    S_AF3_1 -> S_AF3_2 [event: "system: O sistema confirma a ação do ator e libera a tarefa, removendo a marcação do responsável."]
+    S_AF3_2 -> S_END [event: "Complete"]
     S_EF1_1 -> S_EF1_2 [event: "ator: No passo P4, o ator não preencheu todos os campos obrigatórios."]
     S_EF1_2 -> S_EF1_3 [event: "system: Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo ."]
     S_EF1_3 -> S_EF1_4 [event: "ator: toma ciência e aguarda o retorno ao passo P1"]
     S_EF1_4 -> S_EF1_5 [event: "system: Retorna ao passo P1."]
     S_EF1_5 -> S_END [event: "ErrorExit"]
+    S_EF2_1 -> S_EF2_2 [event: "ator: aguarda a exibição da mensagem"]
+    S_EF2_2 -> S_EF2_3 [event: "system: O sistema exibe a mensagem [regra ou mensagem referenciada] [regra ou mensagem referenciada]"]
+    S_EF2_3 -> S_END [event: "ErrorExit"]
   }
 }
