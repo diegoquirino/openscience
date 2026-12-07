@@ -171,7 +171,7 @@
       </step>
       <step>
         <step_number><![CDATA[4]]></step_number>
-        <actions><![CDATA[usuario: O Usuário clica na opção ‘+’ de um registro da lista de equipes]]></actions>
+        <actions><![CDATA[usuario: O Usuário clica na opção ‘Profissionais da Equipe’ de um registro da lista de equipes]]></actions>
         <expectedresults><![CDATA[SYSTEM O Sistema exibe lista de profissionais existentes na equipe]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
@@ -214,6 +214,47 @@
         <step_number><![CDATA[4]]></step_number>
         <actions><![CDATA[usuario: O Usuário clica na opção ‘+’ de um registro da lista de residência terapêutica]]></actions>
         <expectedresults><![CDATA[SYSTEM O Sistema exibe lista de profissionais existentes na residência terapêutica]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Alternative Flow 6: Lista Informações Complementares de Equipe">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 6: Lista Informações Complementares de Equipe]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona o módulo]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página do módulo selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona módulo de ‘Equipes’]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica módulo ‘Equipes’ selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica na opção ‘Informações Complementares’ de um registro da lista de equipes]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe informações de Unidades de Apoio, Vinculação de Equipes, Embarcações de Apoio e Mapeamento Indígena.]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
