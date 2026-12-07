@@ -1,5 +1,5 @@
 System:	SISREG
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	2.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	3.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 29 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
@@ -107,18 +107,6 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 Postcondition:	Não se aplica.
 
 Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
-Description:	Alternative Flow 8: Procedimento regulado encaminhado ao regulador			Execution Date:	
-Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
-#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
-2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
-3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
-4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-5	solicitante: seleciona e aciona a opção Procedimento regulado encaminhado ao regulador		SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.		
-6	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o FA04, passo 2.		
-Postcondition:	Não se aplica.
-
-Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Campos obrigatórios			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -129,7 +117,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 5	ator: O ator aciona a opção 'OK'.		SYSTEM O sistema retorna para o passo, conforme origem: Fluxo Básico, passo 3; Fluxo FA02, passo 6; Fluxo FA03, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 2: Paciente com registro de Óbito			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -138,7 +126,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: CID inválido			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -148,7 +136,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 4	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC13	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 4: Existência de uma solicitação pendente			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -157,7 +145,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC14	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC13	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 5: Existência de solicitação marcada para o usuário.			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -166,7 +154,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'.		SYSTEM O sistema retorna para o FA01, passo 2 apresentando as vagas disponíveis.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC15	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC14	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 6: Procedimento não regulado pendente na regulação			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -176,7 +164,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 4	solicitante: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O fluxo é finalizado.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC16	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC15	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 7: Sexo do paciente incompatível com o procedimento			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -185,7 +173,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC17	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC16	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 8: Idade do paciente incompatível com o procedimento			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -195,7 +183,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 4	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: Fluxo básico, passo 2 FA03, passo 1		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC18	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC17	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 9: Retorno não permitido para o procedimento			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -204,7 +192,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC19	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC18	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 10: Quantidade máxima de retornos atingida			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -213,7 +201,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo básico, passo 2		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC20	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC19	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 11: Profissional de retorno diferente do profissional da 1º vez			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -222,7 +210,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC21	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC20	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 12: Data de retorno é no mesmo dia da consulta de 1º vez			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -231,7 +219,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC22	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC21	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 13: Data de retorno é anterior à data de primeira vez			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -240,7 +228,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC23	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC22	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 14: Consulta de 1ª vez inexistente para um ou mais itens			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -249,7 +237,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA03, passo 1.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC24	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC23	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 15: Existência de uma marcação recente para o usuário			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -258,7 +246,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'Voltar'		SYSTEM O sistema retorna para o FA01, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC25	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC24	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 16: Data inválida			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -268,7 +256,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 4	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o Fluxo Básico, passo 3;		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC26	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC25	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 17: Quantidade de itens selecionados maior que o permitido			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -277,7 +265,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o FA03, passo 2;		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC27	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC26	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 18: Nenhum item de grupo selecionado			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -286,7 +274,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator aciona a opção 'OK'		SYSTEM O sistema retorna para o FA03, passo 2;		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC28	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC27	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 19: Horário de acesso para os municípios pactuados não permitido			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
@@ -295,12 +283,21 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator seleciona a opção 'Voltar'		SYSTEM O sistema retorna para o Fluxo Básico, passo 3;		
 Postcondition:	Flow interrupted due to exception / error
 
-Test Case ID:	TC29	Priority (low,medium,high):		Executed by:	
+Test Case ID:	TC28	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 20: Solicitação já existente para o usuário.			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
 2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;		
 3	ator: O ator seleciona a opção 'Voltar';		SYSTEM O sistema retorna ao Fluxo Básico, passo 1.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC29	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 21: Pedido de procedimento já existente			Execution Date:	
+Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.		
+3	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o FA04, passo 2.		
 Postcondition:	Flow interrupted due to exception / error
 

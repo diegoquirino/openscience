@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
-  VERSION: "2.0"
+  VERSION: "3.0"
   PRE_CONDITION: "Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;"
   POST_CONDITION: "Não se aplica."
 
@@ -15,12 +15,12 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_BF_1 [flow: "basic", actor: "ator", action: "Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial."]
     S_BF_2 [flow: "basic", actor: "system", action: "O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente."]
     S_BF_3 [flow: "basic", actor: "solicitante", action: "acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial"]
-    S_BF_4 [flow: "basic", actor: "system", action: "O sistema apresenta a tela para solicitação de consulta ambulatorial.", branches_ef: [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]]
+    S_BF_4 [flow: "basic", actor: "system", action: "O sistema apresenta a tela para solicitação de consulta ambulatorial.", branches_ef: [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21]]
     S_BF_5 [flow: "basic", actor: "ator", action: "O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'."]
     S_BF_6 [flow: "basic", actor: "system", action: "O sistema valida as informações inseridas.", branches_ef: [1, 3, 16]]
     S_BF_7 [flow: "basic", actor: "solicitante", action: "acompanha e prossegue enquanto o sistema identifica o procedimento selecionado"]
     S_BF_8 [flow: "basic", actor: "system", action: "O sistema identifica o procedimento selecionado."]
-    S_BF_9 [flow: "basic", actor: "solicitante", action: "acompanha e prossegue enquanto o sistema o caso de uso é encerrado", branches_af: [1, 2, 3, 4, 5, 6, 7, 8]]
+    S_BF_9 [flow: "basic", actor: "solicitante", action: "acompanha e prossegue enquanto o sistema o caso de uso é encerrado", branches_af: [1, 2, 3, 4, 5, 6, 7]]
     S_BF_10 [flow: "basic", actor: "system", action: "O caso de uso é encerrado."]
     S_AF1_1 [flow: "alternative_1", description: "Procedimento não Regulado", actor: "solicitante", action: "seleciona e aciona a opção Procedimento não Regulado"]
     S_AF1_2 [flow: "alternative_1", description: "Procedimento não Regulado", actor: "system", action: "O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação."]
@@ -68,10 +68,6 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_AF6_2 [flow: "alternative_6", description: "Voltar", actor: "system", action: "O sistema retorna para tela anterior."]
     S_AF7_1 [flow: "alternative_7", description: "Exibir listada detalhada Telefones", actor: "ator", action: "O ator a qualquer momento pode acionar a opção para 'Exibir lista detalhada' dos telefones do paciente. Caso o ator não queira mais visualizar os telefones da lista é necessário acionar a opção 'Fechar'."]
     S_AF7_2 [flow: "alternative_7", description: "Exibir listada detalhada Telefones", actor: "system", action: "O sistema retorna para o FA02, passo 5"]
-    S_AF8_1 [flow: "alternative_8", description: "Procedimento regulado encaminhado ao regulador", actor: "solicitante", action: "seleciona e aciona a opção Procedimento regulado encaminhado ao regulador"]
-    S_AF8_2 [flow: "alternative_8", description: "Procedimento regulado encaminhado ao regulador", actor: "system", action: "O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela."]
-    S_AF8_3 [flow: "alternative_8", description: "Procedimento regulado encaminhado ao regulador", actor: "solicitante", action: "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
-    S_AF8_4 [flow: "alternative_8", description: "Procedimento regulado encaminhado ao regulador", actor: "system", action: "O sistema retorna para o FA04, passo 2."]
     S_EF1_1 [flow: "exception_1", description: "Campos obrigatórios", actor: "system", action: "O sistema verifica que os campos obrigatórios não foram preenchidos."]
     S_EF1_2 [flow: "exception_1", description: "Campos obrigatórios", actor: "solicitante", action: "acompanha e prossegue enquanto o sistema apresenta a mensagem"]
     S_EF1_3 [flow: "exception_1", description: "Campos obrigatórios", actor: "system", action: "O sistema apresenta a mensagem."]
@@ -138,6 +134,9 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_EF20_1 [flow: "exception_20", description: "Solicitação já existente para o usuário.", actor: "system", action: "O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;"]
     S_EF20_2 [flow: "exception_20", description: "Solicitação já existente para o usuário.", actor: "ator", action: "O ator seleciona a opção 'Voltar';"]
     S_EF20_3 [flow: "exception_20", description: "Solicitação já existente para o usuário.", actor: "system", action: "O sistema retorna ao Fluxo Básico, passo 1."]
+    S_EF21_1 [flow: "exception_21", description: "Pedido de procedimento já existente", actor: "system", action: "O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela."]
+    S_EF21_2 [flow: "exception_21", description: "Pedido de procedimento já existente", actor: "solicitante", action: "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
+    S_EF21_3 [flow: "exception_21", description: "Pedido de procedimento já existente", actor: "system", action: "O sistema retorna para o FA04, passo 2."]
     S_END [terminal, guard: "Não se aplica."]
   }
 
@@ -164,6 +163,7 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_BF_4 -> S_EF18_1 [branch: "EF_18 - Nenhum item de grupo selecionado"]
     S_BF_4 -> S_EF19_1 [branch: "EF_19 - Horário de acesso para os municípios pactuados não permitido"]
     S_BF_4 -> S_EF20_1 [branch: "EF_20 - Solicitação já existente para o usuário."]
+    S_BF_4 -> S_EF21_1 [branch: "EF_21 - Pedido de procedimento já existente"]
     S_BF_5 -> S_BF_6 [event: "system: O sistema valida as informações inseridas."]
     S_BF_6 -> S_BF_7 [event: "solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado"]
     S_BF_6 -> S_EF1_1 [branch: "EF_1 - Campos obrigatórios"]
@@ -179,7 +179,6 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_BF_9 -> S_AF5_1 [branch: "AF_5 - Procedimento não regulado encaminhado ao regulador"]
     S_BF_9 -> S_AF6_1 [branch: "AF_6 - Voltar"]
     S_BF_9 -> S_AF7_1 [branch: "AF_7 - Exibir listada detalhada Telefones"]
-    S_BF_9 -> S_AF8_1 [branch: "AF_8 - Procedimento regulado encaminhado ao regulador"]
     S_BF_10 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação."]
     S_AF1_2 -> S_AF1_3 [event: "solicitante: aguarda a exibição da mensagem pelo sistema"]
@@ -227,10 +226,6 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_AF6_2 -> S_END [event: "Complete"]
     S_AF7_1 -> S_AF7_2 [event: "system: O sistema retorna para o FA02, passo 5"]
     S_AF7_2 -> S_END [event: "Complete"]
-    S_AF8_1 -> S_AF8_2 [event: "system: O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela."]
-    S_AF8_2 -> S_AF8_3 [event: "solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
-    S_AF8_3 -> S_AF8_4 [event: "system: O sistema retorna para o FA04, passo 2."]
-    S_AF8_4 -> S_END [event: "Complete"]
     S_EF1_1 -> S_EF1_2 [event: "solicitante: acompanha e prossegue enquanto o sistema apresenta a mensagem"]
     S_EF1_2 -> S_EF1_3 [event: "system: O sistema apresenta a mensagem."]
     S_EF1_3 -> S_EF1_4 [event: "ator: O ator aciona a opção 'OK'."]
@@ -297,5 +292,8 @@ ALTS_SPECIFICATION "UC171 – Solicitar Ambulatorial" {
     S_EF20_1 -> S_EF20_2 [event: "ator: O ator seleciona a opção 'Voltar';"]
     S_EF20_2 -> S_EF20_3 [event: "system: O sistema retorna ao Fluxo Básico, passo 1."]
     S_EF20_3 -> S_END [event: "ErrorExit"]
+    S_EF21_1 -> S_EF21_2 [event: "solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
+    S_EF21_2 -> S_EF21_3 [event: "system: O sistema retorna para o FA04, passo 2."]
+    S_EF21_3 -> S_END [event: "ErrorExit"]
   }
 }

@@ -426,56 +426,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC9 - Alternative Flow 8: Procedimento regulado encaminhado ao regulador">
+  <testcase name="TC9 - Exception Flow 1: Campos obrigatórios">
     <node_order><![CDATA[9]]></node_order>
     <externalid><![CDATA[TC9]]></externalid>
-    <version><![CDATA[1]]></version>
-    <summary><![CDATA[Alternative Flow 8: Procedimento regulado encaminhado ao regulador]]></summary>
-    <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
-    <execution_type><![CDATA[1]]></execution_type>
-    <importance><![CDATA[2]]></importance>
-    <steps>
-      <step>
-        <step_number><![CDATA[1]]></step_number>
-        <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
-        <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[2]]></step_number>
-        <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
-        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[3]]></step_number>
-        <actions><![CDATA[ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.]]></actions>
-        <expectedresults><![CDATA[SYSTEM O sistema valida as informações inseridas.]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[4]]></step_number>
-        <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado]]></actions>
-        <expectedresults><![CDATA[SYSTEM O sistema identifica o procedimento selecionado.]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[5]]></step_number>
-        <actions><![CDATA[solicitante: seleciona e aciona a opção Procedimento regulado encaminhado ao regulador]]></actions>
-        <expectedresults><![CDATA[SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-      <step>
-        <step_number><![CDATA[6]]></step_number>
-        <actions><![CDATA[solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
-        <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA04, passo 2.]]></expectedresults>
-        <execution_type><![CDATA[1]]></execution_type>
-      </step>
-    </steps>
-  </testcase>
-  <testcase name="TC10 - Exception Flow 1: Campos obrigatórios">
-    <node_order><![CDATA[10]]></node_order>
-    <externalid><![CDATA[TC10]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 1: Campos obrigatórios]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -514,9 +467,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC11 - Exception Flow 2: Paciente com registro de Óbito">
-    <node_order><![CDATA[11]]></node_order>
-    <externalid><![CDATA[TC11]]></externalid>
+  <testcase name="TC10 - Exception Flow 2: Paciente com registro de Óbito">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 2: Paciente com registro de Óbito]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -543,9 +496,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC12 - Exception Flow 3: CID inválido">
-    <node_order><![CDATA[12]]></node_order>
-    <externalid><![CDATA[TC12]]></externalid>
+  <testcase name="TC11 - Exception Flow 3: CID inválido">
+    <node_order><![CDATA[11]]></node_order>
+    <externalid><![CDATA[TC11]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 3: CID inválido]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -578,9 +531,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC13 - Exception Flow 4: Existência de uma solicitação pendente">
-    <node_order><![CDATA[13]]></node_order>
-    <externalid><![CDATA[TC13]]></externalid>
+  <testcase name="TC12 - Exception Flow 4: Existência de uma solicitação pendente">
+    <node_order><![CDATA[12]]></node_order>
+    <externalid><![CDATA[TC12]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 4: Existência de uma solicitação pendente]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -607,9 +560,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC14 - Exception Flow 5: Existência de solicitação marcada para o usuário.">
-    <node_order><![CDATA[14]]></node_order>
-    <externalid><![CDATA[TC14]]></externalid>
+  <testcase name="TC13 - Exception Flow 5: Existência de solicitação marcada para o usuário.">
+    <node_order><![CDATA[13]]></node_order>
+    <externalid><![CDATA[TC13]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 5: Existência de solicitação marcada para o usuário.]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -636,9 +589,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC15 - Exception Flow 6: Procedimento não regulado pendente na regulação">
-    <node_order><![CDATA[15]]></node_order>
-    <externalid><![CDATA[TC15]]></externalid>
+  <testcase name="TC14 - Exception Flow 6: Procedimento não regulado pendente na regulação">
+    <node_order><![CDATA[14]]></node_order>
+    <externalid><![CDATA[TC14]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 6: Procedimento não regulado pendente na regulação]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -671,9 +624,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC16 - Exception Flow 7: Sexo do paciente incompatível com o procedimento">
-    <node_order><![CDATA[16]]></node_order>
-    <externalid><![CDATA[TC16]]></externalid>
+  <testcase name="TC15 - Exception Flow 7: Sexo do paciente incompatível com o procedimento">
+    <node_order><![CDATA[15]]></node_order>
+    <externalid><![CDATA[TC15]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 7: Sexo do paciente incompatível com o procedimento]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -700,9 +653,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC17 - Exception Flow 8: Idade do paciente incompatível com o procedimento">
-    <node_order><![CDATA[17]]></node_order>
-    <externalid><![CDATA[TC17]]></externalid>
+  <testcase name="TC16 - Exception Flow 8: Idade do paciente incompatível com o procedimento">
+    <node_order><![CDATA[16]]></node_order>
+    <externalid><![CDATA[TC16]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 8: Idade do paciente incompatível com o procedimento]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -735,9 +688,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC18 - Exception Flow 9: Retorno não permitido para o procedimento">
-    <node_order><![CDATA[18]]></node_order>
-    <externalid><![CDATA[TC18]]></externalid>
+  <testcase name="TC17 - Exception Flow 9: Retorno não permitido para o procedimento">
+    <node_order><![CDATA[17]]></node_order>
+    <externalid><![CDATA[TC17]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 9: Retorno não permitido para o procedimento]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -764,9 +717,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC19 - Exception Flow 10: Quantidade máxima de retornos atingida">
-    <node_order><![CDATA[19]]></node_order>
-    <externalid><![CDATA[TC19]]></externalid>
+  <testcase name="TC18 - Exception Flow 10: Quantidade máxima de retornos atingida">
+    <node_order><![CDATA[18]]></node_order>
+    <externalid><![CDATA[TC18]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 10: Quantidade máxima de retornos atingida]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -793,9 +746,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC20 - Exception Flow 11: Profissional de retorno diferente do profissional da 1º vez">
-    <node_order><![CDATA[20]]></node_order>
-    <externalid><![CDATA[TC20]]></externalid>
+  <testcase name="TC19 - Exception Flow 11: Profissional de retorno diferente do profissional da 1º vez">
+    <node_order><![CDATA[19]]></node_order>
+    <externalid><![CDATA[TC19]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 11: Profissional de retorno diferente do profissional da 1º vez]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -822,9 +775,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC21 - Exception Flow 12: Data de retorno é no mesmo dia da consulta de 1º vez">
-    <node_order><![CDATA[21]]></node_order>
-    <externalid><![CDATA[TC21]]></externalid>
+  <testcase name="TC20 - Exception Flow 12: Data de retorno é no mesmo dia da consulta de 1º vez">
+    <node_order><![CDATA[20]]></node_order>
+    <externalid><![CDATA[TC20]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 12: Data de retorno é no mesmo dia da consulta de 1º vez]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -851,9 +804,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC22 - Exception Flow 13: Data de retorno é anterior à data de primeira vez">
-    <node_order><![CDATA[22]]></node_order>
-    <externalid><![CDATA[TC22]]></externalid>
+  <testcase name="TC21 - Exception Flow 13: Data de retorno é anterior à data de primeira vez">
+    <node_order><![CDATA[21]]></node_order>
+    <externalid><![CDATA[TC21]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 13: Data de retorno é anterior à data de primeira vez]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -880,9 +833,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC23 - Exception Flow 14: Consulta de 1ª vez inexistente para um ou mais itens">
-    <node_order><![CDATA[23]]></node_order>
-    <externalid><![CDATA[TC23]]></externalid>
+  <testcase name="TC22 - Exception Flow 14: Consulta de 1ª vez inexistente para um ou mais itens">
+    <node_order><![CDATA[22]]></node_order>
+    <externalid><![CDATA[TC22]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 14: Consulta de 1ª vez inexistente para um ou mais itens]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -909,9 +862,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC24 - Exception Flow 15: Existência de uma marcação recente para o usuário">
-    <node_order><![CDATA[24]]></node_order>
-    <externalid><![CDATA[TC24]]></externalid>
+  <testcase name="TC23 - Exception Flow 15: Existência de uma marcação recente para o usuário">
+    <node_order><![CDATA[23]]></node_order>
+    <externalid><![CDATA[TC23]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 15: Existência de uma marcação recente para o usuário]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -938,9 +891,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC25 - Exception Flow 16: Data inválida">
-    <node_order><![CDATA[25]]></node_order>
-    <externalid><![CDATA[TC25]]></externalid>
+  <testcase name="TC24 - Exception Flow 16: Data inválida">
+    <node_order><![CDATA[24]]></node_order>
+    <externalid><![CDATA[TC24]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 16: Data inválida]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -973,9 +926,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC26 - Exception Flow 17: Quantidade de itens selecionados maior que o permitido">
-    <node_order><![CDATA[26]]></node_order>
-    <externalid><![CDATA[TC26]]></externalid>
+  <testcase name="TC25 - Exception Flow 17: Quantidade de itens selecionados maior que o permitido">
+    <node_order><![CDATA[25]]></node_order>
+    <externalid><![CDATA[TC25]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 17: Quantidade de itens selecionados maior que o permitido]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -1002,9 +955,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC27 - Exception Flow 18: Nenhum item de grupo selecionado">
-    <node_order><![CDATA[27]]></node_order>
-    <externalid><![CDATA[TC27]]></externalid>
+  <testcase name="TC26 - Exception Flow 18: Nenhum item de grupo selecionado">
+    <node_order><![CDATA[26]]></node_order>
+    <externalid><![CDATA[TC26]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 18: Nenhum item de grupo selecionado]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -1031,9 +984,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC28 - Exception Flow 19: Horário de acesso para os municípios pactuados não permitido">
-    <node_order><![CDATA[28]]></node_order>
-    <externalid><![CDATA[TC28]]></externalid>
+  <testcase name="TC27 - Exception Flow 19: Horário de acesso para os municípios pactuados não permitido">
+    <node_order><![CDATA[27]]></node_order>
+    <externalid><![CDATA[TC27]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 19: Horário de acesso para os municípios pactuados não permitido]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -1060,9 +1013,9 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC29 - Exception Flow 20: Solicitação já existente para o usuário.">
-    <node_order><![CDATA[29]]></node_order>
-    <externalid><![CDATA[TC29]]></externalid>
+  <testcase name="TC28 - Exception Flow 20: Solicitação já existente para o usuário.">
+    <node_order><![CDATA[28]]></node_order>
+    <externalid><![CDATA[TC28]]></externalid>
     <version><![CDATA[1]]></version>
     <summary><![CDATA[Exception Flow 20: Solicitação já existente para o usuário.]]></summary>
     <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
@@ -1085,6 +1038,35 @@
         <step_number><![CDATA[3]]></step_number>
         <actions><![CDATA[ator: O ator seleciona a opção 'Voltar';]]></actions>
         <expectedresults><![CDATA[SYSTEM O sistema retorna ao Fluxo Básico, passo 1.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC29 - Exception Flow 21: Pedido de procedimento já existente">
+    <node_order><![CDATA[29]]></node_order>
+    <externalid><![CDATA[TC29]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 21: Pedido de procedimento já existente]]></summary>
+    <preconditions><![CDATA[Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna para o FA04, passo 2.]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
     </steps>

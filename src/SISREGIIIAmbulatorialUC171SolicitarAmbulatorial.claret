@@ -1,7 +1,7 @@
 systemName "SISREG"
 usecase "UC171 – Solicitar Ambulatorial" {
-  version "2.0" type "Modification" user "author-06" date "05/02/2018"
-  requirements "PE01 – UC174 – Visualizar Ficha de Autorização PE02 – UC173 – Visualizar Ficha de Solicitação PI01 – UC169 – Manter Paciente no CadSus Web"
+  version "3.0" type "Modification" user "author-06" date "05/04/2018"
+  requirements "PI01 – UC174 – Visualizar Ficha de Autorização PI02 – UC173 – Visualizar Ficha de Solicitação PI03 – UC169 – Manter Paciente no CadSus Web"
   actor ator "Ator"
   actor executanteSolicitante "Perfil responsável por solicitar e ou agendar procedimentos ambulatoriais."
   actor reguladorAutorizador "Perfil responsável por solicitar e ou autorizar procedimentos ambulatoriais."
@@ -11,12 +11,12 @@ usecase "UC171 – Solicitar Ambulatorial" {
     step 1 ator "Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial."
     step 2 system "O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente."
     step 3 solicitante "acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial"
-    step 4 system "O sistema apresenta a tela para solicitação de consulta ambulatorial." ef[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]
+    step 4 system "O sistema apresenta a tela para solicitação de consulta ambulatorial." ef[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21]
     step 5 ator "O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'."
     step 6 system "O sistema valida as informações inseridas." ef[1, 3, 16]
     step 7 solicitante "acompanha e prossegue enquanto o sistema identifica o procedimento selecionado"
     step 8 system "O sistema identifica o procedimento selecionado."
-    step 9 solicitante "acompanha e prossegue enquanto o sistema o caso de uso é encerrado" af[1, 2, 3, 4, 5, 6, 7, 8]
+    step 9 solicitante "acompanha e prossegue enquanto o sistema o caso de uso é encerrado" af[1, 2, 3, 4, 5, 6, 7]
     step 10 system "O caso de uso é encerrado."
   }
   alternative 1 "Procedimento não Regulado" {
@@ -78,12 +78,6 @@ usecase "UC171 – Solicitar Ambulatorial" {
   alternative 7 "Exibir listada detalhada Telefones" {
     step 1 ator "O ator a qualquer momento pode acionar a opção para 'Exibir lista detalhada' dos telefones do paciente. Caso o ator não queira mais visualizar os telefones da lista é necessário acionar a opção 'Fechar'."
     step 2 system "O sistema retorna para o FA02, passo 5"
-  }
-  alternative 8 "Procedimento regulado encaminhado ao regulador" {
-    step 1 solicitante "seleciona e aciona a opção Procedimento regulado encaminhado ao regulador"
-    step 2 system "O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela."
-    step 3 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
-    step 4 system "O sistema retorna para o FA04, passo 2."
   }
   exception 1 "Campos obrigatórios" {
     step 1 system "O sistema verifica que os campos obrigatórios não foram preenchidos."
@@ -190,6 +184,11 @@ usecase "UC171 – Solicitar Ambulatorial" {
     step 1 system "O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;"
     step 2 ator "O ator seleciona a opção 'Voltar';"
     step 3 system "O sistema retorna ao Fluxo Básico, passo 1."
+  }
+  exception 21 "Pedido de procedimento já existente" {
+    step 1 system "O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela."
+    step 2 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 3 system "O sistema retorna para o FA04, passo 2."
   }
   postCondition "Não se aplica."
 }
