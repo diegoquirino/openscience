@@ -78,7 +78,7 @@ The `user` attribute of the CLARET revision history (`version "..." type "..." u
 
 Only the use cases (documents) with more than one evolutionary version in the released sample were selected and converted to CLARET, since single-version documents carry no evolution to analyze. The sample contains 23 unique released documents, from which 21 revisions were converted.
 
-> **TODO (author to confirm before merging):** the revision date of `UC171` (revision `4.0`, first published in snapshot `v4.0` and carried unchanged into `v5.0`) is `06/12/2026`, the date of the conversion, instead of the date of the released document. UC171 has no revision in `v5.0` (its latest revision is `4.0`), so the midpoint between its `v3.0` and `v5.0` revision dates cannot be computed. Please provide the reference dates to use.
+The revision date of `UC171` revision `4.0` (first published in snapshot `v4.0` and carried into `v5.0`) was missing in the released document; the conversion date (`06/12/2026`) had been recorded instead. It was set to `06/04/2018`, a date inserted by the authors because the information was absent. This date has, a priori, no relevance to the study, which compares the text of the requirements.
 
 When reusing these artifacts, we kindly ask that you:
 
