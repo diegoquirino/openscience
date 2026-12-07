@@ -1,0 +1,30 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Complementar Informações de Ação Judicial" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  actor ator "Ator"
+  preCondition "[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração]."
+  basic {
+    step 1 ator "aguarda a exibição da mensagem do sistema"
+    step 2 system "Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';"
+    step 3 ator "aguarda a exibição de apenas para consulta os dados da ação judicial"
+    step 4 system "Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial"
+    step 6 system "Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] ."
+    step 7 ator "aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação"
+    step 8 system "Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação."
+    step 9 ator "Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar." af[1]
+    step 10 system "Sistema armazena os dados e encaminha a ação judicial para trâmite nos órgãos." ef[1]
+  }
+  alternative 1 "Consultar Histórico da Ação Judicial" {
+    step 1 ator "No passo P1.3, o ator selecionou opção para visualizar o histórico da ação judicial no SIGEPE."
+    step 2 system "Sistema exibe histórico conforme regra [regra ou mensagem referenciada] ."
+  }
+  exception 1 "Ainda existem informações a serem complementadas" {
+    step 1 system "Nos passos P2, ainda existem informações faltantes conforme regra [regra ou mensagem referenciada] ."
+    step 2 ator "aguarda a exibição da mensagem do sistema"
+    step 3 system "Sistema exibe mensagem 'Os dados das partes estão incompletos. Favor informar CPF e Matrícula de todos os beneficiados, além do réu da ação.'."
+    step 4 ator "toma ciência e aguarda o retorno ao passo P1"
+    step 5 system "Retorna ao passo P1."
+  }
+  postCondition "A ação judicial possui todos os campos necessários para o trâmite nos órgãos."
+}

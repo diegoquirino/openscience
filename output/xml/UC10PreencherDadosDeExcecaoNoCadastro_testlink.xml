@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="CDU-Preencher Dados de Exceção no Cadastro">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] da Exceção vinculada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] da Exceção vinculada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator preenche dados e pressiona [Gravar] ou similar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Recuperar Lista de Opções de Combobox">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Recuperar Lista de Opções de Combobox]]></summary>
+    <preconditions><![CDATA[Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: informa campos quando houver metadados do tipo Combobox]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera [Opções para Metadados de Exceções de Cadastro do Tipo Combobox] do combobox]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: conclui a etapa e aguarda o retorno ao fluxo de origem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao fluxo de origem]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: Ator preenche dados e pressiona [Gravar] ou similar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Exception Flow 1: Campos obrigatórios não preenchidos">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Campos obrigatórios não preenchidos]]></summary>
+    <preconditions><![CDATA[Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] da Exceção vinculada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] da Exceção vinculada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: toma ciência da interrupção do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é interrompido]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

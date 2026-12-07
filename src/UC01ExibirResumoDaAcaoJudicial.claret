@@ -1,0 +1,42 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "CDU-Exibir Resumo da Ação Judicial" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  requirements "Gatilho 1: Este caso de uso é incluído pelo caso de uso Autorizar Ação Judicial, então:"
+  requirements "Gatilho 2: Este caso de uso é incluído pelo caso de uso Avaliar Movimentaçao, então:"
+  requirements "Gatilho 3: Este caso de uso é incluído pelo caso de uso Confirmar Ação Judicial, então:"
+  requirements "Gatilho 4: Este caso de uso é incluído pelo caso de uso Homologar Ação Judicial, então:"
+  requirements "Gatilho 5: Este caso de uso é incluído pelo caso de uso Incluir Dados para Cumprimento de Decisão Judicial, então:"
+  requirements "Gatilho 6: Este caso de uso é incluído pelo caso de uso Avaliar Movimentaçao, então:"
+  requirements "Gatilho 7: Este caso de uso é incluído pelo caso de uso Avaliar e Executar Solicitações, então:"
+  requirements "Gatilho 8: Este caso de uso é incluído pelo caso de uso Sinalizar Execução de Ação Judicial, então:"
+  requirements "Gatilho 9: Este caso de uso é incluído pelo caso de uso Responder Solicitação de Informação, então:"
+  actor ator "Ator"
+  preCondition "Não possui"
+  basic {
+    step 1 ator "solicita a consulta de dados básicos da Ação Judicial selecionada"
+    step 2 system "Sistema recupera dados básicos da Ação Judicial selecionada"
+    step 3 ator "aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]"
+    step 4 system "Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]"
+    step 5 ator "aguarda a recuperação de totalização das Partes da Ação Judicial selecionada" af[1]
+    step 6 system "Sistema recupera totalização das Partes da Ação Judicial selecionada"
+    step 7 ator "conclui a visualização e encerra a execução do caso de uso"
+    step 8 system "Fim do caso de uso"
+  }
+  alternative 1 "Exibir cabeçalho completo" {
+    step 1 ator "solicita a inclusão do resumo completo da ação"
+    step 2 system "Sistema recupera totalização das Partes da Ação Judicial selecionada"
+    step 3 ator "aguarda a exibição da tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação"
+    step 4 system "Sistema exibe tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação"
+    step 5 ator "aguarda a recuperação de Decisões da Ação Judicial selecionada"
+    step 6 system "Sistema recupera Decisões da Ação Judicial selecionada"
+    step 7 ator "aguarda a exibição da tela [Tela de Resumo das Decisões da Ação Judicial]"
+    step 8 system "Sistema exibe tela [Tela de Resumo das Decisões da Ação Judicial]"
+    step 9 ator "prossegue para consultar os Dados de Cumprimento da Ação Judicial selecionada"
+    step 10 system "Sistema Dados de Cumprimento da Ação Judicial selecionada"
+    step 11 ator "aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]"
+    step 12 system "Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]"
+    step 13 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 14 system "Retorna ao fluxo de origem" bs 7
+  }
+  postCondition "Não possui"
+}

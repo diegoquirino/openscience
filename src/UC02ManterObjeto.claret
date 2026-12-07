@@ -1,0 +1,98 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Manter Objeto" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  actor ator "Ator"
+  preCondition "Nenhuma precondição identificada."
+  basic {
+    step 1 ator "acessa a tela para exibição de campos para o filtro de objetos"
+    step 2 system "Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]"
+    step 3 ator "Ator preenche os campos e seleciona opção para pesquisar."
+    step 4 system "Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]" ef[2]
+    step 5 ator "Ator seleciona um dos objetos listados." af[1, 2, 3, 4, 5, 6]
+    step 6 system "Sistema exibe informações do objeto selecionado de acordo com a regra [regra ou mensagem referenciada] . As opções para alterar e para encerrar também poderão estar disponíveis de acordo com as regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ." ef[1, 3, 4, 5]
+  }
+  alternative 1 "Alterar objeto" {
+    step 1 ator "No passo P5, o ator selecionou a opção para alterar o objeto."
+    step 2 system "Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas."
+    step 3 ator "aguarda a disponibilização de opção para gravar alterações"
+    step 4 system "Exibe opção para gravar alterações."
+    step 5 ator "Ator altera os campos e seleciona opção para gravar."
+    step 6 system "Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]"
+    step 7 ator "confirma a ação e aguarda a validação de campos"
+    step 8 system "Valida campos conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ."
+    step 9 ator "aguarda a gravação de informações do objeto"
+    step 10 system "Grava informações do objeto."
+  }
+  alternative 2 "Encerrar objeto" {
+    step 1 ator "No passo P5, o ator selecionou opção para encerrar objeto."
+    step 2 system "Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar."
+    step 3 ator "Ator seleciona opção para confirmar."
+    step 4 system "Sistema encerra objeto ou exclui fisicamente, de acordo com a regra [regra ou mensagem referenciada] ."
+  }
+  alternative 3 "Incluir objeto" {
+    step 1 ator "No passo P5, o ator selecionou a opção para incluir um objeto."
+    step 2 system "Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas."
+    step 3 ator "aguarda a disponibilização de opção para gravar"
+    step 4 system "Exibe opção para gravar."
+    step 5 ator "Ator altera os campos e seleciona opção para gravar."
+    step 6 system "Valida campos conforme regra [regra ou mensagem referenciada] ."
+    step 7 ator "aguarda a gravação de objeto"
+    step 8 system "Grava objeto."
+  }
+  alternative 4 "Pesquisar rubricas" {
+    step 1 ator "Nos passos A1.2.1 ou A3.2.1, o ator selecionou opção para pesquisar rubricas."
+    step 2 system "Sistema exibe campos para filtro de rubricas conforme regra [regra ou mensagem referenciada] ."
+    step 3 ator "Ator preenche campos e seleciona opção para filtrar."
+    step 4 system "Sistema exibe lista de rubricas filtradas, conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "Ator seleciona uma rubrica."
+    step 6 system "Sistema adiciona a rubrica à lista de rubricas para cálculo."
+  }
+  alternative 5 "Reativar Objeto" {
+    step 1 ator "selecionou a opção para reativar um objeto encerrado"
+    step 2 system "O sistema exibe os campos conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] ."
+    step 3 ator "O ator altera os campos e seleciona a opção para gravar."
+    step 4 system "O sistema valida e grava as informações conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] ."
+    step 5 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 6 system "Retorna ao fluxo de origem."
+  }
+  alternative 6 "Reativar Objeto com Grupo encerrado" {
+    step 1 ator "prossegue quando ao reativar o objeto o grupo do objeto estiver encerrado"
+    step 2 system "O sistema exibe a mensagem [regra ou mensagem referenciada] ."
+    step 3 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 4 system "Retorna ao fluxo de origem."
+  }
+  exception 1 "Campo com formato inválido" {
+    step 1 system "verifica a condição de exceção: Campo com formato inválido"
+    step 2 ator "Nos passos A1.3 ou A3.3, o ator preencheu um campo com formato inválido."
+    step 3 system "Sistema exibe mensagem [regra ou mensagem referenciada] ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo A1"
+    step 5 system "Retorna ao passo A1.2 ou A3.2, de acordo com a origem."
+  }
+  exception 2 "Nenhum objeto filtrado" {
+    step 1 system "No passo P3, não há nenhum objeto que atende aos filtros informados."
+    step 2 ator "aguarda a exibição de mensagem"
+    step 3 system "Sistema exibe mensagem [regra ou mensagem referenciada] ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo P1"
+    step 5 system "Retorna ao passo P1."
+  }
+  exception 3 "Campos obrigatórios não preenchidos" {
+    step 1 system "verifica a condição de exceção: Campos obrigatórios não preenchidos"
+    step 2 ator "Nos passos A1.3, A3.3, A4.3 e A5.3 o ator não preencheu todos os campos obrigatórios."
+    step 3 system "Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo A1"
+    step 5 system "Retorna ao passo A1.2, A3.2, A4.2 ou A5.2, conforme origem."
+  }
+  exception 4 "Objeto com mesmo nome já cadastrado" {
+    step 1 system "verifica a condição de exceção: Objeto com mesmo nome já cadastrado"
+    step 2 ator "Nos passos A1.3 ou A3.3 o ator preencheu um nome de objeto que já foi utilizado."
+    step 3 system "Sistema exibe mensagem [regra ou mensagem referenciada] ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo A1"
+    step 5 system "Retorna ao passo A1.2 ou A3.2, conforme origem."
+  }
+  exception 5 "Objeto vinculado a uma ação ativa" {
+    step 1 system "No passo A2.4, quando o objeto, de efeito financeiro, está vinculado a uma ação ativa."
+    step 2 ator "aguarda a exibição da mensagem"
+    step 3 system "O sistema exibe a mensagem [regra ou mensagem referenciada] ."
+  }
+  postCondition "Nenhuma pós-condição identificada."
+}

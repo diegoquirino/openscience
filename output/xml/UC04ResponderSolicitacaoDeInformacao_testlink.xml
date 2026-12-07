@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Responder Solicitação de Informação">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para responder a solicitação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos de resposta e seleciona a opção de gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Valida os campos conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a gravação das informações da resposta]]></actions>
+        <expectedresults><![CDATA[SYSTEM Grava as informações da resposta.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: aguarda a eliminação da Solicitação da lista de tarefas pendentes do SIGEPE]]></actions>
+        <expectedresults><![CDATA[SYSTEM Elimina a Solicitação da lista de tarefas pendentes do SIGEPE.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[ator: aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações]]></actions>
+        <expectedresults><![CDATA[SYSTEM Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Encaminhar Solicitação">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Encaminhar Solicitação]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Em P1.2, o ator selecionou a opção 'Encaminhar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema habilita o campo 'Unidade Requisitada' para que seja escolhido outra unidade.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator altera a unidade responsável por responder ao questionamento (redireciona) e confirma.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Grava os dados, atualizando a unidade requisitada.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a gravação do registro de histórico do redirecionamento da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Grava o registro de histórico do redirecionamento da solicitação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Detalhar ação judicial">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Detalhar ação judicial]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: No passo A1.1 o ator selecionou opção para ver os demais dados da ação judicial.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Liberar tarefa">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Liberar tarefa]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: No passo P2, o ator já assumiu a tarefa, ele seleciona a opção para liberar a tarefa.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema confirma a ação do ator e libera a tarefa, removendo a marcação do responsável.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Exception Flow 1: Campos Obrigatórios não informados">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Campos Obrigatórios não informados]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para responder a solicitação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos de resposta e seleciona a opção de gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Em P5.1, o sistema verifica que um campo obrigatório não foi informado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem do sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo P3]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo P3.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Exception Flow 2: Solicitação de informações já foi respondida ou encerrada">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 2: Solicitação de informações já foi respondida ou encerrada]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para responder a solicitação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos de resposta e seleciona a opção de gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Em P5.1. a solicitação de informações já foi respondida ou encontra-se encerrada.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo P3]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo P3.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Exception Flow 3: Ator não é responsável pela tarefa">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 3: Ator não é responsável pela tarefa]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição dos dados da solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar']]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para responder a solicitação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos de resposta e seleciona a opção de gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM No passo P5, o ator não é o responsável pela tarefa pendente no momento da conclusão.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

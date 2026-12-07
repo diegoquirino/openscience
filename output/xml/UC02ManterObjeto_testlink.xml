@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Manter Objeto">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona um dos objetos listados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe informações do objeto selecionado de acordo com a regra [regra ou mensagem referenciada] . As opções para alterar e para encerrar também poderão estar disponíveis de acordo com as regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Alterar objeto">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Alterar objeto]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: No passo P5, o ator selecionou a opção para alterar o objeto.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para gravar alterações]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opção para gravar alterações.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator altera os campos e seleciona opção para gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: confirma a ação e aguarda a validação de campos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Valida campos conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: aguarda a gravação de informações do objeto]]></actions>
+        <expectedresults><![CDATA[SYSTEM Grava informações do objeto.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Encerrar objeto">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Encerrar objeto]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: No passo P5, o ator selecionou opção para encerrar objeto.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para confirmar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema encerra objeto ou exclui fisicamente, de acordo com a regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Incluir objeto">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Incluir objeto]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: No passo P5, o ator selecionou a opção para incluir um objeto.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opção para gravar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opção para gravar.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator altera os campos e seleciona opção para gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Valida campos conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a gravação de objeto]]></actions>
+        <expectedresults><![CDATA[SYSTEM Grava objeto.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: Pesquisar rubricas">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Pesquisar rubricas]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Nos passos A1.2.1 ou A3.2.1, o ator selecionou opção para pesquisar rubricas.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para filtro de rubricas conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator preenche campos e seleciona opção para filtrar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe lista de rubricas filtradas, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona uma rubrica.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema adiciona a rubrica à lista de rubricas para cálculo.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Alternative Flow 5: Reativar Objeto">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 5: Reativar Objeto]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: selecionou a opção para reativar um objeto encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe os campos conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: O ator altera os campos e seleciona a opção para gravar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida e grava as informações conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: conclui a etapa e aguarda o retorno ao fluxo de origem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao fluxo de origem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Alternative Flow 6: Reativar Objeto com Grupo encerrado">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 6: Reativar Objeto com Grupo encerrado]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: prossegue quando ao reativar o objeto o grupo do objeto estiver encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: conclui a etapa e aguarda o retorno ao fluxo de origem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao fluxo de origem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC8 - Exception Flow 1: Campo com formato inválido">
+    <node_order><![CDATA[8]]></node_order>
+    <externalid><![CDATA[TC8]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Campo com formato inválido]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona um dos objetos listados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Campo com formato inválido]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Nos passos A1.3 ou A3.3, o ator preencheu um campo com formato inválido.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo A1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo A1.2 ou A3.2, de acordo com a origem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC9 - Exception Flow 2: Nenhum objeto filtrado">
+    <node_order><![CDATA[9]]></node_order>
+    <externalid><![CDATA[TC9]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 2: Nenhum objeto filtrado]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM No passo P3, não há nenhum objeto que atende aos filtros informados.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo P1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo P1.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC10 - Exception Flow 3: Campos obrigatórios não preenchidos">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 3: Campos obrigatórios não preenchidos]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona um dos objetos listados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Campos obrigatórios não preenchidos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Nos passos A1.3, A3.3, A4.3 e A5.3 o ator não preencheu todos os campos obrigatórios.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo A1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo A1.2, A3.2, A4.2 ou A5.2, conforme origem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC11 - Exception Flow 4: Objeto com mesmo nome já cadastrado">
+    <node_order><![CDATA[11]]></node_order>
+    <externalid><![CDATA[TC11]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 4: Objeto com mesmo nome já cadastrado]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona um dos objetos listados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Objeto com mesmo nome já cadastrado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Nos passos A1.3 ou A3.3 o ator preencheu um nome de objeto que já foi utilizado.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo A1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo A1.2 ou A3.2, conforme origem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC12 - Exception Flow 5: Objeto vinculado a uma ação ativa">
+    <node_order><![CDATA[12]]></node_order>
+    <externalid><![CDATA[TC12]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 5: Objeto vinculado a uma ação ativa]]></summary>
+    <preconditions><![CDATA[Nenhuma precondição identificada.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de campos para o filtro de objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção para pesquisar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona um dos objetos listados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM No passo A2.4, quando o objeto, de efeito financeiro, está vinculado a uma ação ativa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

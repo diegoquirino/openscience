@@ -1,0 +1,98 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Cancelar Confirmação de Ação Judicial" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  requirements "Este caso de uso faz extensão do caso de uso Consultar Ação Judicial no Ponto de Extensão [PE5. Cancelar Confirmação da Ação Judicial] e é acionado quando o Ator Confirmador clicar na opção [Cancelar Confirmação] ou similar, então:"
+  requirements "Gatilho 2: Este caso de uso é invocado [trecho omitido: integração] quando uma determinada tarefa [Avaliar Pedido de Cancelamento da Confirmação] é selecionada, então:"
+  actor ator "Ator"
+  preCondition "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior."
+  basic {
+    step 1 ator "aguarda a exibição da tela [Tela de Seleção Atividade]" af[4, 5]
+    step 2 system "Sistema exibe tela [Tela de Seleção Atividade]"
+    step 3 ator "Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação"
+    step 4 system "Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior"
+    step 5 ator "aguarda a exibição da tela [Tela para Cancelamento de Confirmação]"
+    step 6 system "Sistema exibe Tela [Tela para Cancelamento de Confirmação]"
+    step 7 ator "Ator seleciona um ou mais órgãos"
+    step 8 system "registra os órgãos selecionados e habilita o preenchimento da justificativa"
+    step 9 ator "Ator preenche justificativa e clica no botão [Concluir] ou similar" af[1, 2, 3, 6]
+    step 10 system "Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]" ef[1, 2, 3]
+    step 11 ator "aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos"
+    step 12 system "Sistema encerra a vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos, conforme regras(s) : - [regra ou mensagem referenciada]"
+    step 13 ator "aguarda o armazenamento do histórico de alterações"
+    step 14 system "Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]"
+    step 15 ator "aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)"
+    step 16 system "Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]"
+    step 17 ator "aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)"
+    step 18 system "Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação"
+    step 19 ator "aguarda a exibição de mensagem"
+    step 20 system "Sistema exibe mensagem: - [regra ou mensagem referenciada]"
+    step 21 ator "conclui a visualização e encerra a execução do caso de uso"
+    step 22 system "Fim do caso de uso"
+  }
+  alternative 1 "Devolver ao Confirmador Financeiro" {
+    step 1 ator "selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui caráter Financeiro; e - Trâmite não possui Caráter Misto"
+    step 2 system "Sistema remove Rubricas Financeiras"
+    step 3 ator "aguarda a execução do caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha"
+    step 4 system "Sistema invoca caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha"
+    step 5 ator "aguarda a criação de tarefa para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral"
+    step 6 system "Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral"
+    step 7 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 8 system "Retorna ao fluxo de origem" bs 13
+  }
+  alternative 2 "Devolver ao Confirmador Cadastral" {
+    step 1 ator "selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui Caráter Cadastral ou Caráter Misto"
+    step 2 system "Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] e envia para o Confirmador Cadastral Geral"
+    step 3 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 4 system "Retorna ao fluxo de origem" bs 13
+  }
+  alternative 3 "Retornar ao Homologador Confirmação Financeira" {
+    step 1 ator "selecionou a atividade [Cancelar Confirmação e devolver ao Homologador] ou similar"
+    step 2 system "Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Homologação da Ação Judicial] e envia para o Homologador dos órgãos selecionados ,observado as regra(s) : - [regra ou mensagem referenciada]"
+    step 3 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 4 system "Retorna ao fluxo de origem" bs 13
+  }
+  alternative 4 "Executar Tarefa de Solicitação de Cancelamento da Confirmação" {
+    step 1 ator "aciona o fluxo alternativo quando Caso de uso foi invocado pela atividade [Avaliar Pedido de Cancelamento da Confirmação] - Ator deseja atender a uma solicitação de Cancelamento da Confirmação"
+    step 2 system "Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação"
+    step 3 ator "aguarda a exibição da tela [Tela de Dados da Solicitação]"
+    step 4 system "Sistema exibe tela [Tela de Dados da Solicitação]"
+    step 5 ator "Ator pressiona [Assumir Tarefa] ou similar"
+    step 6 system "Sistema atualiza a tarefa [trecho omitido: integração]"
+    step 7 ator "aguarda a atualização da tela [Tela de Seleção Atividade]"
+    step 8 system "Sistema atualiza tela [Tela de Seleção Atividade]"
+    step 9 ator "prossegue para dar continuidade no fluxo de cancelamento ou rejeição da solicitação"
+    step 10 system "Sistema permite ao Ator dar continuidade no fluxo de cancelamento ou rejeição da solicitação" bs 3
+  }
+  alternative 5 "Rejeitar a solicitação" {
+    step 1 ator "Ator seleciona atividade [Rejeitar Solicitação] ou similar"
+    step 2 system "Sistema exibe formulário para o preenchimento da justificativa."
+    step 3 ator "Ator preenche formulário e pressiona [Concluir] ou similar"
+    step 4 system "Sistema grava a a justificativa"
+    step 5 ator "aguarda a criação de tarefa [Tomar Ciência] da rejeição e encaminha para autor da solicitação de cancelamento"
+    step 6 system "Sistema cria cria [trecho omitido: integração] tarefa [Tomar Ciência] da rejeição e encaminha para autor da solicitação de cancelamento"
+    step 7 ator "toma ciência e aguarda o encerramento do caso de uso"
+    step 8 system "Caso de uso é encerrado"
+  }
+  alternative 6 "Devolver ao(s) Executor(es) em razão de Cancelamento Automático para Parametrização de Pagamentos Variáveis Mensai" {
+    step 1 ator "aciona o fluxo alternativo quando Ação teve confirmação de trâmites automaticamente canceladas pelo caso de uso CDU-Cancelar Automaticamente Confirmação de Ações com Objetos com Parcela Variável Mensal"
+    step 2 system "Sistema cria tarefa [trecho omitido: integração] para [Incluir Dados de Cumprimento] e envia para o para os Executores do Órgãos/UPAGs que tiveram os trâmites cancelados"
+    step 3 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 4 system "Retorna ao fluxo de origem" bs 13
+  }
+  exception 1 "Nenhum Trâmite de Órgão selecionado" {
+    step 1 system "Sistema Exibe mensagem ' [regra ou mensagem referenciada] '"
+    step 2 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 3 system "Caso de Uso retorna ao Fluxo Originário"
+  }
+  exception 2 "Trâmite solicitante não foi selecionado" {
+    step 1 system "Sistema Exibe mensagem ' [regra ou mensagem referenciada] '"
+    step 2 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
+    step 3 system "Caso de Uso retorna ao Fluxo Originário"
+  }
+  exception 3 "Bloquear funcionalidade em razão de processamento de Folha" {
+    step 1 system "Sistema exibe mensagem: - [regra ou mensagem referenciada]"
+    step 2 ator "toma ciência e aguarda o encerramento do caso de uso"
+    step 3 system "Caso de Uso é encerrado"
+  }
+  postCondition "Confirmação da Ação cancelada para órgão(s) desejado(s)."
+}

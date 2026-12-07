@@ -1,0 +1,32 @@
+System:	SIGEPE Ações Judiciais
+Use Case:	Avaliar Retirada de Criticas do Sistema	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 2 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		
+2	ator: Ator assume tarefa [trecho omitido: integração]		SYSTEM [trecho omitido: integração]		
+3	ator: aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]		SYSTEM Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]		
+4	ator: Ator seleciona a atividade [Solicitação Atendida]		SYSTEM Sistema atualiza tela [Tela de Solicitação Atendida]		
+5	ator: Ator preenche campos e pressiona [Concluir] ou similar		SYSTEM Sistema invoca caso de uso CDU-Validar Dados de Cumprimento dos Beneficiados da Ação para validar dados dos Beneficiados		
+6	ator: aguarda o armazenamento dos dados da confirmação		SYSTEM Sistema armazena os dados da confirmação conforme regra(s): - [regra ou mensagem referenciada]		
+7	ator: aguarda a eliminação de histórico de alteração		SYSTEM Sistema elimina histórico de alteração conforme regra(s): - [regra ou mensagem referenciada]		
+8	ator: aguarda a atualização da tarefa		SYSTEM Sistema atualiza a tarefa [trecho omitido: integração]		
+9	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Devolver ao Homologador			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		
+2	ator: Ator assume tarefa [trecho omitido: integração]		SYSTEM [trecho omitido: integração]		
+3	ator: aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]		SYSTEM Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]		
+4	ator: resolve não Atender a Solicitação		SYSTEM Sistema exibe tela [Tela de Solicitação Não Atendida]		
+5	ator: Ator preenche os campos e seleciona opção [Concluir] ou similar		SYSTEM Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral		
+6	ator: aguarda a atualização da tarefa atual		SYSTEM Sistema atualiza a tarefa atual [trecho omitido: integração]		
+7	ator: toma ciência e aguarda o encerramento do caso de uso		SYSTEM Caso de Uso é encerrado		
+Postcondition:	Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral
+

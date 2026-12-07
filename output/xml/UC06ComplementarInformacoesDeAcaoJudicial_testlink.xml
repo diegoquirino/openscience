@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Complementar Informações de Ação Judicial">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem do sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de apenas para consulta os dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema armazena os dados e encaminha a ação judicial para trâmite nos órgãos.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Consultar Histórico da Ação Judicial">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Consultar Histórico da Ação Judicial]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem do sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de apenas para consulta os dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: No passo P1.3, o ator selecionou opção para visualizar o histórico da ação judicial no SIGEPE.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe histórico conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Exception Flow 1: Ainda existem informações a serem complementadas">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Ainda existem informações a serem complementadas]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem do sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de apenas para consulta os dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Nos passos P2, ainda existem informações faltantes conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da mensagem do sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem 'Os dados das partes estão incompletos. Favor informar CPF e Matrícula de todos os beneficiados, além do réu da ação.'.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo P1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo P1.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

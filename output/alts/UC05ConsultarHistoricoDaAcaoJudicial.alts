@@ -1,0 +1,54 @@
+ALTS_SPECIFICATION "Consultar Histórico da Ação Judicial" {
+  VERSION: "1.0"
+  PRE_CONDITION: "[trecho omitido: controle de acesso] ; Ação para consulta devidamente selecionada."
+  POST_CONDITION: "Não possui"
+
+  ACTORS {
+    ator: "Ator"
+  }
+
+  STATES {
+    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; Ação para consulta devidamente selecionada."]
+    S_BF_1 [flow: "basic", actor: "ator", action: "solicita acesso à funcionalidade [trecho omitido: controle de acesso]"]
+    S_BF_2 [flow: "basic", actor: "system", action: "[trecho omitido: controle de acesso]"]
+    S_BF_3 [flow: "basic", actor: "ator", action: "aguarda a recuperação de registros de histórico da ação"]
+    S_BF_4 [flow: "basic", actor: "system", action: "Sistema recupera registros de histórico da ação"]
+    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a exibição da listagem de histórico da ação judicial"]
+    S_BF_6 [flow: "basic", actor: "system", action: "Sistema exibe a listagem de histórico da ação judicial conforme regra(s):"]
+    S_BF_7 [flow: "basic", actor: "ator", action: "Ator seleciona a opção para detalhar um item de histórico"]
+    S_BF_8 [flow: "basic", actor: "system", action: "Sistema exibe os detalhes do histórico"]
+    S_BF_9 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_10 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
+    S_BF_11 [flow: "basic", actor: "ator", action: "aguarda a recuperação de Órgão e"]
+    S_BF_12 [flow: "basic", actor: "system", action: "Sistema recupera Órgão e"]
+    S_BF_13 [flow: "basic", actor: "ator", action: "aguarda a exibição da listagem de histórico da ação judicial"]
+    S_BF_14 [flow: "basic", actor: "system", action: "Sistema exibe a listagem de histórico da ação judicial conforme regra(s): [regra ou mensagem referenciada]"]
+    S_BF_15 [flow: "basic", actor: "ator", action: "Ator seleciona a opção para detalhar um item de histórico"]
+    S_BF_16 [flow: "basic", actor: "system", action: "Sistema exibe os detalhes do histórico"]
+    S_BF_17 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_18 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
+    S_END [terminal, guard: "Não possui"]
+  }
+
+  TRANSITIONS {
+    S_INIT -> S_BF_1 [trigger: "Start"]
+    S_BF_1 -> S_BF_2 [event: "system: [trecho omitido: controle de acesso]"]
+    S_BF_2 -> S_BF_3 [event: "ator: aguarda a recuperação de registros de histórico da ação"]
+    S_BF_3 -> S_BF_4 [event: "system: Sistema recupera registros de histórico da ação"]
+    S_BF_4 -> S_BF_5 [event: "ator: aguarda a exibição da listagem de histórico da ação judicial"]
+    S_BF_5 -> S_BF_6 [event: "system: Sistema exibe a listagem de histórico da ação judicial conforme regra(s):"]
+    S_BF_6 -> S_BF_7 [event: "ator: Ator seleciona a opção para detalhar um item de histórico"]
+    S_BF_7 -> S_BF_8 [event: "system: Sistema exibe os detalhes do histórico"]
+    S_BF_8 -> S_BF_9 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_9 -> S_BF_10 [event: "system: Fim do caso de uso"]
+    S_BF_10 -> S_BF_11 [event: "ator: aguarda a recuperação de Órgão e"]
+    S_BF_11 -> S_BF_12 [event: "system: Sistema recupera Órgão e"]
+    S_BF_12 -> S_BF_13 [event: "ator: aguarda a exibição da listagem de histórico da ação judicial"]
+    S_BF_13 -> S_BF_14 [event: "system: Sistema exibe a listagem de histórico da ação judicial conforme regra(s): [regra ou mensagem referenciada]"]
+    S_BF_14 -> S_BF_15 [event: "ator: Ator seleciona a opção para detalhar um item de histórico"]
+    S_BF_15 -> S_BF_16 [event: "system: Sistema exibe os detalhes do histórico"]
+    S_BF_16 -> S_BF_17 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_17 -> S_BF_18 [event: "system: Fim do caso de uso"]
+    S_BF_18 -> S_END [event: "Complete"]
+  }
+}

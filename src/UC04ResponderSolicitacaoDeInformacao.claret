@@ -1,0 +1,64 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Responder Solicitação de Informação" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  actor ator "Ator"
+  preCondition "[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ."
+  basic {
+    step 1 ator "acessa a tela para exibição de cabeçalho com dados básicos da ação judicial"
+    step 2 system "Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial."
+    step 3 ator "aguarda a exibição dos dados da solicitação"
+    step 4 system "Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'"
+    step 6 system "Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ."
+    step 7 ator "Ator seleciona opção para responder a solicitação." af[1, 2, 3]
+    step 8 system "O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'."
+    step 9 ator "O ator preenche os campos de resposta e seleciona a opção de gravar."
+    step 10 system "Valida os campos conforme regra [regra ou mensagem referenciada] ." ef[1, 2, 3]
+    step 11 ator "aguarda a gravação das informações da resposta"
+    step 12 system "Grava as informações da resposta."
+    step 13 ator "aguarda a eliminação da Solicitação da lista de tarefas pendentes do SIGEPE"
+    step 14 system "Elimina a Solicitação da lista de tarefas pendentes do SIGEPE."
+    step 15 ator "aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações"
+    step 16 system "Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações."
+    step 17 ator "aguarda a exibição de mensagem"
+    step 18 system "Exibe mensagem [regra ou mensagem referenciada] ."
+  }
+  alternative 1 "Encaminhar Solicitação" {
+    step 1 ator "Em P1.2, o ator selecionou a opção 'Encaminhar'."
+    step 2 system "O sistema habilita o campo 'Unidade Requisitada' para que seja escolhido outra unidade."
+    step 3 ator "O ator altera a unidade responsável por responder ao questionamento (redireciona) e confirma."
+    step 4 system "Grava os dados, atualizando a unidade requisitada."
+    step 5 ator "aguarda a gravação do registro de histórico do redirecionamento da solicitação"
+    step 6 system "Grava o registro de histórico do redirecionamento da solicitação."
+    step 7 ator "aguarda a exibição da mensagem"
+    step 8 system "Exibe a mensagem [regra ou mensagem referenciada] ."
+  }
+  alternative 2 "Detalhar ação judicial" {
+    step 1 ator "No passo A1.1 o ator selecionou opção para ver os demais dados da ação judicial."
+    step 2 system "Sistema exibe campos da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada]"
+  }
+  alternative 3 "Liberar tarefa" {
+    step 1 ator "No passo P2, o ator já assumiu a tarefa, ele seleciona a opção para liberar a tarefa."
+    step 2 system "O sistema confirma a ação do ator e libera a tarefa, removendo a marcação do responsável."
+  }
+  exception 1 "Campos Obrigatórios não informados" {
+    step 1 system "Em P5.1, o sistema verifica que um campo obrigatório não foi informado"
+    step 2 ator "aguarda a exibição da mensagem do sistema"
+    step 3 system "O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo P3"
+    step 5 system "Retorna ao passo P3."
+  }
+  exception 2 "Solicitação de informações já foi respondida ou encerrada" {
+    step 1 system "Em P5.1. a solicitação de informações já foi respondida ou encontra-se encerrada."
+    step 2 ator "aguarda a exibição da mensagem"
+    step 3 system "Sistema exibe a mensagem [regra ou mensagem referenciada] ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo P3"
+    step 5 system "Retorna ao passo P3."
+  }
+  exception 3 "Ator não é responsável pela tarefa" {
+    step 1 system "No passo P5, o ator não é o responsável pela tarefa pendente no momento da conclusão."
+    step 2 ator "aguarda a exibição da mensagem"
+    step 3 system "O sistema exibe a mensagem [regra ou mensagem referenciada]"
+  }
+  postCondition "A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial."
+}

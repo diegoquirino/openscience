@@ -1,0 +1,690 @@
+System:	SIGEPE Ações Judiciais
+Use Case:	All Use Cases
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 49 test case(s)	Creation Date:	06/12/2026
+
+Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Não possui
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
+2	ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]		
+3	ator: aguarda a recuperação de totalização das Partes da Ação Judicial selecionada		SYSTEM Sistema recupera totalização das Partes da Ação Judicial selecionada		
+4	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Exibir cabeçalho completo			Execution Date:	
+Precondition:	Não possui
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
+2	ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]		
+3	ator: solicita a inclusão do resumo completo da ação		SYSTEM Sistema recupera totalização das Partes da Ação Judicial selecionada		
+4	ator: aguarda a exibição da tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação		SYSTEM Sistema exibe tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação		
+5	ator: aguarda a recuperação de Decisões da Ação Judicial selecionada		SYSTEM Sistema recupera Decisões da Ação Judicial selecionada		
+6	ator: aguarda a exibição da tela [Tela de Resumo das Decisões da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Resumo das Decisões da Ação Judicial]		
+7	ator: prossegue para consultar os Dados de Cumprimento da Ação Judicial selecionada		SYSTEM Sistema Dados de Cumprimento da Ação Judicial selecionada		
+8	ator: aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]		
+9	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+10	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM Sistema exibe informações do objeto selecionado de acordo com a regra [regra ou mensagem referenciada] . As opções para alterar e para encerrar também poderão estar disponíveis de acordo com as regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Alterar objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: No passo P5, o ator selecionou a opção para alterar o objeto.		SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.		
+4	ator: aguarda a disponibilização de opção para gravar alterações		SYSTEM Exibe opção para gravar alterações.		
+5	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]		
+6	ator: confirma a ação e aguarda a validação de campos		SYSTEM Valida campos conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+7	ator: aguarda a gravação de informações do objeto		SYSTEM Grava informações do objeto.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Encerrar objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: No passo P5, o ator selecionou opção para encerrar objeto.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar.		
+4	ator: Ator seleciona opção para confirmar.		SYSTEM Sistema encerra objeto ou exclui fisicamente, de acordo com a regra [regra ou mensagem referenciada] .		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Incluir objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: No passo P5, o ator selecionou a opção para incluir um objeto.		SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.		
+4	ator: aguarda a disponibilização de opção para gravar		SYSTEM Exibe opção para gravar.		
+5	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Valida campos conforme regra [regra ou mensagem referenciada] .		
+6	ator: aguarda a gravação de objeto		SYSTEM Grava objeto.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Pesquisar rubricas			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Nos passos A1.2.1 ou A3.2.1, o ator selecionou opção para pesquisar rubricas.		SYSTEM Sistema exibe campos para filtro de rubricas conforme regra [regra ou mensagem referenciada] .		
+4	ator: Ator preenche campos e seleciona opção para filtrar.		SYSTEM Sistema exibe lista de rubricas filtradas, conforme regra [regra ou mensagem referenciada] .		
+5	ator: Ator seleciona uma rubrica.		SYSTEM Sistema adiciona a rubrica à lista de rubricas para cálculo.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 5: Reativar Objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: selecionou a opção para reativar um objeto encerrado		SYSTEM O sistema exibe os campos conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] .		
+4	ator: O ator altera os campos e seleciona a opção para gravar.		SYSTEM O sistema valida e grava as informações conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] .		
+5	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 6: Reativar Objeto com Grupo encerrado			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: prossegue quando ao reativar o objeto o grupo do objeto estiver encerrado		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] .		
+4	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campo com formato inválido			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM verifica a condição de exceção: Campo com formato inválido		
+4	ator: Nos passos A1.3 ou A3.3, o ator preencheu um campo com formato inválido.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+5	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2 ou A3.2, de acordo com a origem.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Nenhum objeto filtrado			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM No passo P3, não há nenhum objeto que atende aos filtros informados.		
+3	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+4	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Campos obrigatórios não preenchidos			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM verifica a condição de exceção: Campos obrigatórios não preenchidos		
+4	ator: Nos passos A1.3, A3.3, A4.3 e A5.3 o ator não preencheu todos os campos obrigatórios.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo .		
+5	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2, A3.2, A4.2 ou A5.2, conforme origem.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Objeto com mesmo nome já cadastrado			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM verifica a condição de exceção: Objeto com mesmo nome já cadastrado		
+4	ator: Nos passos A1.3 ou A3.3 o ator preencheu um nome de objeto que já foi utilizado.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+5	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2 ou A3.2, conforme origem.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Manter Objeto	Version:	1.0
+Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Objeto vinculado a uma ação ativa			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM No passo A2.4, quando o objeto, de efeito financeiro, está vinculado a uma ação ativa.		
+4	ator: aguarda a exibição da mensagem		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] .		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Manter Solicitação de Informação	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Manter Solicitação de Informação	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Incluir Solicitação			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Em P2, o ator selecionou a opção 'Incluir'.		SYSTEM O sistema exibe os campos para criação de uma nova solicitação, conforme regra [regra ou mensagem referenciada] e a opção de 'Gravar'.		
+4	ator: O ator preenche os dados necessários e seleciona a opção de gravar.		SYSTEM Grava os dados da solicitação;		
+5	ator: aguarda a criação da tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada		SYSTEM Cria a tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada;		
+6	ator: aguarda a gravação do registro de histórico da criação da solicitação		SYSTEM Grava o registro de histórico da criação da solicitação.		
+7	ator: aguarda a exibição da mensagem		SYSTEM Exibe a mensagem [regra ou mensagem referenciada] .		
+8	ator: toma ciência e aguarda o retorno ao Passo P1		SYSTEM Retorna ao Passo P1.		
+9	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+10	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+11	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+12	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+13	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Manter Solicitação de Informação	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Complementar Resposta			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+4	ator: Em P3.2, o ator selecionou a opção 'Complementar Resposta'.		SYSTEM O sistema exibe os campos para complementar resposta, conforme regras [regra ou mensagem referenciada] , os campos similares ao da resposta [regra ou mensagem referenciada] e a opção de 'Gravar'.		
+5	ator: O ator preenche os dados necessários e seleciona a opção de gravar.		SYSTEM Grava os dados da complementação da resposta;		
+6	ator: aguarda o armazenamento no histórico da ação judicial que houve uma complementação da resposta a um pedido de informações		SYSTEM Armazena no histórico da ação judicial que houve uma complementação da resposta a um pedido de informações.		
+7	ator: aguarda a exibição de mensagem		SYSTEM Exibe mensagem [regra ou mensagem referenciada] .		
+8	ator: toma ciência e aguarda o retorno ao Passo P1		SYSTEM Retorna ao Passo P1.		
+9	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+10	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+11	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+12	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+13	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Manter Solicitação de Informação	Version:	1.0
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Encerrar Solicitação			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+5	ator: Em P3.3, o ator selecionou a opção 'Encerrar'.		SYSTEM O sistema exibe mensagem [regra ou mensagem referenciada] .		
+6	ator: O ator seleciona opção para confirmar.		SYSTEM O sistema encerra solicitação conforme regra [regra ou mensagem referenciada] .		
+7	ator: toma ciência e aguarda o retorno ao Passo P1		SYSTEM Retorna ao Passo P1.		
+8	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+9	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+10	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+11	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+12	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]		
+Postcondition:	A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Manter Solicitação de Informação	Version:	1.0
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campos Obrigatórios não informados			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM Em A1.4 o sistema verifica que um campo obrigatório não foi informado		
+6	ator: aguarda a exibição da mensagem do sistema		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo.		
+7	ator: toma ciência e aguarda o retorno aos passos A1		SYSTEM Retorna aos passos A1.2		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Manter Solicitação de Informação	Version:	1.0
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Data Limite Inválida			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição da lista de solicitações de informação do processo judicial		SYSTEM Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] .		
+2	ator: aguarda a disponibilização de opção 'Incluir'		SYSTEM Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] .		
+3	ator: Ator seleciona uma das solicitações listadas.		SYSTEM Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+4	ator: aguarda a exibição de dados das respostas, se houverem		SYSTEM Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda o fornecimento de opção para encerrar solicitação		SYSTEM verifica a condição de exceção: Data Limite Inválida		
+6	ator: Em A1.4, o ator informou uma data inválida para o campo 'Data Limite'.		SYSTEM O sistema exibe a mensagem: [regra ou mensagem referenciada] .		
+7	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
+5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM Valida os campos conforme regra [regra ou mensagem referenciada] .		
+6	ator: aguarda a gravação das informações da resposta		SYSTEM Grava as informações da resposta.		
+7	ator: aguarda a eliminação da Solicitação da lista de tarefas pendentes do SIGEPE		SYSTEM Elimina a Solicitação da lista de tarefas pendentes do SIGEPE.		
+8	ator: aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações		SYSTEM Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações.		
+9	ator: aguarda a exibição de mensagem		SYSTEM Exibe mensagem [regra ou mensagem referenciada] .		
+Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Encaminhar Solicitação			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: Em P1.2, o ator selecionou a opção 'Encaminhar'.		SYSTEM O sistema habilita o campo 'Unidade Requisitada' para que seja escolhido outra unidade.		
+5	ator: O ator altera a unidade responsável por responder ao questionamento (redireciona) e confirma.		SYSTEM Grava os dados, atualizando a unidade requisitada.		
+6	ator: aguarda a gravação do registro de histórico do redirecionamento da solicitação		SYSTEM Grava o registro de histórico do redirecionamento da solicitação.		
+7	ator: aguarda a exibição da mensagem		SYSTEM Exibe a mensagem [regra ou mensagem referenciada] .		
+Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Detalhar ação judicial			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: No passo A1.1 o ator selecionou opção para ver os demais dados da ação judicial.		SYSTEM Sistema exibe campos da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada]		
+Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Liberar tarefa			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: No passo P2, o ator já assumiu a tarefa, ele seleciona a opção para liberar a tarefa.		SYSTEM O sistema confirma a ação do ator e libera a tarefa, removendo a marcação do responsável.		
+Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campos Obrigatórios não informados			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
+5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM Em P5.1, o sistema verifica que um campo obrigatório não foi informado		
+6	ator: aguarda a exibição da mensagem do sistema		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo .		
+7	ator: toma ciência e aguarda o retorno ao passo P3		SYSTEM Retorna ao passo P3.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Solicitação de informações já foi respondida ou encerrada			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
+5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM Em P5.1. a solicitação de informações já foi respondida ou encontra-se encerrada.		
+6	ator: aguarda a exibição da mensagem		SYSTEM Sistema exibe a mensagem [regra ou mensagem referenciada] .		
+7	ator: toma ciência e aguarda o retorno ao passo P3		SYSTEM Retorna ao passo P3.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Responder Solicitação de Informação	Version:	1.0
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Ator não é responsável pela tarefa			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
+2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
+5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM No passo P5, o ator não é o responsável pela tarefa pendente no momento da conclusão.		
+6	ator: aguarda a exibição da mensagem		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada]		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Consultar Histórico da Ação Judicial	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação para consulta devidamente selecionada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita acesso à funcionalidade [trecho omitido: controle de acesso]		SYSTEM [trecho omitido: controle de acesso]		
+2	ator: aguarda a recuperação de registros de histórico da ação		SYSTEM Sistema recupera registros de histórico da ação		
+3	ator: aguarda a exibição da listagem de histórico da ação judicial		SYSTEM Sistema exibe a listagem de histórico da ação judicial conforme regra(s):		
+4	ator: Ator seleciona a opção para detalhar um item de histórico		SYSTEM Sistema exibe os detalhes do histórico		
+5	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+6	ator: aguarda a recuperação de Órgão e		SYSTEM Sistema recupera Órgão e		
+7	ator: aguarda a exibição da listagem de histórico da ação judicial		SYSTEM Sistema exibe a listagem de histórico da ação judicial conforme regra(s): [regra ou mensagem referenciada]		
+8	ator: Ator seleciona a opção para detalhar um item de histórico		SYSTEM Sistema exibe os detalhes do histórico		
+9	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Use Case:	Complementar Informações de Ação Judicial	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da mensagem do sistema		SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';		
+2	ator: aguarda a exibição de apenas para consulta os dados da ação judicial		SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial		SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .		
+4	ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação		SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.		
+5	ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.		SYSTEM Sistema armazena os dados e encaminha a ação judicial para trâmite nos órgãos.		
+Postcondition:	A ação judicial possui todos os campos necessários para o trâmite nos órgãos.
+
+Use Case:	Complementar Informações de Ação Judicial	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Consultar Histórico da Ação Judicial			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da mensagem do sistema		SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';		
+2	ator: aguarda a exibição de apenas para consulta os dados da ação judicial		SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial		SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .		
+4	ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação		SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.		
+5	ator: No passo P1.3, o ator selecionou opção para visualizar o histórico da ação judicial no SIGEPE.		SYSTEM Sistema exibe histórico conforme regra [regra ou mensagem referenciada] .		
+Postcondition:	A ação judicial possui todos os campos necessários para o trâmite nos órgãos.
+
+Use Case:	Complementar Informações de Ação Judicial	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Ainda existem informações a serem complementadas			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da mensagem do sistema		SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';		
+2	ator: aguarda a exibição de apenas para consulta os dados da ação judicial		SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial		SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .		
+4	ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação		SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.		
+5	ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.		SYSTEM Nos passos P2, ainda existem informações faltantes conforme regra [regra ou mensagem referenciada] .		
+6	ator: aguarda a exibição da mensagem do sistema		SYSTEM Sistema exibe mensagem 'Os dados das partes estão incompletos. Favor informar CPF e Matrícula de todos os beneficiados, além do réu da ação.'.		
+7	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Sinalizar Execução de Ação Judicial	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+2	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+4	ator: Ator seleciona opção para sinalizar execução.		SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.		
+5	ator: Ator preenche campos e seleciona opção para confirmar.		SYSTEM Armazena os dados informados pelo ator;		
+6	ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial		SYSTEM Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.		
+Postcondition:	A ação judicial foi marcada como executada para a determinada UPAG do Executor.
+
+Use Case:	Sinalizar Execução de Ação Judicial	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Consultar ação judicial			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+2	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+4	ator: No passo P1.3, o ator selecionou opção para consultar ação judicial.		SYSTEM Sistema exibe detalhamento da ação judicial conforme regra [regra ou mensagem referenciada] e opção para alterar ação judicial.		
+Postcondition:	A ação judicial foi marcada como executada para a determinada UPAG do Executor.
+
+Use Case:	Sinalizar Execução de Ação Judicial	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Nova decisão cadastrada			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: No passo P1, existe uma decisão nova, posterior à decisão que motivou a complementação das informações.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+2	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+3	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+4	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+6	ator: Ator seleciona opção para sinalizar execução.		SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.		
+7	ator: Ator preenche campos e seleciona opção para confirmar.		SYSTEM Armazena os dados informados pelo ator;		
+8	ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial		SYSTEM Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.		
+Postcondition:	A ação judicial foi marcada como executada para a determinada UPAG do Executor.
+
+Use Case:	Sinalizar Execução de Ação Judicial	Version:	1.0
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campos obrigatórios não preenchidos			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+2	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+4	ator: Ator seleciona opção para sinalizar execução.		SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.		
+5	ator: Ator preenche campos e seleciona opção para confirmar.		SYSTEM verifica a condição de exceção: Campos obrigatórios não preenchidos		
+6	ator: No passo P4, o ator não preencheu todos os campos obrigatórios.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo .		
+7	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+6	ator: aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos		SYSTEM Sistema encerra a vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos, conforme regras(s) : - [regra ou mensagem referenciada]		
+7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Devolver ao Confirmador Financeiro			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui caráter Financeiro; e - Trâmite não possui Caráter Misto		SYSTEM Sistema remove Rubricas Financeiras		
+6	ator: aguarda a execução do caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha		SYSTEM Sistema invoca caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha		
+7	ator: aguarda a criação de tarefa para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Financeira da Ação Judicial] e envia para o Confirmador Financeiro Geral		
+8	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+9	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+10	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+11	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+12	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+13	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Devolver ao Confirmador Cadastral			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui Caráter Cadastral ou Caráter Misto		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] e envia para o Confirmador Cadastral Geral		
+6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Retornar ao Homologador Confirmação Financeira			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: selecionou a atividade [Cancelar Confirmação e devolver ao Homologador] ou similar		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Avaliar Pedido de Homologação da Ação Judicial] e envia para o Homologador dos órgãos selecionados ,observado as regra(s) : - [regra ou mensagem referenciada]		
+6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Executar Tarefa de Solicitação de Cancelamento da Confirmação			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aciona o fluxo alternativo quando Caso de uso foi invocado pela atividade [Avaliar Pedido de Cancelamento da Confirmação] - Ator deseja atender a uma solicitação de Cancelamento da Confirmação		SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		
+2	ator: aguarda a exibição da tela [Tela de Dados da Solicitação]		SYSTEM Sistema exibe tela [Tela de Dados da Solicitação]		
+3	ator: Ator pressiona [Assumir Tarefa] ou similar		SYSTEM Sistema atualiza a tarefa [trecho omitido: integração]		
+4	ator: aguarda a atualização da tela [Tela de Seleção Atividade]		SYSTEM Sistema atualiza tela [Tela de Seleção Atividade]		
+5	ator: prossegue para dar continuidade no fluxo de cancelamento ou rejeição da solicitação		SYSTEM Sistema permite ao Ator dar continuidade no fluxo de cancelamento ou rejeição da solicitação		
+6	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+7	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+8	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+9	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]		
+10	ator: aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos		SYSTEM Sistema encerra a vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos, conforme regras(s) : - [regra ou mensagem referenciada]		
+11	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+12	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+13	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+14	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+15	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 5: Rejeitar a solicitação			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Ator seleciona atividade [Rejeitar Solicitação] ou similar		SYSTEM Sistema exibe formulário para o preenchimento da justificativa.		
+2	ator: Ator preenche formulário e pressiona [Concluir] ou similar		SYSTEM Sistema grava a a justificativa		
+3	ator: aguarda a criação de tarefa [Tomar Ciência] da rejeição e encaminha para autor da solicitação de cancelamento		SYSTEM Sistema cria cria [trecho omitido: integração] tarefa [Tomar Ciência] da rejeição e encaminha para autor da solicitação de cancelamento		
+4	ator: toma ciência e aguarda o encerramento do caso de uso		SYSTEM Caso de uso é encerrado		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 6: Devolver ao(s) Executor(es) em razão de Cancelamento Automático para Parametrização de Pagamentos Variáveis Mensai			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: aciona o fluxo alternativo quando Ação teve confirmação de trâmites automaticamente canceladas pelo caso de uso CDU-Cancelar Automaticamente Confirmação de Ações com Objetos com Parcela Variável Mensal		SYSTEM Sistema cria tarefa [trecho omitido: integração] para [Incluir Dados de Cumprimento] e envia para o para os Executores do Órgãos/UPAGs que tiveram os trâmites cancelados		
+6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+7	ator: aguarda o armazenamento do histórico de alterações		SYSTEM Sistema armazena o histórico de alterações, conforme regra(s): - [regra ou mensagem referenciada]		
+8	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], atualiza a tarefa)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]		
+9	ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)		SYSTEM Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação		
+10	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+11	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Confirmação da Ação cancelada para órgão(s) desejado(s).
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Nenhum Trâmite de Órgão selecionado			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema Exibe mensagem ' [regra ou mensagem referenciada] '		
+6	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Caso de Uso retorna ao Fluxo Originário		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Cancelar Confirmação de Ação Judicial	Version:	1.0
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Bloquear funcionalidade em razão de processamento de Folha			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da tela [Tela de Seleção Atividade]		SYSTEM Sistema exibe tela [Tela de Seleção Atividade]		
+2	ator: Ator seleciona uma das atividade relativas ao Cancelamento da Confirmação		SYSTEM Sistema recupera lista de Órgãos que possuam trâmite na Ação Judicial selecionada e que estejam na situação 'Confirmado' ou posterior		
+3	ator: aguarda a exibição da tela [Tela para Cancelamento de Confirmação]		SYSTEM Sistema exibe Tela [Tela para Cancelamento de Confirmação]		
+4	ator: Ator seleciona um ou mais órgãos		SYSTEM registra os órgãos selecionados e habilita o preenchimento da justificativa		
+5	ator: Ator preenche justificativa e clica no botão [Concluir] ou similar		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+6	ator: toma ciência e aguarda o encerramento do caso de uso		SYSTEM Caso de Uso é encerrado		
+Postcondition:	Flow interrupted due to exception / error
+
+Use Case:	Avaliar Retirada de Criticas do Sistema	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		
+2	ator: Ator assume tarefa [trecho omitido: integração]		SYSTEM [trecho omitido: integração]		
+3	ator: aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]		SYSTEM Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]		
+4	ator: Ator seleciona a atividade [Solicitação Atendida]		SYSTEM Sistema atualiza tela [Tela de Solicitação Atendida]		
+5	ator: Ator preenche campos e pressiona [Concluir] ou similar		SYSTEM Sistema invoca caso de uso CDU-Validar Dados de Cumprimento dos Beneficiados da Ação para validar dados dos Beneficiados		
+6	ator: aguarda o armazenamento dos dados da confirmação		SYSTEM Sistema armazena os dados da confirmação conforme regra(s): - [regra ou mensagem referenciada]		
+7	ator: aguarda a eliminação de histórico de alteração		SYSTEM Sistema elimina histórico de alteração conforme regra(s): - [regra ou mensagem referenciada]		
+8	ator: aguarda a atualização da tarefa		SYSTEM Sistema atualiza a tarefa [trecho omitido: integração]		
+9	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral
+
+Use Case:	Avaliar Retirada de Criticas do Sistema	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Devolver ao Homologador			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso]
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação		
+2	ator: Ator assume tarefa [trecho omitido: integração]		SYSTEM [trecho omitido: integração]		
+3	ator: aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]		SYSTEM Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]		
+4	ator: resolve não Atender a Solicitação		SYSTEM Sistema exibe tela [Tela de Solicitação Não Atendida]		
+5	ator: Ator preenche os campos e seleciona opção [Concluir] ou similar		SYSTEM Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral		
+6	ator: aguarda a atualização da tarefa atual		SYSTEM Sistema atualiza a tarefa atual [trecho omitido: integração]		
+7	ator: toma ciência e aguarda o encerramento do caso de uso		SYSTEM Caso de Uso é encerrado		
+Postcondition:	Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral
+
+Use Case:	CDU-Preencher Dados de Exceção no Cadastro	Version:	1.0
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		
+2	ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		
+3	ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] da Exceção vinculada		
+4	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]		
+5	ator: Ator preenche dados e pressiona [Gravar] ou similar		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Use Case:	CDU-Preencher Dados de Exceção no Cadastro	Version:	1.0
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Recuperar Lista de Opções de Combobox			Execution Date:	
+Precondition:	Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		
+2	ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		
+3	ator: informa campos quando houver metadados do tipo Combobox		SYSTEM Sistema recupera [Opções para Metadados de Exceções de Cadastro do Tipo Combobox] do combobox		
+4	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+5	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]		
+6	ator: Ator preenche dados e pressiona [Gravar] ou similar		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Use Case:	CDU-Preencher Dados de Exceção no Cadastro	Version:	1.0
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campos obrigatórios não preenchidos			Execution Date:	
+Precondition:	Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		
+2	ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		
+3	ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] da Exceção vinculada		
+4	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+5	ator: toma ciência da interrupção do caso de uso		SYSTEM Caso de Uso é interrompido		
+Postcondition:	Flow interrupted due to exception / error
+

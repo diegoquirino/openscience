@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Avaliar Retirada de Criticas do Sistema">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso]]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator assume tarefa [trecho omitido: integração]]]></actions>
+        <expectedresults><![CDATA[SYSTEM [trecho omitido: integração]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona a atividade [Solicitação Atendida]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema atualiza tela [Tela de Solicitação Atendida]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator preenche campos e pressiona [Concluir] ou similar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema invoca caso de uso CDU-Validar Dados de Cumprimento dos Beneficiados da Ação para validar dados dos Beneficiados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda o armazenamento dos dados da confirmação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema armazena os dados da confirmação conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: aguarda a eliminação de histórico de alteração]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema elimina histórico de alteração conforme regra(s): - [regra ou mensagem referenciada]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[ator: aguarda a atualização da tarefa]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema atualiza a tarefa [trecho omitido: integração]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[ator: conclui a visualização e encerra a execução do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Devolver ao Homologador">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Devolver ao Homologador]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso]]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: Ator assume tarefa [trecho omitido: integração]]]></actions>
+        <expectedresults><![CDATA[SYSTEM [trecho omitido: integração]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: resolve não Atender a Solicitação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Solicitação Não Atendida]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator preenche os campos e seleciona opção [Concluir] ou similar]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a atualização da tarefa atual]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema atualiza a tarefa atual [trecho omitido: integração]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o encerramento do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é encerrado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

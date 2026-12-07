@@ -1,0 +1,133 @@
+System:	SIGEPE Ações Judiciais
+Use Case:	Manter Objeto	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 12 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM Sistema exibe informações do objeto selecionado de acordo com a regra [regra ou mensagem referenciada] . As opções para alterar e para encerrar também poderão estar disponíveis de acordo com as regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Alterar objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: No passo P5, o ator selecionou a opção para alterar o objeto.		SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.		
+4	ator: aguarda a disponibilização de opção para gravar alterações		SYSTEM Exibe opção para gravar alterações.		
+5	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]		
+6	ator: confirma a ação e aguarda a validação de campos		SYSTEM Valida campos conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
+7	ator: aguarda a gravação de informações do objeto		SYSTEM Grava informações do objeto.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Encerrar objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: No passo P5, o ator selecionou opção para encerrar objeto.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar.		
+4	ator: Ator seleciona opção para confirmar.		SYSTEM Sistema encerra objeto ou exclui fisicamente, de acordo com a regra [regra ou mensagem referenciada] .		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Incluir objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: No passo P5, o ator selecionou a opção para incluir um objeto.		SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.		
+4	ator: aguarda a disponibilização de opção para gravar		SYSTEM Exibe opção para gravar.		
+5	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Valida campos conforme regra [regra ou mensagem referenciada] .		
+6	ator: aguarda a gravação de objeto		SYSTEM Grava objeto.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Pesquisar rubricas			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Nos passos A1.2.1 ou A3.2.1, o ator selecionou opção para pesquisar rubricas.		SYSTEM Sistema exibe campos para filtro de rubricas conforme regra [regra ou mensagem referenciada] .		
+4	ator: Ator preenche campos e seleciona opção para filtrar.		SYSTEM Sistema exibe lista de rubricas filtradas, conforme regra [regra ou mensagem referenciada] .		
+5	ator: Ator seleciona uma rubrica.		SYSTEM Sistema adiciona a rubrica à lista de rubricas para cálculo.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 5: Reativar Objeto			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: selecionou a opção para reativar um objeto encerrado		SYSTEM O sistema exibe os campos conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] .		
+4	ator: O ator altera os campos e seleciona a opção para gravar.		SYSTEM O sistema valida e grava as informações conforme regra(s): - [regra ou mensagem referenciada] , - [regra ou mensagem referenciada] .		
+5	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 6: Reativar Objeto com Grupo encerrado			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: prossegue quando ao reativar o objeto o grupo do objeto estiver encerrado		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] .		
+4	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem.		
+Postcondition:	Nenhuma pós-condição identificada.
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campo com formato inválido			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM verifica a condição de exceção: Campo com formato inválido		
+4	ator: Nos passos A1.3 ou A3.3, o ator preencheu um campo com formato inválido.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+5	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2 ou A3.2, de acordo com a origem.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Nenhum objeto filtrado			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM No passo P3, não há nenhum objeto que atende aos filtros informados.		
+3	ator: aguarda a exibição de mensagem		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+4	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Campos obrigatórios não preenchidos			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM verifica a condição de exceção: Campos obrigatórios não preenchidos		
+4	ator: Nos passos A1.3, A3.3, A4.3 e A5.3 o ator não preencheu todos os campos obrigatórios.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo .		
+5	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2, A3.2, A4.2 ou A5.2, conforme origem.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Objeto com mesmo nome já cadastrado			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM verifica a condição de exceção: Objeto com mesmo nome já cadastrado		
+4	ator: Nos passos A1.3 ou A3.3 o ator preencheu um nome de objeto que já foi utilizado.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+5	ator: toma ciência e aguarda o retorno ao passo A1		SYSTEM Retorna ao passo A1.2 ou A3.2, conforme origem.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Objeto vinculado a uma ação ativa			Execution Date:	
+Precondition:	Nenhuma precondição identificada.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
+2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
+3	ator: Ator seleciona um dos objetos listados.		SYSTEM No passo A2.4, quando o objeto, de efeito financeiro, está vinculado a uma ação ativa.		
+4	ator: aguarda a exibição da mensagem		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] .		
+Postcondition:	Flow interrupted due to exception / error
+

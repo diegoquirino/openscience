@@ -1,0 +1,63 @@
+ALTS_SPECIFICATION "CDU-Exibir Resumo da Ação Judicial" {
+  VERSION: "1.0"
+  PRE_CONDITION: "Não possui"
+  POST_CONDITION: "Não possui"
+
+  ACTORS {
+    ator: "Ator"
+  }
+
+  STATES {
+    S_INIT [initial, guard: "Não possui"]
+    S_BF_1 [flow: "basic", actor: "ator", action: "solicita a consulta de dados básicos da Ação Judicial selecionada"]
+    S_BF_2 [flow: "basic", actor: "system", action: "Sistema recupera dados básicos da Ação Judicial selecionada"]
+    S_BF_3 [flow: "basic", actor: "ator", action: "aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]"]
+    S_BF_4 [flow: "basic", actor: "system", action: "Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]"]
+    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a recuperação de totalização das Partes da Ação Judicial selecionada", branches_af: [1]]
+    S_BF_6 [flow: "basic", actor: "system", action: "Sistema recupera totalização das Partes da Ação Judicial selecionada"]
+    S_BF_7 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_8 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
+    S_AF1_1 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "solicita a inclusão do resumo completo da ação"]
+    S_AF1_2 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Sistema recupera totalização das Partes da Ação Judicial selecionada"]
+    S_AF1_3 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "aguarda a exibição da tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação"]
+    S_AF1_4 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Sistema exibe tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação"]
+    S_AF1_5 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "aguarda a recuperação de Decisões da Ação Judicial selecionada"]
+    S_AF1_6 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Sistema recupera Decisões da Ação Judicial selecionada"]
+    S_AF1_7 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "aguarda a exibição da tela [Tela de Resumo das Decisões da Ação Judicial]"]
+    S_AF1_8 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Sistema exibe tela [Tela de Resumo das Decisões da Ação Judicial]"]
+    S_AF1_9 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "prossegue para consultar os Dados de Cumprimento da Ação Judicial selecionada"]
+    S_AF1_10 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Sistema Dados de Cumprimento da Ação Judicial selecionada"]
+    S_AF1_11 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]"]
+    S_AF1_12 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]"]
+    S_AF1_13 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "ator", action: "conclui a etapa e aguarda o retorno ao fluxo de origem"]
+    S_AF1_14 [flow: "alternative_1", description: "Exibir cabeçalho completo", actor: "system", action: "Retorna ao fluxo de origem", returns_to_bf: 7]
+    S_END [terminal, guard: "Não possui"]
+  }
+
+  TRANSITIONS {
+    S_INIT -> S_BF_1 [trigger: "Start"]
+    S_BF_1 -> S_BF_2 [event: "system: Sistema recupera dados básicos da Ação Judicial selecionada"]
+    S_BF_2 -> S_BF_3 [event: "ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]"]
+    S_BF_3 -> S_BF_4 [event: "system: Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]"]
+    S_BF_4 -> S_BF_5 [event: "ator: aguarda a recuperação de totalização das Partes da Ação Judicial selecionada"]
+    S_BF_5 -> S_BF_6 [event: "system: Sistema recupera totalização das Partes da Ação Judicial selecionada"]
+    S_BF_5 -> S_AF1_1 [branch: "AF_1 - Exibir cabeçalho completo"]
+    S_BF_6 -> S_BF_7 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_7 -> S_BF_8 [event: "system: Fim do caso de uso"]
+    S_BF_8 -> S_END [event: "Complete"]
+    S_AF1_1 -> S_AF1_2 [event: "system: Sistema recupera totalização das Partes da Ação Judicial selecionada"]
+    S_AF1_2 -> S_AF1_3 [event: "ator: aguarda a exibição da tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação"]
+    S_AF1_3 -> S_AF1_4 [event: "system: Sistema exibe tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação"]
+    S_AF1_4 -> S_AF1_5 [event: "ator: aguarda a recuperação de Decisões da Ação Judicial selecionada"]
+    S_AF1_5 -> S_AF1_6 [event: "system: Sistema recupera Decisões da Ação Judicial selecionada"]
+    S_AF1_6 -> S_AF1_7 [event: "ator: aguarda a exibição da tela [Tela de Resumo das Decisões da Ação Judicial]"]
+    S_AF1_7 -> S_AF1_8 [event: "system: Sistema exibe tela [Tela de Resumo das Decisões da Ação Judicial]"]
+    S_AF1_8 -> S_AF1_9 [event: "ator: prossegue para consultar os Dados de Cumprimento da Ação Judicial selecionada"]
+    S_AF1_9 -> S_AF1_10 [event: "system: Sistema Dados de Cumprimento da Ação Judicial selecionada"]
+    S_AF1_10 -> S_AF1_11 [event: "ator: aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]"]
+    S_AF1_11 -> S_AF1_12 [event: "system: Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]"]
+    S_AF1_12 -> S_AF1_13 [event: "ator: conclui a etapa e aguarda o retorno ao fluxo de origem"]
+    S_AF1_13 -> S_AF1_14 [event: "system: Retorna ao fluxo de origem"]
+    S_AF1_14 -> S_BF_7 [resume_basic_flow: 7]
+  }
+}

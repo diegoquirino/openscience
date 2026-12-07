@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="CDU-Exibir Resumo da Ação Judicial">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[Não possui]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: solicita a consulta de dados básicos da Ação Judicial selecionada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de totalização das Partes da Ação Judicial selecionada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera totalização das Partes da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: conclui a visualização e encerra a execução do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Exibir cabeçalho completo">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Exibir cabeçalho completo]]></summary>
+    <preconditions><![CDATA[Não possui]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: solicita a consulta de dados básicos da Ação Judicial selecionada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: solicita a inclusão do resumo completo da ação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera totalização das Partes da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: aguarda a recuperação de Decisões da Ação Judicial selecionada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema recupera Decisões da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Resumo das Decisões da Ação Judicial]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Resumo das Decisões da Ação Judicial]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: prossegue para consultar os Dados de Cumprimento da Ação Judicial selecionada]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema Dados de Cumprimento da Ação Judicial selecionada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[ator: conclui a etapa e aguarda o retorno ao fluxo de origem]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao fluxo de origem]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[10]]></step_number>
+        <actions><![CDATA[ator: conclui a visualização e encerra a execução do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Fim do caso de uso]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

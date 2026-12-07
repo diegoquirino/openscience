@@ -1,0 +1,38 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Sinalizar Execução de Ação Judicial" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  actor ator "Ator"
+  preCondition "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
+  basic {
+    step 1 ator "acessa a tela para exibição de cabeçalho com dados da ação judicial" af[2]
+    step 2 system "Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;"
+    step 3 ator "aguarda a exibição de informações sobre os beneficiados e objetos"
+    step 4 system "Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação"
+    step 6 system "Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."
+    step 7 ator "Ator seleciona opção para sinalizar execução." af[1]
+    step 8 system "Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar."
+    step 9 ator "Ator preenche campos e seleciona opção para confirmar."
+    step 10 system "Armazena os dados informados pelo ator;" ef[1]
+    step 11 ator "aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial"
+    step 12 system "Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial."
+  }
+  alternative 1 "Consultar ação judicial" {
+    step 1 ator "No passo P1.3, o ator selecionou opção para consultar ação judicial."
+    step 2 system "Sistema exibe detalhamento da ação judicial conforme regra [regra ou mensagem referenciada] e opção para alterar ação judicial."
+  }
+  alternative 2 "Nova decisão cadastrada" {
+    step 1 ator "No passo P1, existe uma decisão nova, posterior à decisão que motivou a complementação das informações."
+    step 2 system "Sistema exibe mensagem [regra ou mensagem referenciada] ."
+    step 3 ator "toma ciência e aguarda o retorno ao passo P1"
+    step 4 system "Retorna ao passo P1." bs 1
+  }
+  exception 1 "Campos obrigatórios não preenchidos" {
+    step 1 system "verifica a condição de exceção: Campos obrigatórios não preenchidos"
+    step 2 ator "No passo P4, o ator não preencheu todos os campos obrigatórios."
+    step 3 system "Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo P1"
+    step 5 system "Retorna ao passo P1."
+  }
+  postCondition "A ação judicial foi marcada como executada para a determinada UPAG do Executor."
+}

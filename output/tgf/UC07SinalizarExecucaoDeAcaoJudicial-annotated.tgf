@@ -1,0 +1,40 @@
+1 1
+2 2
+3 3
+4 4
+5 5
+6 6
+7 7
+8 8
+9 9
+10 10
+11 11
+12 12
+13 13
+14 14
+15 15
+16 16
+17 17
+18 18
+19 19
+20 20
+21 21
+22 22
+23 23
+24 24
+25 25
+#
+1 2 [c] [trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+2 3 [s] ator acessa a tela para exibição de cabeçalho com dados da ação judicial
+3 4 [e] system Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;
+4 5 [s] ator aguarda a exibição de informações sobre os beneficiados e objetos
+5 6 [e] system Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .
+6 7 [s] ator aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação
+7 8 [e] system Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.
+8 9 [s] ator Ator seleciona opção para sinalizar execução.
+9 10 [e] system Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.
+10 11 [s] ator Ator preenche campos e seleciona opção para confirmar.
+11 12 [e] system Armazena os dados informados pelo ator;
+12 13 [s] ator aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial
+13 14 [e] system Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.
+14 15 [c] A ação judicial foi marcada como executada para a determinada UPAG do Executor.

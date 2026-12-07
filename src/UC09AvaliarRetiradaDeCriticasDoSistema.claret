@@ -1,0 +1,39 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Avaliar Retirada de Criticas do Sistema" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  requirements "Gatilho 1: Este caso de uso é invocado [trecho omitido: integração] quando uma determinada tarefa [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] é selecionada, então:"
+  requirements "Gatilho 2: Este caso de uso é invocado [trecho omitido: integração] quando uma determinada tarefa [Avaliar Pedido de Confirmação Financeira da Ação Judicial] é selecionada, então:"
+  actor ator "Ator"
+  preCondition "[trecho omitido: controle de acesso]"
+  basic {
+    step 1 ator "aguarda a execução do caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação"
+    step 2 system "Sistema invoca caso de uso CDU-Exibir Resumo da Ação Judicial para exibir o cabeçalho da ação"
+    step 3 ator "Ator assume tarefa [trecho omitido: integração]"
+    step 4 system "[trecho omitido: integração]"
+    step 5 ator "aguarda a exibição da tela [Tela de Avaliação de Retirada de Criticas]"
+    step 6 system "Sistema exibe tela [Tela de Avaliação de Retirada de Criticas]"
+    step 7 ator "Ator seleciona a atividade [Solicitação Atendida]" af[1]
+    step 8 system "Sistema atualiza tela [Tela de Solicitação Atendida]"
+    step 9 ator "Ator preenche campos e pressiona [Concluir] ou similar"
+    step 10 system "Sistema invoca caso de uso CDU-Validar Dados de Cumprimento dos Beneficiados da Ação para validar dados dos Beneficiados"
+    step 11 ator "aguarda o armazenamento dos dados da confirmação"
+    step 12 system "Sistema armazena os dados da confirmação conforme regra(s): - [regra ou mensagem referenciada]"
+    step 13 ator "aguarda a eliminação de histórico de alteração"
+    step 14 system "Sistema elimina histórico de alteração conforme regra(s): - [regra ou mensagem referenciada]"
+    step 15 ator "aguarda a atualização da tarefa"
+    step 16 system "Sistema atualiza a tarefa [trecho omitido: integração]"
+    step 17 ator "conclui a visualização e encerra a execução do caso de uso"
+    step 18 system "Fim do caso de uso"
+  }
+  alternative 1 "Devolver ao Homologador" {
+    step 1 ator "resolve não Atender a Solicitação"
+    step 2 system "Sistema exibe tela [Tela de Solicitação Não Atendida]"
+    step 3 ator "Ator preenche os campos e seleciona opção [Concluir] ou similar"
+    step 4 system "Sistema cria ou atualiza tarefa, [trecho omitido: integração], [Avaliar Pedido de Confirmação Cadastral da Ação Judicial] (Confirmar Ação Judicial) e retorna para o Confirmador Financeiro Geral"
+    step 5 ator "aguarda a atualização da tarefa atual"
+    step 6 system "Sistema atualiza a tarefa atual [trecho omitido: integração]"
+    step 7 ator "toma ciência e aguarda o encerramento do caso de uso"
+    step 8 system "Caso de Uso é encerrado"
+  }
+  postCondition "Será permitido ao Confirmador Cadastral Geral finalizar a Confirmação Cadastral"
+}

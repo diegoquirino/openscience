@@ -1,0 +1,30 @@
+System:	SIGEPE Ações Judiciais
+Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 2 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	Não possui
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
+2	ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]		
+3	ator: aguarda a recuperação de totalização das Partes da Ação Judicial selecionada		SYSTEM Sistema recupera totalização das Partes da Ação Judicial selecionada		
+4	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Exibir cabeçalho completo			Execution Date:	
+Precondition:	Não possui
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
+2	ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]		
+3	ator: solicita a inclusão do resumo completo da ação		SYSTEM Sistema recupera totalização das Partes da Ação Judicial selecionada		
+4	ator: aguarda a exibição da tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação		SYSTEM Sistema exibe tela [Tela de Resumo das Partes da Ação Judicial] abaixo dos dados básicos da ação		
+5	ator: aguarda a recuperação de Decisões da Ação Judicial selecionada		SYSTEM Sistema recupera Decisões da Ação Judicial selecionada		
+6	ator: aguarda a exibição da tela [Tela de Resumo das Decisões da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Resumo das Decisões da Ação Judicial]		
+7	ator: prossegue para consultar os Dados de Cumprimento da Ação Judicial selecionada		SYSTEM Sistema Dados de Cumprimento da Ação Judicial selecionada		
+8	ator: aguarda a exibição da tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Resumo dos Dados de Cumprimento da Ação Judicial]		
+9	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+10	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+

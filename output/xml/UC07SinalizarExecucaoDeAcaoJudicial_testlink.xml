@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Sinalizar Execução de Ação Judicial">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de informações sobre os beneficiados e objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para sinalizar execução.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator preenche campos e seleciona opção para confirmar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Armazena os dados informados pelo ator;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Consultar ação judicial">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Consultar ação judicial]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de informações sobre os beneficiados e objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: No passo P1.3, o ator selecionou opção para consultar ação judicial.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe detalhamento da ação judicial conforme regra [regra ou mensagem referenciada] e opção para alterar ação judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Nova decisão cadastrada">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Nova decisão cadastrada]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: No passo P1, existe uma decisão nova, posterior à decisão que motivou a complementação das informações.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo P1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo P1.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de informações sobre os beneficiados e objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para sinalizar execução.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: Ator preenche campos e seleciona opção para confirmar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Armazena os dados informados pelo ator;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Exception Flow 1: Campos obrigatórios não preenchidos">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Campos obrigatórios não preenchidos]]></summary>
+    <preconditions><![CDATA[[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: acessa a tela para exibição de cabeçalho com dados da ação judicial]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: aguarda a exibição de informações sobre os beneficiados e objetos]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação]]></actions>
+        <expectedresults><![CDATA[SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[ator: Ator seleciona opção para sinalizar execução.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: Ator preenche campos e seleciona opção para confirmar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Campos obrigatórios não preenchidos]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[ator: No passo P4, o ator não preencheu todos os campos obrigatórios.]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[ator: toma ciência e aguarda o retorno ao passo P1]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo P1.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

@@ -1,0 +1,53 @@
+System:	SIGEPE Ações Judiciais
+Use Case:	Sinalizar Execução de Ação Judicial	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 4 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+2	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+4	ator: Ator seleciona opção para sinalizar execução.		SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.		
+5	ator: Ator preenche campos e seleciona opção para confirmar.		SYSTEM Armazena os dados informados pelo ator;		
+6	ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial		SYSTEM Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.		
+Postcondition:	A ação judicial foi marcada como executada para a determinada UPAG do Executor.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Consultar ação judicial			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+2	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+4	ator: No passo P1.3, o ator selecionou opção para consultar ação judicial.		SYSTEM Sistema exibe detalhamento da ação judicial conforme regra [regra ou mensagem referenciada] e opção para alterar ação judicial.		
+Postcondition:	A ação judicial foi marcada como executada para a determinada UPAG do Executor.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Nova decisão cadastrada			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: No passo P1, existe uma decisão nova, posterior à decisão que motivou a complementação das informações.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] .		
+2	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+3	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+4	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+6	ator: Ator seleciona opção para sinalizar execução.		SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.		
+7	ator: Ator preenche campos e seleciona opção para confirmar.		SYSTEM Armazena os dados informados pelo ator;		
+8	ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial		SYSTEM Inclui caso de uso Enviar Relatório de Cumprimento de Decisão Judicial.		
+Postcondition:	A ação judicial foi marcada como executada para a determinada UPAG do Executor.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Campos obrigatórios não preenchidos			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para sinalizar a execução de uma ação judicial. ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: acessa a tela para exibição de cabeçalho com dados da ação judicial		SYSTEM Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;		
+2	ator: aguarda a exibição de informações sobre os beneficiados e objetos		SYSTEM Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação		SYSTEM Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação.		
+4	ator: Ator seleciona opção para sinalizar execução.		SYSTEM Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar.		
+5	ator: Ator preenche campos e seleciona opção para confirmar.		SYSTEM verifica a condição de exceção: Campos obrigatórios não preenchidos		
+6	ator: No passo P4, o ator não preencheu todos os campos obrigatórios.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] para cada campo .		
+7	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+Postcondition:	Flow interrupted due to exception / error
+

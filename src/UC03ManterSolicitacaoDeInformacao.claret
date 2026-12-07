@@ -1,0 +1,67 @@
+systemName "SIGEPE Ações Judiciais"
+usecase "Manter Solicitação de Informação" {
+  version "1.0" type "Creation" user "Serpro" date "30/11/2026"
+  actor ator "Ator"
+  preCondition "[trecho omitido: controle de acesso]"
+  basic {
+    step 1 ator "acessa a tela para exibição da lista de solicitações de informação do processo judicial"
+    step 2 system "Exibe a lista de solicitações de informação do processo judicial, conforme regra [regra ou mensagem referenciada] ."
+    step 3 ator "aguarda a disponibilização de opção 'Incluir'"
+    step 4 system "Exibe a opção 'Incluir', conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "Ator seleciona uma das solicitações listadas." af[1]
+    step 6 system "Exibe dados da solicitação, conforme regra [regra ou mensagem referenciada] ."
+    step 7 ator "aguarda a exibição de dados das respostas, se houverem" af[2]
+    step 8 system "Exibe dados das respostas, se houverem, conforme regra [regra ou mensagem referenciada] ."
+    step 9 ator "aguarda o fornecimento de opção para encerrar solicitação" af[3]
+    step 10 system "Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]" ef[1, 2]
+  }
+  alternative 1 "Incluir Solicitação" {
+    step 1 ator "Em P2, o ator selecionou a opção 'Incluir'."
+    step 2 system "O sistema exibe os campos para criação de uma nova solicitação, conforme regra [regra ou mensagem referenciada] e a opção de 'Gravar'."
+    step 3 ator "O ator preenche os dados necessários e seleciona a opção de gravar."
+    step 4 system "Grava os dados da solicitação;"
+    step 5 ator "aguarda a criação da tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada"
+    step 6 system "Cria a tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada;"
+    step 7 ator "aguarda a gravação do registro de histórico da criação da solicitação"
+    step 8 system "Grava o registro de histórico da criação da solicitação."
+    step 9 ator "aguarda a exibição da mensagem"
+    step 10 system "Exibe a mensagem [regra ou mensagem referenciada] ."
+    step 11 ator "toma ciência e aguarda o retorno ao Passo P1"
+    step 12 system "Retorna ao Passo P1." bs 1
+  }
+  alternative 2 "Complementar Resposta" {
+    step 1 ator "Em P3.2, o ator selecionou a opção 'Complementar Resposta'."
+    step 2 system "O sistema exibe os campos para complementar resposta, conforme regras [regra ou mensagem referenciada] , os campos similares ao da resposta [regra ou mensagem referenciada] e a opção de 'Gravar'."
+    step 3 ator "O ator preenche os dados necessários e seleciona a opção de gravar."
+    step 4 system "Grava os dados da complementação da resposta;"
+    step 5 ator "aguarda o armazenamento no histórico da ação judicial que houve uma complementação da resposta a um pedido de informações"
+    step 6 system "Armazena no histórico da ação judicial que houve uma complementação da resposta a um pedido de informações."
+    step 7 ator "aguarda a exibição de mensagem"
+    step 8 system "Exibe mensagem [regra ou mensagem referenciada] ."
+    step 9 ator "toma ciência e aguarda o retorno ao Passo P1"
+    step 10 system "Retorna ao Passo P1." bs 1
+  }
+  alternative 3 "Encerrar Solicitação" {
+    step 1 ator "Em P3.3, o ator selecionou a opção 'Encerrar'."
+    step 2 system "O sistema exibe mensagem [regra ou mensagem referenciada] ."
+    step 3 ator "O ator seleciona opção para confirmar."
+    step 4 system "O sistema encerra solicitação conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "toma ciência e aguarda o retorno ao Passo P1"
+    step 6 system "Retorna ao Passo P1." bs 1
+  }
+  exception 1 "Campos Obrigatórios não informados" {
+    step 1 system "Em A1.4 o sistema verifica que um campo obrigatório não foi informado"
+    step 2 ator "aguarda a exibição da mensagem do sistema"
+    step 3 system "O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo."
+    step 4 ator "toma ciência e aguarda o retorno aos passos A1"
+    step 5 system "Retorna aos passos A1.2"
+  }
+  exception 2 "Data Limite Inválida" {
+    step 1 system "verifica a condição de exceção: Data Limite Inválida"
+    step 2 ator "Em A1.4, o ator informou uma data inválida para o campo 'Data Limite'."
+    step 3 system "O sistema exibe a mensagem: [regra ou mensagem referenciada] ."
+    step 4 ator "toma ciência e aguarda o retorno ao passo A1"
+    step 5 system "Retorna ao passo A1.2."
+  }
+  postCondition "A lista de tarefas pendentes do SIGEPE está atualizada com as solicitações de informação cadastradas. Para cada solicitação de informação, existe um item de histórico da ação judicial."
+}

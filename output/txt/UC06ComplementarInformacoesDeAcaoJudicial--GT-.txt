@@ -1,0 +1,39 @@
+System:	SIGEPE Ações Judiciais
+Use Case:	Complementar Informações de Ação Judicial	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 3 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da mensagem do sistema		SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';		
+2	ator: aguarda a exibição de apenas para consulta os dados da ação judicial		SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial		SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .		
+4	ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação		SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.		
+5	ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.		SYSTEM Sistema armazena os dados e encaminha a ação judicial para trâmite nos órgãos.		
+Postcondition:	A ação judicial possui todos os campos necessários para o trâmite nos órgãos.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Consultar Histórico da Ação Judicial			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da mensagem do sistema		SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';		
+2	ator: aguarda a exibição de apenas para consulta os dados da ação judicial		SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial		SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .		
+4	ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação		SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.		
+5	ator: No passo P1.3, o ator selecionou opção para visualizar o histórico da ação judicial no SIGEPE.		SYSTEM Sistema exibe histórico conforme regra [regra ou mensagem referenciada] .		
+Postcondition:	A ação judicial possui todos os campos necessários para o trâmite nos órgãos.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Ainda existem informações a serem complementadas			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma decisão para a ação judicial. ; Existem informações necessárias para o encaminhamento da ação judicial para os órgãos envolvidos que ainda não foram informadas ou recebidas [trecho omitido: integração].
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: aguarda a exibição da mensagem do sistema		SYSTEM Exibe mensagem 'É necessário complementar os dados dar partes da ação judicial';		
+2	ator: aguarda a exibição de apenas para consulta os dados da ação judicial		SYSTEM Exibe apenas para consulta os dados da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada] e dados da força executória conforme regra [regra ou mensagem referenciada] .		
+3	ator: aguarda a exibição de campos para preenchimento dos dados de encaminhamento da ação judicial		SYSTEM Exibe campos para preenchimento dos dados de encaminhamento da ação judicial conforme regras Dados para encaminhamento [regra ou mensagem referenciada] .		
+4	ator: aguarda a disponibilização de opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação		SYSTEM Exibe opções para encaminhar, para alterar os dados da ação judicial, para consultar o histórico e para manter pedidos de informação.		
+5	ator: Ator complementa os campos (dados de encaminhamento) e seleciona opção para encaminhar.		SYSTEM Nos passos P2, ainda existem informações faltantes conforme regra [regra ou mensagem referenciada] .		
+6	ator: aguarda a exibição da mensagem do sistema		SYSTEM Sistema exibe mensagem 'Os dados das partes estão incompletos. Favor informar CPF e Matrícula de todos os beneficiados, além do réu da ação.'.		
+7	ator: toma ciência e aguarda o retorno ao passo P1		SYSTEM Retorna ao passo P1.		
+Postcondition:	Flow interrupted due to exception / error
+
