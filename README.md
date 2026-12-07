@@ -6,6 +6,21 @@ Welcome to the **Open Science** repository by [Carlos Diego Quirino Lima](https:
 
 Below is an overview of the key branches in this repository, each associated with specific research projects and academic conferences.
 
+### ISSTA 2027 Projects
+
+These branches contain work related to the **ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA) 2027**:
+
+- (Dataset) [**minitest**](https://github.com/diegoquirino/openscience/tree/minitest)
+- (Dataset) [**itrust-study**](https://github.com/diegoquirino/openscience/tree/itrust-study)
+- (Dataset) [**saff-study**](https://github.com/diegoquirino/openscience/tree/saff-study)
+- (Dataset) [**bzc-study**](https://github.com/diegoquirino/openscience/tree/bzc-study)
+- (Dataset) [**cnes-study**](https://github.com/diegoquirino/openscience/tree/cnes-study)
+- (Dataset) [**sisreg-study**](https://github.com/diegoquirino/openscience/tree/sisreg-study)
+- (Dataset) [**sigepe-acoes-judiciais-study**](https://github.com/diegoquirino/openscience/tree/sigepe-acoes-judiciais-study)
+- (Scripts) [**claret-generator**](https://github.com/diegoquirino/openscience/tree/claret-generator)
+- (Scripts) [**claret-version-control-system**](https://github.com/diegoquirino/openscience/tree/claret-version-control-system)
+- (Scripts) [**Veredito**](https://github.com/diegoquirino/openscience/tree/Veredito)
+
 ### COMPSAC 2025 Projects
 
 These branches contain work related to the **IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC) 2025**:
