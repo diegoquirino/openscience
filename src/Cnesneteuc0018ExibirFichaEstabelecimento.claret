@@ -1,21 +1,21 @@
 systemName "CNES"
 usecase "EUC_0018 – Exibir Ficha de Estabelecimento" {
-  version "4.0" type "Modification" user "author-01" date "18/12/2018"
+  version "6.0" type "Modification" user "author-01" date "27/06/2019"
   actor usuario "Usuário - Profissionais dos estabelecimentos de saúde."
   preCondition "Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo."
   basic {
-    step 1 usuario "acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento"
-    step 2 system "Sistema exibe a página da Ficha de Estabelecimento"
-    step 3 usuario "Usuário seleciona o módulo" af[1, 2, 3]
-    step 4 system "Sistema exibe a página do módulo selecionado"
+    step 1 usuario "O Usuário acessa a Consulta de Estabelecimento."
+    step 2 system "O Sistema exibe a página da Ficha de Estabelecimento"
+    step 3 usuario "O Usuário seleciona o módulo" af[1, 2, 3]
+    step 4 system "O Sistema exibe a página do módulo selecionado"
     step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso" af[4, 5]
-    step 6 system "Finaliza caso de uso."
+    step 6 system "Caso de Uso é finalizado"
   }
   alternative 1 "Filtro Competência" {
-    step 1 usuario "Usuário seleciona a competência desejada"
-    step 2 system "Sistema exibe a página de ficha de estabelecimento referente à competência desejada"
+    step 1 usuario "O Usuário seleciona a competência desejada"
+    step 2 system "O Sistema exibe a página de ficha de estabelecimento referente à competência desejada"
     step 3 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
-    step 4 system "Retorna passo 4 fluxo básico" bs 5
+    step 4 system "Retorna passo 1 fluxo básico" bs 1
   }
   alternative 2 "Imprimir Ficha Reduzida (Fluxo desabilitado)" {
     step 1 usuario "Usuário clica em Impressão no topo da ficha"
@@ -24,26 +24,28 @@ usecase "EUC_0018 – Exibir Ficha de Estabelecimento" {
     step 4 system "Finaliza caso de uso."
   }
   alternative 3 "Imprimir Modulo Selecionado" {
-    step 1 usuario "Usuário seleciona o ícone"
-    step 2 system "Sistema exibe tela de seleção dos módulos para a impressão"
-    step 3 usuario "Usuário seleciona uma ou mais opção"
+    step 1 usuario "O Usuário seleciona o ícone de impressora"
+    step 2 system "O Sistema exibe tela de seleção dos módulos para a impressão"
+    step 3 usuario "O Usuário seleciona uma ou mais opção"
     step 4 system "Sistema exibe relatório em *pdf dos módulos selecionados"
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
+    step 6 system "Caso de Uso é finalizado"
   }
   alternative 4 "Lista Profissionais Equipe" {
-    step 1 usuario "seleciona e aciona a opção Lista Profissionais Equipe"
-    step 2 system "Sistema identifica módulo ‘Equipes’ selecionado"
-    step 3 usuario "Usuário clica opção ‘+’ de um registro da lista de equipes"
-    step 4 system "Sistema exibe lista de profissionais existentes na equipe"
+    step 1 usuario "O Usuário seleciona módulo de ‘Equipes’"
+    step 2 system "O Sistema identifica módulo ‘Equipes’ selecionado"
+    step 3 usuario "O Usuário clica na opção ‘+’ de um registro da lista de equipes"
+    step 4 system "O Sistema exibe lista de profissionais existentes na equipe"
     step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 6 system "Finaliza caso de uso"
+    step 6 system "Caso de Uso é finalizado"
   }
   alternative 5 "Lista Profissionais Residência Terapêutica" {
-    step 1 usuario "seleciona e aciona a opção Lista Profissionais Residência Terapêutica"
-    step 2 system "Sistema identifica módulo ‘Residência Terapêutica’ selecionado"
-    step 3 usuario "Usuário clica opção ‘+’ de um registro da lista de residência terapêutica"
-    step 4 system "Sistema exibe lista de profissionais existentes na residência terapêutica"
+    step 1 usuario "O Usuário seleciona módulo de ‘Residência Terapêutica’"
+    step 2 system "O Sistema identifica módulo ‘Residência Terapêutica’ selecionado"
+    step 3 usuario "O Usuário clica na opção ‘+’ de um registro da lista de residência terapêutica"
+    step 4 system "O Sistema exibe lista de profissionais existentes na residência terapêutica"
     step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 6 system "Finaliza caso de uso"
+    step 6 system "Caso de Uso é finalizado"
   }
   postCondition "O Sistema fica disponível para exibição de novas fichas."
 }

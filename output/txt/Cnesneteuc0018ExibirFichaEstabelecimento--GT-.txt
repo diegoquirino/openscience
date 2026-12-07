@@ -1,31 +1,33 @@
 System:	CNES
-Use Case:	EUC_0018 – Exibir Ficha de Estabelecimento	Version:	5.0
+Use Case:	EUC_0018 – Exibir Ficha de Estabelecimento	Version:	6.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 6 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento		SYSTEM Sistema exibe a página da Ficha de Estabelecimento		
-2	usuario: Usuário seleciona o módulo		SYSTEM Sistema exibe a página do módulo selecionado		
-3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+1	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
+2	usuario: O Usuário seleciona o módulo		SYSTEM O Sistema exibe a página do módulo selecionado		
+3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
 Postcondition:	O Sistema fica disponível para exibição de novas fichas.
 
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Filtro Competência			Execution Date:	
 Precondition:	Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento		SYSTEM Sistema exibe a página da Ficha de Estabelecimento		
-2	usuario: Usuário seleciona a competência desejada		SYSTEM Sistema exibe a página de ficha de estabelecimento referente à competência desejada		
-3	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Retorna passo 4 fluxo básico		
-4	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
+1	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
+2	usuario: O Usuário seleciona a competência desejada		SYSTEM O Sistema exibe a página de ficha de estabelecimento referente à competência desejada		
+3	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM Retorna passo 1 fluxo básico		
+4	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
+5	usuario: O Usuário seleciona o módulo		SYSTEM O Sistema exibe a página do módulo selecionado		
+6	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
 Postcondition:	O Sistema fica disponível para exibição de novas fichas.
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Imprimir Ficha Reduzida (Fluxo desabilitado)			Execution Date:	
 Precondition:	Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento		SYSTEM Sistema exibe a página da Ficha de Estabelecimento		
+1	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
 2	usuario: Usuário clica em Impressão no topo da ficha		SYSTEM Sistema exibe a página da ficha com informações reduzidas		
 3	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso.		
 Postcondition:	O Sistema fica disponível para exibição de novas fichas.
@@ -34,30 +36,31 @@ Test Case ID:	TC4	Priority (low,medium,high):		Executed by:
 Description:	Alternative Flow 3: Imprimir Modulo Selecionado			Execution Date:	
 Precondition:	Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento		SYSTEM Sistema exibe a página da Ficha de Estabelecimento		
-2	usuario: Usuário seleciona o ícone		SYSTEM Sistema exibe tela de seleção dos módulos para a impressão		
-3	usuario: Usuário seleciona uma ou mais opção		SYSTEM Sistema exibe relatório em *pdf dos módulos selecionados		
+1	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
+2	usuario: O Usuário seleciona o ícone de impressora		SYSTEM O Sistema exibe tela de seleção dos módulos para a impressão		
+3	usuario: O Usuário seleciona uma ou mais opção		SYSTEM Sistema exibe relatório em *pdf dos módulos selecionados		
+4	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
 Postcondition:	O Sistema fica disponível para exibição de novas fichas.
 
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 4: Lista Profissionais Equipe			Execution Date:	
 Precondition:	Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento		SYSTEM Sistema exibe a página da Ficha de Estabelecimento		
-2	usuario: Usuário seleciona o módulo		SYSTEM Sistema exibe a página do módulo selecionado		
-3	usuario: seleciona e aciona a opção Lista Profissionais Equipe		SYSTEM Sistema identifica módulo ‘Equipes’ selecionado		
-4	usuario: Usuário clica opção ‘+’ de um registro da lista de equipes		SYSTEM Sistema exibe lista de profissionais existentes na equipe		
-5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+1	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
+2	usuario: O Usuário seleciona o módulo		SYSTEM O Sistema exibe a página do módulo selecionado		
+3	usuario: O Usuário seleciona módulo de ‘Equipes’		SYSTEM O Sistema identifica módulo ‘Equipes’ selecionado		
+4	usuario: O Usuário clica na opção ‘+’ de um registro da lista de equipes		SYSTEM O Sistema exibe lista de profissionais existentes na equipe		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
 Postcondition:	O Sistema fica disponível para exibição de novas fichas.
 
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 5: Lista Profissionais Residência Terapêutica			Execution Date:	
 Precondition:	Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: acessa a funcionalidade e solicita que o sistema exibe a página da Ficha de Estabelecimento		SYSTEM Sistema exibe a página da Ficha de Estabelecimento		
-2	usuario: Usuário seleciona o módulo		SYSTEM Sistema exibe a página do módulo selecionado		
-3	usuario: seleciona e aciona a opção Lista Profissionais Residência Terapêutica		SYSTEM Sistema identifica módulo ‘Residência Terapêutica’ selecionado		
-4	usuario: Usuário clica opção ‘+’ de um registro da lista de residência terapêutica		SYSTEM Sistema exibe lista de profissionais existentes na residência terapêutica		
-5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Finaliza caso de uso		
+1	usuario: O Usuário acessa a Consulta de Estabelecimento.		SYSTEM O Sistema exibe a página da Ficha de Estabelecimento		
+2	usuario: O Usuário seleciona o módulo		SYSTEM O Sistema exibe a página do módulo selecionado		
+3	usuario: O Usuário seleciona módulo de ‘Residência Terapêutica’		SYSTEM O Sistema identifica módulo ‘Residência Terapêutica’ selecionado		
+4	usuario: O Usuário clica na opção ‘+’ de um registro da lista de residência terapêutica		SYSTEM O Sistema exibe lista de profissionais existentes na residência terapêutica		
+5	usuario: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM Caso de Uso é finalizado		
 Postcondition:	O Sistema fica disponível para exibição de novas fichas.
 
