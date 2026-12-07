@@ -81,7 +81,11 @@ graph TD
 
 6. **Versioned Subdirectory Output Structure**:
    - Translated `.claret` files are saved into version-specific subdirectories under `claret_src/` (e.g. `claret_src/v1/`, `claret_src/v2/`), ensuring isolation across releases.
+   - When input files reside in a flat directory with Windows-style revision suffixes (`(nenhum)`, `(1)`, `(2)`, ...), versions are aligned automatically as `(nenhum)` &rarr; `v1/`, `(1)` &rarr; `v2/`, `(2)` &rarr; `v3/`, etc., and identical `.md` content hashes reuse the previously generated `.claret` output.
    - Files are named in PascalCase with technical acronym preservation (e.g. `UC1UserFunctionality.claret`, `UC2AuthenticateUsers.claret`).
+
+7. **Automatic In-Place Document Pre-Conversion (`doc_to_markdown.py`)**:
+   - Non-Markdown documents (`.docx`, `.odt`, `.pdf`, `.html`, `.htm`, `.rtf`) discovered in `--dirs` are automatically converted to Markdown **in the exact same folder, with the exact same filename stem and `.md` extension** before `ucs_to_claret.py` runs (unless `--no-convert` is passed).
 
 ---
 
@@ -126,10 +130,12 @@ python claret-version-control-system/.claude/skills/ucs-to-claret/scripts/ucs_to
 
 ### Parameters
 
-- `--dirs`: (Required) One or more directory paths or file paths containing natural language UCS files.
+- `--dirs`: (Required) One or more directory paths or file paths containing natural language UCS files (`.md`, `.txt`, `.docx`, `.odt`, `.pdf`, `.html`, `.rtf`).
 - `--output-dir`: (Optional) Output directory. Defaults to `claret_src`. Files are saved into versioned subdirectories (e.g. `claret_src/v1/`).
-- `--system-name`: (Optional) System identifier for `systemName` clause. Defaults to `iTrust2`.
-- `--version`: (Optional) Version string for use case metadata (defaults to `1.0`, or auto-inferred from version directory).
+- `--system-name`: (Optional) System identifier for `systemName` clause (auto-detected if omitted).
+- `--version`: (Optional) Version string for use case metadata (defaults to `1.0`, or auto-inferred from version directory / revision suffix).
+- `--no-convert`: (Optional) Skip automatic in-place pre-conversion of `.docx`/`.odt`/`.pdf`/`.html`/`.rtf` documents to `.md`.
+- `--overwrite-md`: (Optional) Overwrite existing `.md` files during document pre-conversion.
 - `--no-validate`: (Optional) Skip compilation verification via `claret-generator.jar`.
 - `--clean`: (Optional) Clean target `output-dir` before generation.
 

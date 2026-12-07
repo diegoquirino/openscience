@@ -46,7 +46,9 @@ KNOWN_ACRONYMS = {
     "CRUD", "LLT", "DSL", "API", "XML", "JSON", "CSV", "HTML", "HTTP", "HTTPS",
     "SQL", "DB", "UI", "UX", "ID", "UUID", "SAFF", "PJE", "MBT", "TGF", "ALTS",
     "XLSX", "DOCX", "ODT", "TXT", "PDF", "REST", "SOAP", "URL", "URI", "DTO",
-    "DAO", "GT", "GTP", "ART", "TC", "UC", "SPLAB", "UFCG", "CLARET"
+    "DAO", "GT", "GTP", "ART", "TC", "UC", "SPLAB", "UFCG", "CLARET",
+    "CNES", "SCNES", "DATASUS", "SUS", "CNS", "CPF", "CNPJ", "UF", "CBO",
+    "CHS", "WBS", "PRD", "ADM", "SPL", "EUC", "MDS", "CTIS"
 }
 
 # ------------------------------------------------------------------------------
@@ -403,12 +405,18 @@ class GitHubManager:
         return self._session
 
     def run_git(self, args: List[str], cwd: Optional[Path] = None) -> Tuple[int, str, str]:
-        """Run a git command in the specified working directory."""
+        """Run a git command in the specified working directory, retrying with OpenSSL on Windows Schannel root errors."""
         cmd = ["git"] + args
         logger.debug(f"Git command: {' '.join(cmd)} (cwd={cwd})")
         res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
         stdout = res.stdout.strip() if res.stdout else ""
         stderr = res.stderr.strip() if res.stderr else ""
+        if res.returncode != 0 and ("SEC_E_UNTRUSTED_ROOT" in stderr or "schannel" in stderr.lower()):
+            logger.warning("Git schannel TLS error detected; retrying with OpenSSL backend.")
+            retry_cmd = ["git", "-c", "http.sslBackend=openssl"] + args
+            res = subprocess.run(retry_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
+            stdout = res.stdout.strip() if res.stdout else ""
+            stderr = res.stderr.strip() if res.stderr else ""
         return res.returncode, stdout, stderr
 
     def add_commit_push(self, repo_dir: Path, branch: str, commit_message: str) -> bool:

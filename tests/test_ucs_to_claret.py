@@ -6,6 +6,7 @@ Unit tests for the ucs-to-claret translation skill and CLARET generator.
 """
 
 import sys
+import zipfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +20,7 @@ for p in [str(SKILL_SCRIPTS), str(SHARED_SCRIPTS), str(PROJECT_ROOT)]:
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from doc_to_markdown import convert_document_to_markdown
 from ucs_to_claret import (
     UCSParser,
     ClaretModelGenerator,
@@ -143,6 +145,126 @@ class TestUCSToClaret(unittest.TestCase):
             # Check inferred versions
             self.assertIn('version "1.0"', v1_out.read_text(encoding="utf-8"))
             self.assertIn('version "2.0"', v2_out.read_text(encoding="utf-8"))
+
+    def test_docx_inplace_conversion_and_portuguese_table_translation(self):
+        doc_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:t>EUC_0099 – Consultar Cadastro</w:t></w:r></w:p>
+    <w:p><w:r><w:t>ATORES</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Usuário</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Profissional de saúde.</w:t></w:r></w:p>
+    <w:p><w:r><w:t>PRÉ-CONDIÇÕES</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Usuário autenticado.</w:t></w:r></w:p>
+    <w:p><w:r><w:t>FLUXOS DE EVENTOS</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Fluxo Básico</w:t></w:r></w:p>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Consultar Cadastro</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>ID</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Passo</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Fluxos</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O Sistema exibe a tela de consulta</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>FA01</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:r><w:t>O Usuário informa o CPF</w:t></w:r></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O Sistema valida o CPF</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>FE01</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p><w:r><w:t>Fluxos Alternativos</w:t></w:r></w:p>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Filtrar por Nome</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>ID</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Passo</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Fluxos</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O Usuário informa o nome</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>Retorna ao passo 2 do Fluxo Básico</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p><w:r><w:t>Fluxo de Exceção</w:t></w:r></w:p>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>CPF Inválido</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>ID</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Passo</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Fluxos</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O Sistema exibe mensagem de erro</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p><w:r><w:t>PÓS-CONDIÇÕES</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Cadastro exibido.</w:t></w:r></w:p>
+    <w:p><w:r><w:t>PONTOS DE INCLUSÃO</w:t></w:r></w:p>
+    <w:p><w:r><w:t>PI1 CNES_NET_EUC_0001_Login</w:t></w:r></w:p>
+    <w:p><w:r><w:t>No passo 1 do FB01.</w:t></w:r></w:p>
+  </w:body>
+</w:document>"""
+        # Fix the cell missing <w:p> wrapper in second row just to keep valid Word XML
+        doc_xml = doc_xml.replace(
+            "<w:tc><w:r><w:t>O Usuário informa o CPF</w:t></w:r></w:tc>",
+            "<w:tc><w:p><w:r><w:t>O Usuário informa o CPF</w:t></w:r></w:p></w:tc>",
+        )
+
+        with tempfile.TemporaryDirectory() as base_dir, tempfile.TemporaryDirectory() as out_dir:
+            base = Path(base_dir)
+            for fname in [
+                "CNES_NET_EUC_0099_Consultar_Cadastro.docx",
+                "CNES_NET_EUC_0099_Consultar_Cadastro (1).docx",
+                "CNES_NET_EUC_0099_Consultar_Cadastro (2).docx",
+            ]:
+                with zipfile.ZipFile(base / fname, "w") as zf:
+                    zf.writestr("word/document.xml", doc_xml)
+
+            translator = UCSToClaretTranslator(
+                dirs=[base],
+                output_dir=Path(out_dir),
+                system_name="CNES",
+            )
+            results = translator.translate_all(validate=False)
+
+            # In-place .md files with exact same stems
+            for stem in [
+                "CNES_NET_EUC_0099_Consultar_Cadastro",
+                "CNES_NET_EUC_0099_Consultar_Cadastro (1)",
+                "CNES_NET_EUC_0099_Consultar_Cadastro (2)",
+            ]:
+                self.assertTrue((base / f"{stem}.md").exists(), f"Missing {stem}.md")
+
+            self.assertEqual(len(results), 3)
+            for vdir, ver in [("v1", "1.0"), ("v2", "2.0"), ("v3", "3.0")]:
+                cpath = Path(out_dir) / vdir / "CNESNETEUC0099ConsultarCadastro.claret"
+                self.assertTrue(cpath.exists(), f"Missing {cpath}")
+                txt = cpath.read_text(encoding="utf-8")
+                self.assertIn(f'version "{ver}"', txt)
+                self.assertIn('requirements "PI1 CNES_NET_EUC_0001_Login - No passo 1 do FB01."', txt)
+                self.assertIn('O Sistema exibe a tela de consulta', txt)
+                self.assertIn('O Usuário informa o CPF', txt)
+                self.assertIn('O Sistema valida o CPF', txt)
+                self.assertIn('af[1]', txt)
+                self.assertIn('ef[1]', txt)
+                self.assertIn('bs ', txt)
 
 if __name__ == "__main__":
     unittest.main()

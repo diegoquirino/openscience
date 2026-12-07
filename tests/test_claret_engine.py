@@ -307,5 +307,57 @@ class TestClaretDualSyntax(unittest.TestCase):
         self.assertEqual(a["model_element"], "BASIC_FLOW_STEP")
 
 
+class TestGitHubAndPublisherFixes(unittest.TestCase):
+
+    def test_run_git_retries_with_openssl_on_schannel_error(self):
+        from unittest.mock import patch, MagicMock
+        gh = ce.GitHubManager(repo="diegoquirino/openscience")
+        fail_res = MagicMock(returncode=128, stdout="", stderr="fatal: schannel: SEC_E_UNTRUSTED_ROOT (0x80090325)")
+        ok_res = MagicMock(returncode=0, stdout="Everything up-to-date", stderr="")
+        with patch("claret_engine.subprocess.run", side_effect=[fail_res, ok_res]) as mock_run:
+            code, out, err = gh.run_git(["push", "origin", "main"])
+            self.assertEqual(code, 0)
+            self.assertEqual(out, "Everything up-to-date")
+            self.assertEqual(mock_run.call_count, 2)
+            self.assertEqual(mock_run.call_args_list[1][0][0][:3], ["git", "-c", "http.sslBackend=openssl"])
+
+    def test_publish_versions_merges_into_src_without_root_duplicates(self):
+        from unittest.mock import patch
+        pub_scripts = PROJECT_ROOT / ".claude" / "skills" / "version-publisher" / "scripts"
+        if str(pub_scripts) not in sys.path:
+            sys.path.insert(0, str(pub_scripts))
+        import publish_versions
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            v1 = tmp_path / "v1"
+            v2 = tmp_path / "v2"
+            v1.mkdir()
+            v2.mkdir()
+            (v1 / "uc_one.claret").write_text('systemName "S"\nusecase "UC1" {}\n', encoding="utf-8")
+            (v1 / "uc_two.claret").write_text('systemName "S"\nusecase "UC2 v1" {}\n', encoding="utf-8")
+            (v2 / "uc_two.claret").write_text('systemName "S"\nusecase "UC2 v2" {}\n', encoding="utf-8")
+
+            integrator = tmp_path / "test-branch"
+            integrator.mkdir()
+            # Simulate a stray .claret at root that should be cleaned
+            (integrator / "StrayOld.claret").write_text("stray", encoding="utf-8")
+
+            with patch.object(publish_versions, "PROJECT_ROOT", tmp_path / "vcs"), \
+                 patch.object(publish_versions, "run_claret_generator", return_value=(True, "ok")):
+                (tmp_path / "vcs").mkdir()
+                publish_versions.process_and_publish_versions(
+                    version_dirs=[str(v1), str(v2)],
+                    branch_name="test-branch",
+                    repo="diegoquirino/openscience",
+                    dry_run=True,
+                )
+
+            self.assertEqual(list(integrator.glob("*.claret")), [], "No .claret files allowed at integrator root")
+            src_files = sorted(p.name for p in (integrator / "src").glob("*.claret"))
+            self.assertEqual(src_files, ["UCOne.claret", "UCTwo.claret"])
+            self.assertIn("UC2 v2", (integrator / "src" / "UCTwo.claret").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
