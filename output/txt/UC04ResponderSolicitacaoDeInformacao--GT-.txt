@@ -1,91 +1,76 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	Responder Solicitação de Informação	Version:	2.0
-Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 7 test case(s)	Creation Date:	06/12/2026
+Use Case:	Responder Solicitação de Informação	Version:	3.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 6 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
 2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
-5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM Valida os campos conforme regra [regra ou mensagem referenciada] .		
-6	ator: aguarda a gravação das informações da resposta		SYSTEM Grava as informações da resposta.		
-7	ator: aguarda a eliminação da Solicitação da lista de tarefas pendentes do SIGEPE		SYSTEM Elimina a Solicitação da lista de tarefas pendentes do SIGEPE.		
-8	ator: aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações		SYSTEM Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações.		
-9	ator: aguarda a criação de uma tarefa pendente para dar ciência da resposta ao ator solicitante		SYSTEM Cria uma tarefa pendente para dar ciência da resposta ao ator solicitante.		
-10	ator: aguarda a exibição de mensagem		SYSTEM Exibe mensagem [regra ou mensagem referenciada] .		
+3	ator: O ator seleciona a opção para assumir a tarefa.		SYSTEM O sistema exibe as opções do fluxo do processo, conforme regra(s): - [regra ou mensagem referenciada]		
+4	ator: O ator seleciona a atividade 'Responder' e preenche o campo de resposta e aciona a opção de concluir.		SYSTEM Valida os campos.		
+5	ator: aguarda a gravação das informações da resposta		SYSTEM Grava as informações da resposta.		
+6	ator: aguarda o processamento de [trecho omitido: integração]		SYSTEM [trecho omitido: integração]		
+7	ator: aguarda o armazenamento no histórico da ação judicial que houve uma resposta a um pedido de informações		SYSTEM Armazena no histórico da ação judicial que houve uma resposta a um pedido de informações.		
+8	ator: aguarda a exibição de mensagem		SYSTEM Exibe mensagem [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Encaminhar Solicitação			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
 2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: Em P1.2, o ator selecionou a opção 'Encaminhar'.		SYSTEM O sistema habilita o campo 'Unidade Requisitada' para que seja escolhido outra unidade.		
+3	ator: O ator seleciona a opção para assumir a tarefa.		SYSTEM O sistema exibe as opções do fluxo do processo, conforme regra(s): - [regra ou mensagem referenciada]		
+4	ator: Em P4, o ator selecionou a atividade 'Encaminhar'.		SYSTEM O sistema habilita o campo 'Unidade Requisitada' para que seja escolhido outra unidade.		
 5	ator: O ator altera a unidade responsável por responder ao questionamento (redireciona) e confirma.		SYSTEM Grava os dados, atualizando a unidade requisitada.		
-6	ator: aguarda a gravação do registro de histórico do redirecionamento da solicitação		SYSTEM Grava o registro de histórico do redirecionamento da solicitação.		
-7	ator: aguarda a exibição da mensagem		SYSTEM Exibe a mensagem [regra ou mensagem referenciada] .		
+6	ator: aguarda o processamento de [trecho omitido: integração]		SYSTEM [trecho omitido: integração]		
+7	ator: aguarda a gravação do registro de histórico do redirecionamento da solicitação		SYSTEM Grava o registro de histórico do redirecionamento da solicitação.		
+8	ator: aguarda a exibição da mensagem		SYSTEM Exibe a mensagem [regra ou mensagem referenciada] .		
 Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 2: Detalhar ação judicial			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
 2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: No passo A1.1 o ator selecionou opção para ver os demais dados da ação judicial.		SYSTEM Sistema exibe campos da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada]		
+3	ator: No passo A1.1 o ator selecionou opção para ver os demais dados da ação judicial.		SYSTEM Sistema exibe campos da ação judicial conforme regras [regra ou mensagem referenciada] , [regra ou mensagem referenciada] e [regra ou mensagem referenciada]		
 Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
 
 Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
-Description:	Alternative Flow 3: Liberar tarefa			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+Description:	Exception Flow 1: Campos Obrigatórios não informados			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
 2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: No passo P2, o ator já assumiu a tarefa, ele seleciona a opção para liberar a tarefa.		SYSTEM O sistema confirma a ação do ator e libera a tarefa, removendo a marcação do responsável.		
-Postcondition:	A lista de tarefas pendentes do SIGEPE foi atualizada, retirando a solicitação respondida ou redirecionada. Para cada resposta ou encaminhamento de solicitação de informação, existe um item de histórico da ação judicial.
+3	ator: O ator seleciona a opção para assumir a tarefa.		SYSTEM O sistema exibe as opções do fluxo do processo, conforme regra(s): - [regra ou mensagem referenciada]		
+4	ator: O ator seleciona a atividade 'Responder' e preenche o campo de resposta e aciona a opção de concluir.		SYSTEM Em P5.1, o sistema verifica que um campo obrigatório não foi informado		
+5	ator: aguarda a exibição da mensagem do sistema		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo .		
+6	ator: toma ciência e aguarda o retorno ao passo P3		SYSTEM Retorna ao passo P3.		
+Postcondition:	Flow interrupted due to exception / error
 
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
-Description:	Exception Flow 1: Campos Obrigatórios não informados			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+Description:	Exception Flow 2: Solicitação de informações já foi respondida ou encerrada			Execution Date:	
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
 2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
-5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM Em P5.1, o sistema verifica que um campo obrigatório não foi informado		
-6	ator: aguarda a exibição da mensagem do sistema		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada] para cada campo .		
-7	ator: toma ciência e aguarda o retorno ao passo P3		SYSTEM Retorna ao passo P3.		
+3	ator: O ator seleciona a opção para assumir a tarefa.		SYSTEM O sistema exibe as opções do fluxo do processo, conforme regra(s): - [regra ou mensagem referenciada]		
+4	ator: O ator seleciona a atividade 'Responder' e preenche o campo de resposta e aciona a opção de concluir.		SYSTEM Em P5.1. a solicitação de informações já foi respondida ou encontra-se encerrada.		
+5	ator: aguarda a exibição da mensagem		SYSTEM Sistema exibe a mensagem [regra ou mensagem referenciada] .		
+6	ator: toma ciência e aguarda o retorno ao passo P3		SYSTEM Retorna ao passo P3.		
 Postcondition:	Flow interrupted due to exception / error
 
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
-Description:	Exception Flow 2: Solicitação de informações já foi respondida ou encerrada			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
-#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
-2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
-5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM Em P5.1. a solicitação de informações já foi respondida ou encontra-se encerrada.		
-6	ator: aguarda a exibição da mensagem		SYSTEM Sistema exibe a mensagem [regra ou mensagem referenciada] .		
-7	ator: toma ciência e aguarda o retorno ao passo P3		SYSTEM Retorna ao passo P3.		
-Postcondition:	Flow interrupted due to exception / error
-
-Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 3: Ator não é responsável pela tarefa			Execution Date:	
-Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada. ; O ator selecionou a tarefa pendente para responder solicitação de informação e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] .
+Precondition:	[trecho omitido: controle de acesso] ; Existe uma solicitação a ser respondida pelo ator, com base no tipo da unidade requisitada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de cabeçalho com dados básicos da ação judicial		SYSTEM Exibe cabeçalho com dados básicos da ação judicial conforme regra [regra ou mensagem referenciada] e opção para ver todos os dados da ação judicial.		
 2	ator: aguarda a exibição dos dados da solicitação		SYSTEM Exibe os dados da solicitação, conforme regra [regra ou mensagem referenciada] .		
-3	ator: aguarda a disponibilização de opção para 'Responder' e 'Encaminhar'		SYSTEM Exibe a opção para 'Responder' e 'Encaminhar', conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-4	ator: Ator seleciona opção para responder a solicitação.		SYSTEM O sistema habilita os campos de resposta conforme regra [regra ou mensagem referenciada] e opção 'Gravar'.		
-5	ator: O ator preenche os campos de resposta e seleciona a opção de gravar.		SYSTEM No passo P5, o ator não é o responsável pela tarefa pendente no momento da conclusão.		
-6	ator: aguarda a exibição da mensagem		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada]		
+3	ator: O ator seleciona a opção para assumir a tarefa.		SYSTEM O sistema exibe as opções do fluxo do processo, conforme regra(s): - [regra ou mensagem referenciada]		
+4	ator: O ator seleciona a atividade 'Responder' e preenche o campo de resposta e aciona a opção de concluir.		SYSTEM No passo P5, o ator não é o responsável pela tarefa pendente no momento da conclusão.		
+5	ator: aguarda a exibição da mensagem		SYSTEM O sistema exibe a mensagem [regra ou mensagem referenciada]		
 Postcondition:	Flow interrupted due to exception / error
 

@@ -1,6 +1,6 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Manter Solicitação de Informação" {
-  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
+  version "3.0" type "Modification" user "Serpro" date "30/11/2026"
   actor ator "Ator"
   preCondition "[trecho omitido: controle de acesso]"
   basic {
@@ -15,21 +15,25 @@ usecase "Manter Solicitação de Informação" {
     step 9 ator "aguarda o fornecimento de opção para encerrar solicitação" af[3]
     step 10 system "Fornece opção para encerrar solicitação, de acordo com a regra [regra ou mensagem referenciada] e a opção para Complementar Resposta, conforme a regra [regra ou mensagem referenciada]"
     step 11 ator "aguarda o fornecimento de opção para dar ciência da resposta" af[4]
-    step 12 system "Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] ." ef[1, 2]
+    step 12 system "Fornece opção para dar ciência da resposta, de acordo com a regra [regra ou mensagem referenciada] ."
+    step 13 ator "aguarda a execução do caso de uso Manter Arquivos de Ação Judicial para consultar arquivos da solicitação"
+    step 14 system "Sistema invoca caso de uso Manter Arquivos de Ação Judicial para consultar arquivos da solicitação" ef[1, 2]
   }
   alternative 1 "Incluir Solicitação" {
     step 1 ator "Em P2, o ator selecionou a opção 'Incluir'."
     step 2 system "O sistema exibe os campos para criação de uma nova solicitação, conforme regra [regra ou mensagem referenciada] e a opção de 'Gravar'."
-    step 3 ator "O ator preenche os dados necessários e seleciona a opção de gravar."
-    step 4 system "Grava os dados da solicitação;"
-    step 5 ator "aguarda a criação da tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada"
-    step 6 system "Cria a tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada;"
-    step 7 ator "aguarda a gravação do registro de histórico da criação da solicitação"
-    step 8 system "Grava o registro de histórico da criação da solicitação."
-    step 9 ator "aguarda a exibição da mensagem"
-    step 10 system "Exibe a mensagem [regra ou mensagem referenciada] ."
-    step 11 ator "toma ciência e aguarda o retorno ao Passo P1"
-    step 12 system "Retorna ao Passo P1." bs 1
+    step 3 ator "aguarda a execução do caso de uso Manter Arquivos de Ação Judicial consultar ou incluir arquivos na solicitação"
+    step 4 system "Sistema invoca caso de uso Manter Arquivos de Ação Judicial consultar ou incluir arquivos na solicitação"
+    step 5 ator "O ator preenche os dados necessários e seleciona a opção de gravar."
+    step 6 system "Grava os dados da solicitação;"
+    step 7 ator "aguarda a criação da tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada"
+    step 8 system "Cria a tarefa na lista de tarefas pendentes no SIGEPE, conforme a Unidade Requisitada;"
+    step 9 ator "aguarda a gravação do registro de histórico da criação da solicitação"
+    step 10 system "Grava o registro de histórico da criação da solicitação."
+    step 11 ator "aguarda a exibição da mensagem"
+    step 12 system "Exibe a mensagem [regra ou mensagem referenciada] ."
+    step 13 ator "toma ciência e aguarda o retorno ao Passo P1"
+    step 14 system "Retorna ao Passo P1." bs 1
   }
   alternative 2 "Complementar Resposta" {
     step 1 ator "Em P3.2, o ator selecionou a opção 'Complementar Resposta'."

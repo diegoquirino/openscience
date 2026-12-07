@@ -1,5 +1,5 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	Consultar Histórico da Ação Judicial	Version:	2.0
+Use Case:	Consultar Histórico da Ação Judicial	Version:	3.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 1 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
@@ -7,9 +7,9 @@ Description:	Basic Flow (Happy Path)			Execution Date:
 Precondition:	[trecho omitido: controle de acesso] ; Ação para consulta devidamente selecionada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: solicita acesso à funcionalidade [trecho omitido: controle de acesso]		SYSTEM [trecho omitido: controle de acesso]		
-2	ator: aguarda a recuperação de registros de histórico da ação		SYSTEM Sistema recupera registros de histórico da ação		
+2	ator: aguarda a recuperação de registros de histórico do órgão e upag do ator na ação judicial previamente selecionada		SYSTEM Sistema recupera registros de histórico do órgão e upag do ator na ação judicial previamente selecionada		
 3	ator: aguarda a exibição de [Listagem de Histórico] ordenado decrescente por dada de ocorrência		SYSTEM Sistema exibe [Listagem de Histórico] ordenado decrescente por dada de ocorrência		
-4	ator: Ator seleciona a opção para detalhar um item de histórico		SYSTEM Sistema exibe os detalhes do histórico		
+4	ator: Ator seleciona a opção para detalhar um item de histórico		SYSTEM Sistema exibe os detalhes do histórico [Detalhamento de Registro de Histórico]		
 5	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 6	ator: aguarda a recuperação de Órgão e		SYSTEM Sistema recupera Órgão e		
 7	ator: aguarda a exibição da listagem de histórico da ação judicial		SYSTEM Sistema exibe a listagem de histórico da ação judicial conforme regra(s): [regra ou mensagem referenciada]		

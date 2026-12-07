@@ -1,6 +1,6 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "CDU-Exibir Resumo da Ação Judicial" {
-  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
+  version "3.0" type "Modification" user "Serpro" date "30/11/2026"
   requirements "Gatilho 1: Este caso de uso é incluído pelo caso de uso Autorizar Ação Judicial, então:"
   requirements "Gatilho 2: Este caso de uso é incluído pelo caso de uso Avaliar Movimentaçao, então:"
   requirements "Gatilho 3: Este caso de uso é incluído pelo caso de uso Confirmar Ação Judicial, então:"
@@ -15,7 +15,7 @@ usecase "CDU-Exibir Resumo da Ação Judicial" {
   basic {
     step 1 ator "solicita a consulta de dados básicos da Ação Judicial selecionada"
     step 2 system "Sistema recupera dados básicos da Ação Judicial selecionada"
-    step 3 ator "aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]"
+    step 3 ator "aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]" af[3]
     step 4 system "Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]"
     step 5 ator "aguarda a recuperação de totalização das Partes da Ação Judicial selecionada" af[1, 2]
     step 6 system "Sistema recupera totalização das Partes da Ação Judicial selecionada"
@@ -38,8 +38,14 @@ usecase "CDU-Exibir Resumo da Ação Judicial" {
     step 13 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
     step 14 system "Retorna ao fluxo de origem" bs 7
   }
-  alternative 2 "Nova decisão cadastrada" {
-    step 1 ator "prossegue quando Existe uma Decisão Nova e posterior à decisão que motivou a complementação das informações"
+  alternative 2 "Consultar ação judicial" {
+    step 1 ator "Ator pressiona [Verificar detalhes e arquivos da Ação] ou similar"
+    step 2 system "Sistema invoca caso de uso Consultar Ação Judicial para detalhar Ação Judicial"
+    step 3 ator "Ator pressiona [Voltar] ou similar"
+    step 4 system "Caso de Uso retorna ao Fluxo Originário" bs 7
+  }
+  alternative 3 "Nova decisão cadastrada" {
+    step 1 ator "prossegue quando Existe uma Decisão Nova e posterior à decisão que motivou o trâmite atual"
     step 2 system "Sistema exibe mensagem: - [regra ou mensagem referenciada]"
     step 3 ator "conclui a etapa e aguarda o retorno ao fluxo de origem"
     step 4 system "Caso de Uso retorna ao Fluxo Originário" bs 7

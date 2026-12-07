@@ -1,10 +1,10 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Cancelar Confirmação de Ação Judicial" {
-  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
+  version "3.0" type "Modification" user "Serpro" date "30/11/2026"
   requirements "Gatilho 1: Este caso de uso é invocado pelo caso de uso CDU-Avaliar Pedido de Cancelamento da Confirmação, então:"
   requirements "Gatilho 1: Este caso de uso é invocado pelo caso de uso CDU-Cancelar Automaticamente Confirmação de Ações com Objetos com Parcela Variável Mensal, então:"
   actor ator "Ator"
-  preCondition "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida"
+  preCondition "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa e destino do trâmite devidamente preenchidos"
   basic {
     step 1 ator "aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados" af[4, 5]
     step 2 system "Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]" ef[1, 2, 3]
@@ -16,10 +16,8 @@ usecase "Cancelar Confirmação de Ação Judicial" {
     step 8 system "Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]"
     step 9 ator "aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)"
     step 10 system "Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação"
-    step 11 ator "aguarda a exibição de mensagem"
-    step 12 system "Sistema exibe mensagem: - [regra ou mensagem referenciada]"
-    step 13 ator "conclui a visualização e encerra a execução do caso de uso"
-    step 14 system "Fim do caso de uso"
+    step 11 ator "conclui a visualização e encerra a execução do caso de uso"
+    step 12 system "Fim do caso de uso"
   }
   alternative 1 "Devolver ao Confirmador Financeiro" {
     step 1 ator "selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui caráter Financeiro; e - Trâmite não possui Caráter Misto"

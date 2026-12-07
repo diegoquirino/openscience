@@ -1,6 +1,6 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	2.0
-Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 3 test case(s)	Creation Date:	06/12/2026
+Use Case:	CDU-Exibir Resumo da Ação Judicial	Version:	3.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 4 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
@@ -29,13 +29,23 @@ Precondition:	Não possui
 Postcondition:	Não possui
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
-Description:	Alternative Flow 2: Nova decisão cadastrada			Execution Date:	
+Description:	Alternative Flow 2: Consultar ação judicial			Execution Date:	
 Precondition:	Não possui
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
 2	ator: aguarda a exibição da tela [Tela de Cabeçalho da Ação Judicial]		SYSTEM Sistema exibe tela [Tela de Cabeçalho da Ação Judicial]		
-3	ator: prossegue quando Existe uma Decisão Nova e posterior à decisão que motivou a complementação das informações		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-4	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Caso de Uso retorna ao Fluxo Originário		
+3	ator: Ator pressiona [Verificar detalhes e arquivos da Ação] ou similar		SYSTEM Sistema invoca caso de uso Consultar Ação Judicial para detalhar Ação Judicial		
+4	ator: Ator pressiona [Voltar] ou similar		SYSTEM Caso de Uso retorna ao Fluxo Originário		
 5	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+Postcondition:	Não possui
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Nova decisão cadastrada			Execution Date:	
+Precondition:	Não possui
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: solicita a consulta de dados básicos da Ação Judicial selecionada		SYSTEM Sistema recupera dados básicos da Ação Judicial selecionada		
+2	ator: prossegue quando Existe uma Decisão Nova e posterior à decisão que motivou o trâmite atual		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+3	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Caso de Uso retorna ao Fluxo Originário		
+4	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Não possui
 

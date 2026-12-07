@@ -1,6 +1,6 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Manter Objeto" {
-  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
+  version "3.0" type "Modification" user "Serpro" date "30/11/2026"
   actor ator "Ator"
   preCondition "Nenhuma precondição identificada."
   basic {
@@ -12,32 +12,28 @@ usecase "Manter Objeto" {
     step 6 system "Sistema exibe informações do objeto selecionado conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]" ef[1, 3, 4, 5]
   }
   alternative 1 "Alterar objeto" {
-    step 1 ator "No passo P5, o ator selecionou a opção para alterar o objeto."
-    step 2 system "Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas."
-    step 3 ator "aguarda a disponibilização de opção para gravar alterações"
-    step 4 system "Exibe opção para gravar alterações."
-    step 5 ator "Ator altera os campos e seleciona opção para gravar."
-    step 6 system "Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]"
-    step 7 ator "confirma a ação e aguarda a validação de campos"
-    step 8 system "Valida campos conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] ."
-    step 9 ator "aguarda a gravação de informações do objeto"
-    step 10 system "Grava informações do objeto."
+    step 1 ator "O ator seleciona a opção para alterar o objeto."
+    step 2 system "O sistema exibe campos do objeto abertos para edição conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]"
+    step 3 ator "Ator altera os campos e seleciona opção para gravar."
+    step 4 system "Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]"
+    step 5 ator "confirma a ação e aguarda a validação de campos"
+    step 6 system "Valida campos conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]"
+    step 7 ator "aguarda a gravação de informações do objeto"
+    step 8 system "Grava informações do objeto."
   }
   alternative 2 "Encerrar objeto" {
-    step 1 ator "No passo P5, o ator selecionou opção para encerrar objeto."
+    step 1 ator "O ator seleciona a opção para encerrar objeto."
     step 2 system "Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar."
     step 3 ator "Ator seleciona opção para confirmar."
     step 4 system "Sistema encerra objeto ou exclui fisicamente, de acordo com a regra [regra ou mensagem referenciada] ."
   }
   alternative 3 "Incluir objeto" {
-    step 1 ator "No passo P5, o ator selecionou a opção para incluir um objeto."
-    step 2 system "Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas."
-    step 3 ator "aguarda a disponibilização de opção para gravar"
-    step 4 system "Exibe opção para gravar."
-    step 5 ator "Ator altera os campos e seleciona opção para gravar."
-    step 6 system "Valida campos conforme regra [regra ou mensagem referenciada] ."
-    step 7 ator "aguarda a gravação de objeto"
-    step 8 system "Grava objeto."
+    step 1 ator "O ator seleciona a opção para incluir um objeto."
+    step 2 system "O sistema exibe o formulário, conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]"
+    step 3 ator "Ator altera os campos e seleciona opção para gravar."
+    step 4 system "Valida campos conforme regra [regra ou mensagem referenciada] ."
+    step 5 ator "aguarda a gravação de objeto"
+    step 6 system "Grava objeto."
   }
   alternative 4 "Pesquisar rubricas" {
     step 1 ator "Nos passos A1.2.1 ou A3.2.1, o ator selecionou opção para pesquisar rubricas."

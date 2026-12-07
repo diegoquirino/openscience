@@ -1,6 +1,6 @@
 ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
-  VERSION: "2.0"
-  PRE_CONDITION: "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para Sinalizar Execução e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
+  VERSION: "3.0"
+  PRE_CONDITION: "[trecho omitido: controle de acesso] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
   POST_CONDITION: "A ação judicial foi marcada como executada para a determinada UPAG do Executor."
 
   ACTORS {
@@ -8,14 +8,14 @@ ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
   }
 
   STATES {
-    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para Sinalizar Execução e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."]
+    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."]
     S_BF_1 [flow: "basic", actor: "ator", action: "acessa a tela para exibição de cabeçalho com dados da ação judicial", branches_af: [2]]
     S_BF_2 [flow: "basic", actor: "system", action: "Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;"]
     S_BF_3 [flow: "basic", actor: "ator", action: "aguarda a exibição de informações sobre os beneficiados e objetos"]
     S_BF_4 [flow: "basic", actor: "system", action: "Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] ."]
-    S_BF_5 [flow: "basic", actor: "ator", action: "aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação"]
-    S_BF_6 [flow: "basic", actor: "system", action: "Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."]
-    S_BF_7 [flow: "basic", actor: "ator", action: "Ator seleciona opção para sinalizar execução.", branches_af: [1, 3]]
+    S_BF_5 [flow: "basic", actor: "ator", action: "O ator seleciona a opção para assumir a tarefa de sinalizar execução da ação judicial.", branches_af: [3]]
+    S_BF_6 [flow: "basic", actor: "system", action: "P3.2. Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."]
+    S_BF_7 [flow: "basic", actor: "ator", action: "Ator seleciona opção para sinalizar execução.", branches_af: [1]]
     S_BF_8 [flow: "basic", actor: "system", action: "Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar."]
     S_BF_9 [flow: "basic", actor: "ator", action: "Ator preenche campos e seleciona opção para confirmar."]
     S_BF_10 [flow: "basic", actor: "system", action: "Armazena os dados informados pelo ator;", branches_ef: [1, 2]]
@@ -46,12 +46,12 @@ ALTS_SPECIFICATION "Sinalizar Execução de Ação Judicial" {
     S_BF_1 -> S_AF2_1 [branch: "AF_2 - Nova decisão cadastrada"]
     S_BF_2 -> S_BF_3 [event: "ator: aguarda a exibição de informações sobre os beneficiados e objetos"]
     S_BF_3 -> S_BF_4 [event: "system: Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] ."]
-    S_BF_4 -> S_BF_5 [event: "ator: aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação"]
-    S_BF_5 -> S_BF_6 [event: "system: Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."]
+    S_BF_4 -> S_BF_5 [event: "ator: O ator seleciona a opção para assumir a tarefa de sinalizar execução da ação judicial."]
+    S_BF_5 -> S_BF_6 [event: "system: P3.2. Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."]
+    S_BF_5 -> S_AF3_1 [branch: "AF_3 - Liberar tarefa"]
     S_BF_6 -> S_BF_7 [event: "ator: Ator seleciona opção para sinalizar execução."]
     S_BF_7 -> S_BF_8 [event: "system: Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar."]
     S_BF_7 -> S_AF1_1 [branch: "AF_1 - Consultar ação judicial"]
-    S_BF_7 -> S_AF3_1 [branch: "AF_3 - Liberar tarefa"]
     S_BF_8 -> S_BF_9 [event: "ator: Ator preenche campos e seleciona opção para confirmar."]
     S_BF_9 -> S_BF_10 [event: "system: Armazena os dados informados pelo ator;"]
     S_BF_10 -> S_BF_11 [event: "ator: aguarda a execução do caso de uso Enviar Relatório de Cumprimento de Decisão Judicial"]

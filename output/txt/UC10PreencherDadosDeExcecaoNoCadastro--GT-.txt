@@ -1,40 +1,37 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	CDU-Preencher Dados de Exceção no Cadastro	Version:	2.0
+Use Case:	CDU-Preencher Dados de Exceção no Cadastro	Version:	3.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 3 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
 Precondition:	Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		
-2	ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		
-3	ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] da Exceção vinculada		
-4	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]		
-5	ator: Ator preenche dados e pressiona [Gravar] ou similar		SYSTEM Sistema registra [Registros de Cumprimento para Exceção de Cadastro] para os metadados informados		
-6	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: solicita a consulta de grupo de Exceções de Cadastro [Dados de Grupo de Exceção de Cadastro] vinculado ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro [Dados de Grupo de Exceção de Cadastro] vinculado ao objeto previamente selecionado		
+2	ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] do grupo		SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] do grupo		
+3	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]		
+4	ator: Ator preenche dados e pressiona [Gravar] ou similar		SYSTEM Sistema registra [Registros de Cumprimento para Exceção de Cadastro] para os metadados informados		
+5	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Não possui
 
 Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
 Description:	Alternative Flow 1: Recuperar Lista de Opções de Combobox			Execution Date:	
 Precondition:	Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		
-2	ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		
-3	ator: informa campos quando houver metadados do tipo Combobox		SYSTEM Sistema recupera [Opções para Metadados de Exceções de Cadastro do Tipo Combobox] do combobox		
-4	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
-5	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]		
-6	ator: Ator preenche dados e pressiona [Gravar] ou similar		SYSTEM Sistema registra [Registros de Cumprimento para Exceção de Cadastro] para os metadados informados		
-7	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
+1	ator: solicita a consulta de grupo de Exceções de Cadastro [Dados de Grupo de Exceção de Cadastro] vinculado ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro [Dados de Grupo de Exceção de Cadastro] vinculado ao objeto previamente selecionado		
+2	ator: informa campos quando houver metadados do tipo Combobox		SYSTEM Sistema recupera [Opções para Metadados de Exceções de Cadastro do Tipo Combobox] do combobox		
+3	ator: conclui a etapa e aguarda o retorno ao fluxo de origem		SYSTEM Retorna ao fluxo de origem		
+4	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados, conforme regras: - [regra ou mensagem referenciada]		
+5	ator: Ator preenche dados e pressiona [Gravar] ou similar		SYSTEM Sistema registra [Registros de Cumprimento para Exceção de Cadastro] para os metadados informados		
+6	ator: conclui a visualização e encerra a execução do caso de uso		SYSTEM Fim do caso de uso		
 Postcondition:	Não possui
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
 Description:	Exception Flow 1: Campos obrigatórios não preenchidos			Execution Date:	
 Precondition:	Objeto devidamente selecionado ; Objeto foi previamente parametrizado com necessidade de preenchimento de dados de Exceção de Cadastro
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	ator: solicita a consulta de grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro vinculados ao objeto previamente selecionado		
-2	ator: aguarda a recuperação de [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Dados de Grupo de Exceção de Cadastro] da Exceção vinculada		
-3	ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] da Exceção vinculada		SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] da Exceção vinculada		
-4	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
-5	ator: toma ciência da interrupção do caso de uso		SYSTEM Caso de Uso é interrompido		
+1	ator: solicita a consulta de grupo de Exceções de Cadastro [Dados de Grupo de Exceção de Cadastro] vinculado ao objeto previamente selecionado		SYSTEM Sistema recupera grupo de Exceções de Cadastro [Dados de Grupo de Exceção de Cadastro] vinculado ao objeto previamente selecionado		
+2	ator: aguarda a recuperação de [Metadados de Exceção de Cadastro] do grupo		SYSTEM Sistema recupera [Metadados de Exceção de Cadastro] do grupo		
+3	ator: aguarda a exibição da tela [Tela de Metadados de Exceção de Cadastro] para preenchimento dos metadados		SYSTEM Sistema exibe mensagem: - [regra ou mensagem referenciada]		
+4	ator: toma ciência da interrupção do caso de uso		SYSTEM Caso de Uso é interrompido		
 Postcondition:	Flow interrupted due to exception / error
 

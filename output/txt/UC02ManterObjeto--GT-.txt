@@ -1,5 +1,5 @@
 System:	SIGEPE Ações Judiciais
-Use Case:	Manter Objeto	Version:	2.0
+Use Case:	Manter Objeto	Version:	3.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 12 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
@@ -17,11 +17,10 @@ Precondition:	Nenhuma precondição identificada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
 2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
-3	ator: No passo P5, o ator selecionou a opção para alterar o objeto.		SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.		
-4	ator: aguarda a disponibilização de opção para gravar alterações		SYSTEM Exibe opção para gravar alterações.		
-5	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]		
-6	ator: confirma a ação e aguarda a validação de campos		SYSTEM Valida campos conforme regras [regra ou mensagem referenciada] e [regra ou mensagem referenciada] .		
-7	ator: aguarda a gravação de informações do objeto		SYSTEM Grava informações do objeto.		
+3	ator: O ator seleciona a opção para alterar o objeto.		SYSTEM O sistema exibe campos do objeto abertos para edição conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]		
+4	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Solicita a confirmação da ação do ator com a mensagem [regra ou mensagem referenciada]		
+5	ator: confirma a ação e aguarda a validação de campos		SYSTEM Valida campos conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]		
+6	ator: aguarda a gravação de informações do objeto		SYSTEM Grava informações do objeto.		
 Postcondition:	Nenhuma pós-condição identificada.
 
 Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
@@ -30,7 +29,7 @@ Precondition:	Nenhuma precondição identificada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
 2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
-3	ator: No passo P5, o ator selecionou opção para encerrar objeto.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar.		
+3	ator: O ator seleciona a opção para encerrar objeto.		SYSTEM Sistema exibe mensagem [regra ou mensagem referenciada] e opções para confirmar e cancelar.		
 4	ator: Ator seleciona opção para confirmar.		SYSTEM Sistema encerra objeto ou exclui fisicamente, de acordo com a regra [regra ou mensagem referenciada] .		
 Postcondition:	Nenhuma pós-condição identificada.
 
@@ -40,10 +39,9 @@ Precondition:	Nenhuma precondição identificada.
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: acessa a tela para exibição de campos para o filtro de objetos		SYSTEM Sistema exibe campos para o filtro de objetos, conforme regra(s): - [regra ou mensagem referenciada]		
 2	ator: Ator preenche os campos e seleciona opção para pesquisar.		SYSTEM Sistema exibe objetos filtrados de acordo com os campos preenchidos pelo ator, conforme regra(s): - [regra ou mensagem referenciada]		
-3	ator: No passo P5, o ator selecionou a opção para incluir um objeto.		SYSTEM Exibe campos do objeto abertos para edição conforme regra [regra ou mensagem referenciada] e, para o campo de rubricas para cálculo, opção para pesquisar rubricas.		
-4	ator: aguarda a disponibilização de opção para gravar		SYSTEM Exibe opção para gravar.		
-5	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Valida campos conforme regra [regra ou mensagem referenciada] .		
-6	ator: aguarda a gravação de objeto		SYSTEM Grava objeto.		
+3	ator: O ator seleciona a opção para incluir um objeto.		SYSTEM O sistema exibe o formulário, conforme regra(s): - [regra ou mensagem referenciada] - [regra ou mensagem referenciada]		
+4	ator: Ator altera os campos e seleciona opção para gravar.		SYSTEM Valida campos conforme regra [regra ou mensagem referenciada] .		
+5	ator: aguarda a gravação de objeto		SYSTEM Grava objeto.		
 Postcondition:	Nenhuma pós-condição identificada.
 
 Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	

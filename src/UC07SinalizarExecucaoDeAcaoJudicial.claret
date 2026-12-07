@@ -1,16 +1,16 @@
 systemName "SIGEPE Ações Judiciais"
 usecase "Sinalizar Execução de Ação Judicial" {
-  version "2.0" type "Modification" user "Serpro" date "30/11/2026"
+  version "3.0" type "Modification" user "Serpro" date "30/11/2026"
   actor ator "Ator"
-  preCondition "[trecho omitido: controle de acesso] ; O ator selecionou a tarefa pendente para Sinalizar Execução e assumiu como responsável esta tarefa, conforme a regra de negócio [regra ou mensagem referenciada] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
+  preCondition "[trecho omitido: controle de acesso] ; Existem objetos de caráter cadastral para pelo menos um beneficiado da UPAG do ator."
   basic {
     step 1 ator "acessa a tela para exibição de cabeçalho com dados da ação judicial" af[2]
     step 2 system "Exibe cabeçalho com dados da ação judicial conforme regra [regra ou mensagem referenciada] e dados da decisão judicial, conforme regra [regra ou mensagem referenciada] ;"
     step 3 ator "aguarda a exibição de informações sobre os beneficiados e objetos"
     step 4 system "Exibe informações sobre os beneficiados e objetos, conforme regra [regra ou mensagem referenciada] ."
-    step 5 ator "aguarda a disponibilização de opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação"
-    step 6 system "Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."
-    step 7 ator "Ator seleciona opção para sinalizar execução." af[1, 3]
+    step 5 ator "O ator seleciona a opção para assumir a tarefa de sinalizar execução da ação judicial." af[3]
+    step 6 system "P3.2. Exibe opções para sinalizar execução, para consultar ação judicial e para manter pedidos de informação."
+    step 7 ator "Ator seleciona opção para sinalizar execução." af[1]
     step 8 system "Sistema exibe campos para sinalizar execução, de acordo com a regra [regra ou mensagem referenciada] e opção para confirmar."
     step 9 ator "Ator preenche campos e seleciona opção para confirmar."
     step 10 system "Armazena os dados informados pelo ator;" ef[1, 2]

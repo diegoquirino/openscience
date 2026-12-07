@@ -1,6 +1,6 @@
 ALTS_SPECIFICATION "Cancelar Confirmação de Ação Judicial" {
-  VERSION: "2.0"
-  PRE_CONDITION: "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida"
+  VERSION: "3.0"
+  PRE_CONDITION: "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa e destino do trâmite devidamente preenchidos"
   POST_CONDITION: "Confirmação da Ação cancelada para órgão(s) desejado(s)."
 
   ACTORS {
@@ -8,7 +8,7 @@ ALTS_SPECIFICATION "Cancelar Confirmação de Ação Judicial" {
   }
 
   STATES {
-    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida"]
+    S_INIT [initial, guard: "[trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa e destino do trâmite devidamente preenchidos"]
     S_BF_1 [flow: "basic", actor: "ator", action: "aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados", branches_af: [4, 5]]
     S_BF_2 [flow: "basic", actor: "system", action: "Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]", branches_ef: [1, 2, 3]]
     S_BF_3 [flow: "basic", actor: "ator", action: "aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos", branches_af: [1, 2, 3, 6]]
@@ -19,10 +19,8 @@ ALTS_SPECIFICATION "Cancelar Confirmação de Ação Judicial" {
     S_BF_8 [flow: "basic", actor: "system", action: "Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]"]
     S_BF_9 [flow: "basic", actor: "ator", action: "aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)"]
     S_BF_10 [flow: "basic", actor: "system", action: "Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação"]
-    S_BF_11 [flow: "basic", actor: "ator", action: "aguarda a exibição de mensagem"]
-    S_BF_12 [flow: "basic", actor: "system", action: "Sistema exibe mensagem: - [regra ou mensagem referenciada]"]
-    S_BF_13 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
-    S_BF_14 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
+    S_BF_11 [flow: "basic", actor: "ator", action: "conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_12 [flow: "basic", actor: "system", action: "Fim do caso de uso"]
     S_AF1_1 [flow: "alternative_1", description: "Devolver ao Confirmador Financeiro", actor: "ator", action: "selecionou a atividade [Cancelar Confirmação e devolver ao Confirmador] ou similar; e - Trâmite possui caráter Financeiro; e - Trâmite não possui Caráter Misto"]
     S_AF1_2 [flow: "alternative_1", description: "Devolver ao Confirmador Financeiro", actor: "system", action: "Sistema remove Rubricas Financeiras"]
     S_AF1_3 [flow: "alternative_1", description: "Devolver ao Confirmador Financeiro", actor: "ator", action: "aguarda a execução do caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha"]
@@ -93,11 +91,9 @@ ALTS_SPECIFICATION "Cancelar Confirmação de Ação Judicial" {
     S_BF_7 -> S_BF_8 [event: "system: Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]"]
     S_BF_8 -> S_BF_9 [event: "ator: aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)"]
     S_BF_9 -> S_BF_10 [event: "system: Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação"]
-    S_BF_10 -> S_BF_11 [event: "ator: aguarda a exibição de mensagem"]
-    S_BF_11 -> S_BF_12 [event: "system: Sistema exibe mensagem: - [regra ou mensagem referenciada]"]
-    S_BF_12 -> S_BF_13 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]
-    S_BF_13 -> S_BF_14 [event: "system: Fim do caso de uso"]
-    S_BF_14 -> S_END [event: "Complete"]
+    S_BF_10 -> S_BF_11 [event: "ator: conclui a visualização e encerra a execução do caso de uso"]
+    S_BF_11 -> S_BF_12 [event: "system: Fim do caso de uso"]
+    S_BF_12 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: Sistema remove Rubricas Financeiras"]
     S_AF1_2 -> S_AF1_3 [event: "ator: aguarda a execução do caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha"]
     S_AF1_3 -> S_AF1_4 [event: "system: Sistema invoca caso de uso Disponibilizar Informações para o Cálculo da Folha de Pagamento para atualizar folha"]

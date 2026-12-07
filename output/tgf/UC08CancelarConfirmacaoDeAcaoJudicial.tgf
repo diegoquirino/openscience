@@ -59,10 +59,8 @@
 59 59
 60 60
 61 61
-62 62
-63 63
 #
-1 2 [c] [trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa devidamente preenchida
+1 2 [c] [trecho omitido: controle de acesso] ; Ação Judicial para Cancelamento previamente selecionada; A Ação Judicial em situação Confirmada ou posterior; Justificativa e destino do trâmite devidamente preenchidos
 2 3 [s] ator aguarda a persistência de justificativa e cancela confirmações dos trâmites dos órgãos selecionados
 3 4 [e] system Sistema persiste justificativa e cancela confirmações dos trâmites dos órgãos selecionados, observando as regra(s): - [regra ou mensagem referenciada]
 4 5 [s] ator aguarda o encerramento da vigência dos Dados de Cumprimento vigentes dos Beneficiários Ativos
@@ -73,8 +71,6 @@
 9 10 [e] system Sistema, no caso de [Solicitação de Cancelamento], atualiza a tarefa [trecho omitido: integração]
 10 11 [s] ator aguarda o processamento (no caso de [Solicitação de Cancelamento], cria cria tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação)
 11 12 [e] system Sistema, no caso de [Solicitação de Cancelamento], cria cria [trecho omitido: integração] tarefa [Tomar Ciência] do Cancelamento e encaminha para autor da solicitação
-12 13 [s] ator aguarda a exibição de mensagem
-13 14 [e] system Sistema exibe mensagem: - [regra ou mensagem referenciada]
-14 15 [s] ator conclui a visualização e encerra a execução do caso de uso
-15 16 [e] system Fim do caso de uso
-16 17 [c] Confirmação da Ação cancelada para órgão(s) desejado(s).
+12 13 [s] ator conclui a visualização e encerra a execução do caso de uso
+13 14 [e] system Fim do caso de uso
+14 15 [c] Confirmação da Ação cancelada para órgão(s) desejado(s).
