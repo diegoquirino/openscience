@@ -64,17 +64,11 @@ KNOWN_SECTION_HEADINGS = {
     "MENSAGENS",
 }
 
-FLOW_SECTION_TITLES = {
-    "fluxo básico",
-    "fluxo basico",
-    "fluxo principal",
-    "fluxos alternativos",
-    "fluxo alternativo",
-    "fluxo de exceção",
-    "fluxo de excecao",
-    "fluxos de exceção",
-    "fluxos de excecao",
-}
+FLOW_SECTION_PATTERNS = [
+    re.compile(r"^fluxos?\s+(?:b[aá]sicos?|principa(?:l|is))\b", re.I),
+    re.compile(r"^fluxos?\s+(?:de\s+)?alternativos?\b", re.I),
+    re.compile(r"^fluxos?\s+de\s+exce[çc][ãa]o\b", re.I),
+]
 
 
 def _escape_md_cell(text: str) -> str:
@@ -108,7 +102,8 @@ def _extract_docx_cell_text(tc: ET.Element) -> str:
 
 
 def _is_flow_section_title(text: str) -> bool:
-    return re.sub(r"\s+", " ", (text or "").strip()).lower() in FLOW_SECTION_TITLES
+    norm = re.sub(r"\s+", " ", (text or "").strip())
+    return any(p.match(norm) for p in FLOW_SECTION_PATTERNS)
 
 
 def _find_passo_header_index(rows: List[List[str]]) -> int:

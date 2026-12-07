@@ -48,7 +48,7 @@ KNOWN_ACRONYMS = {
     "XLSX", "DOCX", "ODT", "TXT", "PDF", "REST", "SOAP", "URL", "URI", "DTO",
     "DAO", "GT", "GTP", "ART", "TC", "UC", "SPLAB", "UFCG", "CLARET",
     "CNES", "SCNES", "DATASUS", "SUS", "CNS", "CPF", "CNPJ", "UF", "CBO",
-    "CHS", "WBS", "PRD", "ADM", "SPL", "EUC", "MDS", "CTIS"
+    "CHS", "WBS", "PRD", "ADM", "SPL", "EUC", "MDS", "CTIS", "SISREG", "III"
 }
 
 # ------------------------------------------------------------------------------

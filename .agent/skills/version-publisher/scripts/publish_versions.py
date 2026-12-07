@@ -93,7 +93,11 @@ def process_and_publish_versions(
             for file in files:
                 if file.endswith(".claret") or file.endswith(".dsl"):
                     src_file = Path(root_p) / file
-                    new_name = to_pascal_case_with_acronyms(file)
+                    stem = src_file.stem
+                    if stem and not re.search(r'[-_\s]', stem) and stem[0].isupper() and any(c.islower() for c in stem):
+                        new_name = src_file.name
+                    else:
+                        new_name = to_pascal_case_with_acronyms(file)
                     dest_file = src_dir / new_name
                     shutil.copy2(src_file, dest_file)
                     logger.debug(f"Merged & renamed: {file} -> {dest_file}")

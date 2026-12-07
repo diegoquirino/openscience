@@ -211,8 +211,10 @@ def _is_md_separator_row(cells: List[str]) -> bool:
 
 
 _SYSTEM_STEP_PREFIX_RE = re.compile(
-    r'^(?:o\s+|a\s+|os\s+|as\s+)?(?:'
-    r'sistema\b|caso\s+de\s+uso\b|finaliza\b|fim\s+do\s+caso\b|retorna\b|'
+    r'^(?:o\s+|a\s+|os\s+|as\s+|este\s+)?(?:'
+    r'sistema\b|caso\s+de\s+uso\s+(?:é\s+)?(?:finalizado|encerrado)|'
+    r'fluxo\s+(?:b[aá]sico\s+|alternativo\s+)?(?:é\s+)?(?:finalizado|encerrado|retorna\b)|'
+    r'finaliza\b|fim\s+do\s+caso\b|retorna\b|encerra\b|'
     r'exibe\b|apresenta\b|valida\b|identifica\b|verifica\b|grava\b|limpa\b|'
     r'atualiza\b|abre\b|baixa\b|consiste\b|emite\b|exclui\b|inclui\b|altera\b|'
     r'habilita\b|desabilita\b|carrega\b|envia\b|recebe\b|calcula\b|gera\b|'
@@ -333,6 +335,8 @@ class UCSParser:
         # System name resolution
         if system_name:
             ucs.system_name = system_name
+        elif "sisreg" in ucs.base_stem.lower() or "sisreg" in content[:1500].lower():
+            ucs.system_name = "SISREG"
         elif "cnes" in ucs.base_stem.lower() or "cnes" in content[:1500].lower():
             ucs.system_name = "CNES"
         else:
@@ -468,11 +472,11 @@ class UCSParser:
                 sec_name = raw_ln[3:].strip().lower()
                 if any(k in sec_name for k in ['especificação de tela', 'especificacao de tela', 'campos do caso de uso', 'aprovação do documento']):
                     break
-                if 'fluxo básico' in sec_name or 'fluxo basico' in sec_name or 'fluxo principal' in sec_name:
+                if re.match(r'^fluxos?\s+(?:b[aá]sicos?|principa(?:l|is))\b', sec_name):
                     current_section = "BASIC"
-                elif 'fluxos alternativos' in sec_name or 'fluxo alternativo' in sec_name:
+                elif re.match(r'^fluxos?\s+(?:de\s+)?alternativos?\b', sec_name):
                     current_section = "ALT"
-                elif 'fluxo de exceção' in sec_name or 'fluxos de exceção' in sec_name or 'fluxo de excecao' in sec_name:
+                elif re.match(r'^fluxos?\s+de\s+exce[çc][ãa]o\b', sec_name):
                     current_section = "EXC"
                 else:
                     current_section = None
@@ -482,13 +486,13 @@ class UCSParser:
 
             if raw_ln.startswith('### '):
                 sub_name = raw_ln[4:].strip().lower()
-                if 'fluxo básico' in sub_name or 'fluxo basico' in sub_name or 'fluxo principal' in sub_name:
+                if re.match(r'^fluxos?\s+(?:b[aá]sicos?|principa(?:l|is))\b', sub_name):
                     current_section = "BASIC"
                     pending_title = ""
-                elif 'fluxos alternativos' in sub_name or 'fluxo alternativo' in sub_name:
+                elif re.match(r'^fluxos?\s+(?:de\s+)?alternativos?\b', sub_name):
                     current_section = "ALT"
                     pending_title = ""
-                elif 'fluxo de exceção' in sub_name or 'fluxos de exceção' in sub_name or 'fluxo de excecao' in sub_name:
+                elif re.match(r'^fluxos?\s+de\s+exce[çc][ãa]o\b', sub_name):
                     current_section = "EXC"
                     pending_title = ""
                 elif current_section in {"BASIC", "ALT", "EXC"}:
@@ -497,7 +501,9 @@ class UCSParser:
                 continue
 
             if raw_ln.startswith('#### ') and current_section in {"BASIC", "ALT", "EXC"}:
-                pending_title = _clean_claret_str(raw_ln[5:])
+                raw_t = _clean_claret_str(raw_ln[5:])
+                raw_t = re.sub(r'^F[AE]0*\d+\s*[-–:]?\s*', '', raw_t, flags=re.I).strip()
+                pending_title = raw_t or _clean_claret_str(raw_ln[5:])
                 idx += 1
                 continue
 
@@ -891,9 +897,21 @@ class TableClaretGenerator:
 
     def _classify_party(self, text: str) -> str:
         """Determines whether a verbatim Portuguese step is executed by 'system' or an actorId."""
-        if _SYSTEM_STEP_PREFIX_RE.match(text.strip()):
+        stripped = text.strip()
+        if _SYSTEM_STEP_PREFIX_RE.match(stripped):
             return "system"
-        low = text.strip().lower()
+        low = stripped.lower()
+        # Handle trigger / conditional lead-ins ("O Caso de uso inicia...", "No passo...", "Quando...")
+        if re.match(r'^(?:(?:o|este)\s+(?:caso\s+de\s+uso|fluxo)\s+(?:é\s+iniciado|inicia|tem\s+in[íi]cio)|nos?\s+passos?\b|quando\b)', low):
+            action_clause = low.split(';', 1)[1].strip() if ';' in low else low
+            if re.search(r'\bo\s+sistema\b|\bsistema\s+(?:exibe|apresenta|valida|verifica|retorna|grava|identifica|inclui|atualiza)', action_clause):
+                return "system"
+            if re.search(r'\bo\s+ator\b|\bator\b', action_clause):
+                if len(self.ucs.actors_declared) > 1:
+                    self.actors.setdefault("ator", "Ator")
+                    return "ator"
+                return self.primary_actor
+            return "system"
         if re.match(r'^(?:o\s+)?analista\s+de\s+sistemas\b', low):
             aid = "analistaDeSistemas"
             self.actors.setdefault(aid, "Analista de Sistemas")
@@ -902,6 +920,9 @@ class TableClaretGenerator:
             aid = "usuario"
             self.actors.setdefault(aid, "Usuário")
             return aid
+        if re.match(r'^(?:o\s+)?ator\b', low) and len(self.ucs.actors_declared) > 1:
+            self.actors.setdefault("ator", "Ator")
+            return "ator"
         return self.primary_actor
 
     def _build_alternating_steps(
@@ -1000,9 +1021,13 @@ class TableClaretGenerator:
             # Check for return to basic flow in last original step
             if af_rows and af_steps:
                 last_orig_text = af_rows[-1][1]
-                ret_m = re.search(r'retorna\s+(?:ao\s+)?passo\s+(\d+)\b.*?(?:fluxo\s+b[aá]sico|fb)', last_orig_text, re.I)
+                ret_m = re.search(
+                    r'retorna\s+(?:ao\s+|para\s+o\s+)?passo\s+(?:(\d+)\b.*?(?:fluxo\s+b[aá]sico|fb)|fb\.?\s*(\d+)\b)',
+                    last_orig_text,
+                    re.I,
+                )
                 if ret_m:
-                    orig_ret = int(ret_m.group(1))
+                    orig_ret = int(ret_m.group(1) or ret_m.group(2))
                     target_bs = orig_to_new.get(orig_ret)
                     if target_bs is None and self.basic_steps:
                         target_bs = min(max(1, orig_ret), len(self.basic_steps))
@@ -1174,7 +1199,7 @@ class UCSToClaretTranslator:
         name_lower = p.stem.lower()
         if name_lower in ["readme", "architecture", "developers-guide", "home", "requirements"]:
             return False
-        if re.match(r'^(uc\d+|euc_?\d+|cdu|usecase|use_case|cnes_)', name_lower):
+        if re.match(r'^(uc\d+|euc_?\d+|cdu|usecase|use_case|cnes_|sisreg)', name_lower):
             return True
         try:
             head = p.read_text(encoding="utf-8", errors="replace")[:2500]
@@ -1237,7 +1262,7 @@ class UCSToClaretTranslator:
             base_stem = re.sub(r'\s*\(\d+\)\s*$', '', p.stem).strip()
             file_plan.append((p, ver_sub, base_stem))
 
-        file_plan.sort(key=lambda item: (self._version_sort_key(item[1]), item[2], item[0].name))
+        file_plan.sort(key=lambda item: (self._version_sort_key(item[1]), item[2].replace('-', '~'), item[0].name))
 
         self.output_dir.mkdir(parents=True, exist_ok=True)
         translated_paths: List[Path] = []

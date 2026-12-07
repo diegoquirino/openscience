@@ -266,6 +266,108 @@ class TestUCSToClaret(unittest.TestCase):
                 self.assertIn('ef[1]', txt)
                 self.assertIn('bs ', txt)
 
+    def test_sisreg_docx_templates_and_table_translation(self):
+        doc_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:pPr><w:pStyle w:val="Ttulo"/></w:pPr><w:r><w:t>UC029 – Manter Procedimento Ambulatorial</w:t></w:r></w:p>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Atores</w:t></w:r></w:p></w:tc><w:tc><w:p/></w:tc></w:tr>
+      <w:tr><w:tc><w:p><w:r><w:t>Ator</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Descrição</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr><w:tc><w:p><w:r><w:t>Administrador</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Responsável por importar.</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr><w:tc><w:p><w:r><w:t>Solicitante</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Solicita procedimentos.</w:t></w:r></w:p></w:tc></w:tr>
+    </w:tbl>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Pré-Condição</w:t></w:r></w:p></w:tc><w:tc><w:p/></w:tc></w:tr>
+      <w:tr><w:tc><w:p><w:r><w:t>O Ator precisa estar autenticado no Sistema.</w:t></w:r></w:p></w:tc></w:tr>
+    </w:tbl>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Fluxo Básico - Pesquisar</w:t></w:r></w:p></w:tc><w:tc><w:p/></w:tc></w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>ID</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Passo</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Fluxos</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O Caso de uso inicia quando o ator opta por Importar Procedimento Ambulatorial.</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O sistema apresenta os parâmetros para pesquisa;</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>FE01</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O ator seleciona a opção Excluir;</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>FA01</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O caso de Uso é finalizado.</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Fluxo de Alternativo</w:t></w:r></w:p></w:tc><w:tc><w:p/></w:tc></w:tr>
+      <w:tr><w:tc><w:p><w:r><w:t>FA01 Excluir Procedimento</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>ID</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Passo</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Fluxos</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>No passo 3 do fluxo básico; O ator seleciona Excluir</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O fluxo retorna ao passo FB.2.</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:tbl>
+      <w:tr><w:tc><w:p><w:r><w:t>Fluxo de Exceção</w:t></w:r></w:p></w:tc><w:tc><w:p/></w:tc></w:tr>
+      <w:tr><w:tc><w:p><w:r><w:t>FE01 Erro Inesperado</w:t></w:r></w:p></w:tc></w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>ID</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Passo</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Fluxos</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>Nos passos 2 do fluxo básico, caso ocorra erro; O sistema exibe a mensagem;</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p/></w:tc>
+        <w:tc><w:p><w:r><w:t>O caso de uso é finalizado.</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>-</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+  </w:body>
+</w:document>"""
+
+        with tempfile.TemporaryDirectory() as base_dir, tempfile.TemporaryDirectory() as out_dir:
+            base = Path(base_dir)
+            docx_path = base / "SISREG-III_AMBULATORIAL_UC029_Manter_Procedimento_Ambulatorial.docx"
+            with zipfile.ZipFile(docx_path, "w") as zf:
+                zf.writestr("word/document.xml", doc_xml)
+
+            translator = UCSToClaretTranslator(dirs=[base], output_dir=Path(out_dir))
+            results = translator.translate_all(validate=False)
+            self.assertEqual(len(results), 1)
+            self.assertEqual(results[0].name, "SISREGIIIAmbulatorialUC029ManterProcedimentoAmbulatorial.claret")
+            txt = results[0].read_text(encoding="utf-8")
+            self.assertIn('systemName "SISREG"', txt)
+            self.assertIn('alternative 1 "Excluir Procedimento"', txt)
+            self.assertIn('exception 1 "Erro Inesperado"', txt)
+            self.assertIn('af[1]', txt)
+            self.assertIn('ef[1]', txt)
+            self.assertIn('bs ', txt)
+
 if __name__ == "__main__":
     unittest.main()
 
