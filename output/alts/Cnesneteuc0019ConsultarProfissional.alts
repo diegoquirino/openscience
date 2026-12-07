@@ -1,6 +1,6 @@
 ALTS_SPECIFICATION "UC019 – Consultar Profissional" {
-  VERSION: "1.0"
-  PRE_CONDITION: "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca"
+  VERSION: "2.0"
+  PRE_CONDITION: "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; ### Fluxos de Exceção ; #### Critério de busca"
   POST_CONDITION: "Não se aplica."
 
   ACTORS {
@@ -8,12 +8,12 @@ ALTS_SPECIFICATION "UC019 – Consultar Profissional" {
   }
 
   STATES {
-    S_INIT [initial, guard: "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca"]
+    S_INIT [initial, guard: "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; ### Fluxos de Exceção ; #### Critério de busca"]
     S_BF_1 [flow: "basic", actor: "usuario", action: "Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'"]
     S_BF_2 [flow: "basic", actor: "system", action: "Sistema valida os dados desejados", branches_ef: [1]]
     S_BF_3 [flow: "basic", actor: "usuario", action: "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
     S_BF_4 [flow: "basic", actor: "system", action: "Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos"]
-    S_BF_5 [flow: "basic", actor: "usuario", action: "conclui a visualização e aguarda a finalização do caso de uso", branches_af: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]
+    S_BF_5 [flow: "basic", actor: "usuario", action: "conclui a visualização e aguarda a finalização do caso de uso", branches_af: [1, 2, 3, 4, 5, 6, 7, 8, 9]]
     S_BF_6 [flow: "basic", actor: "system", action: "Finaliza caso de uso"]
     S_AF1_1 [flow: "alternative_1", description: "Geral", actor: "usuario", action: "Usuário clica em Consultas > Profissionais > Vínculos"]
     S_AF1_2 [flow: "alternative_1", description: "Geral", actor: "system", action: "Sistema exibe a página com opções de consulta"]
@@ -61,18 +61,6 @@ ALTS_SPECIFICATION "UC019 – Consultar Profissional" {
     S_AF9_4 [flow: "alternative_9", description: "Extração", actor: "system", action: "Sistema baixa o arquivo ‘*.CSV’ de acordo com os dados provenientes de cada solicitação de origem"]
     S_AF9_5 [flow: "alternative_9", description: "Extração", actor: "usuario", action: "conclui a visualização e aguarda a finalização do caso de uso"]
     S_AF9_6 [flow: "alternative_9", description: "Extração", actor: "system", action: "Finaliza caso de uso."]
-    S_AF10_1 [flow: "alternative_10", description: "Imprimir Vínculos Profissionais Ativos", actor: "usuario", action: "Usuário clica no botão 'Gerar PDF'"]
-    S_AF10_2 [flow: "alternative_10", description: "Imprimir Vínculos Profissionais Ativos", actor: "system", action: "Sistema abre tela para download"]
-    S_AF10_3 [flow: "alternative_10", description: "Imprimir Vínculos Profissionais Ativos", actor: "usuario", action: "Usuário clica em OK"]
-    S_AF10_4 [flow: "alternative_10", description: "Imprimir Vínculos Profissionais Ativos", actor: "system", action: "Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"]
-    S_AF10_5 [flow: "alternative_10", description: "Imprimir Vínculos Profissionais Ativos", actor: "usuario", action: "conclui a visualização e aguarda a finalização do caso de uso"]
-    S_AF10_6 [flow: "alternative_10", description: "Imprimir Vínculos Profissionais Ativos", actor: "system", action: "Finaliza caso de uso."]
-    S_AF11_1 [flow: "alternative_11", description: "Imprimir Histórico Vínculo Profissionais", actor: "usuario", action: "Usuário clica no botão 'Gerar PDF'"]
-    S_AF11_2 [flow: "alternative_11", description: "Imprimir Histórico Vínculo Profissionais", actor: "system", action: "Sistema abre tela para download"]
-    S_AF11_3 [flow: "alternative_11", description: "Imprimir Histórico Vínculo Profissionais", actor: "usuario", action: "Usuário clica em OK"]
-    S_AF11_4 [flow: "alternative_11", description: "Imprimir Histórico Vínculo Profissionais", actor: "system", action: "Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"]
-    S_AF11_5 [flow: "alternative_11", description: "Imprimir Histórico Vínculo Profissionais", actor: "usuario", action: "conclui a visualização e aguarda a finalização do caso de uso"]
-    S_AF11_6 [flow: "alternative_11", description: "Imprimir Histórico Vínculo Profissionais", actor: "system", action: "Finaliza caso de uso."]
     S_EF1_1 [flow: "exception_1", description: "Critério de busca", actor: "system", action: "Sistema identifica que são necessárias ao menos duas palavras como critério de busca"]
     S_EF1_2 [flow: "exception_1", description: "Critério de busca", actor: "usuario", action: "aguarda a exibição da mensagem pelo sistema"]
     S_EF1_3 [flow: "exception_1", description: "Critério de busca", actor: "system", action: "Sistema exibe mensagem de erro"]
@@ -98,8 +86,6 @@ ALTS_SPECIFICATION "UC019 – Consultar Profissional" {
     S_BF_5 -> S_AF7_1 [branch: "AF_7 - Histórico de Vínculos"]
     S_BF_5 -> S_AF8_1 [branch: "AF_8 - Vínculos com Equipes"]
     S_BF_5 -> S_AF9_1 [branch: "AF_9 - Extração"]
-    S_BF_5 -> S_AF10_1 [branch: "AF_10 - Imprimir Vínculos Profissionais Ativos"]
-    S_BF_5 -> S_AF11_1 [branch: "AF_11 - Imprimir Histórico Vínculo Profissionais"]
     S_BF_6 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: Sistema exibe a página com opções de consulta"]
     S_AF1_2 -> S_AF1_3 [event: "usuario: Usuário seleciona a opção 'Geral'"]
@@ -147,18 +133,6 @@ ALTS_SPECIFICATION "UC019 – Consultar Profissional" {
     S_AF9_4 -> S_AF9_5 [event: "usuario: conclui a visualização e aguarda a finalização do caso de uso"]
     S_AF9_5 -> S_AF9_6 [event: "system: Finaliza caso de uso."]
     S_AF9_6 -> S_END [event: "Complete"]
-    S_AF10_1 -> S_AF10_2 [event: "system: Sistema abre tela para download"]
-    S_AF10_2 -> S_AF10_3 [event: "usuario: Usuário clica em OK"]
-    S_AF10_3 -> S_AF10_4 [event: "system: Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"]
-    S_AF10_4 -> S_AF10_5 [event: "usuario: conclui a visualização e aguarda a finalização do caso de uso"]
-    S_AF10_5 -> S_AF10_6 [event: "system: Finaliza caso de uso."]
-    S_AF10_6 -> S_END [event: "Complete"]
-    S_AF11_1 -> S_AF11_2 [event: "system: Sistema abre tela para download"]
-    S_AF11_2 -> S_AF11_3 [event: "usuario: Usuário clica em OK"]
-    S_AF11_3 -> S_AF11_4 [event: "system: Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"]
-    S_AF11_4 -> S_AF11_5 [event: "usuario: conclui a visualização e aguarda a finalização do caso de uso"]
-    S_AF11_5 -> S_AF11_6 [event: "system: Finaliza caso de uso."]
-    S_AF11_6 -> S_END [event: "Complete"]
     S_EF1_1 -> S_EF1_2 [event: "usuario: aguarda a exibição da mensagem pelo sistema"]
     S_EF1_2 -> S_EF1_3 [event: "system: Sistema exibe mensagem de erro"]
     S_EF1_3 -> S_EF1_4 [event: "usuario: Usuário confirma leitura da mensagem selecionando opção 'OK'"]

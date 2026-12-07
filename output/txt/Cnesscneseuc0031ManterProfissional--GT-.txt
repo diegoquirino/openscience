@@ -1,6 +1,6 @@
 System:	CNES
-Use Case:	EUC_0031 – Manter Profissional	Version:	1.0
-Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 32 test case(s)	Creation Date:	06/12/2026
+Use Case:	EUC_0031 – Manter Profissional	Version:	2.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 31 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
 Description:	Basic Flow (Happy Path)			Execution Date:	
@@ -732,36 +732,6 @@ Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
 20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
 21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
 22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica profissional com soma de carga horária semanal superior a 168 horas		
-23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro		
-24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
-Postcondition:	Flow interrupted due to exception / error
-
-Test Case ID:	TC33	Priority (low,medium,high):		Executed by:	
-Description:	Exception Flow 22: Cbos Não Permitidos			Execution Date:	
-Precondition:	O Usuário deve ter credenciais para acesso ao Sistema.
-#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
-1	usuario: O Usuário acessa menu ‘Cadastro > Profissionais’		SYSTEM O Sistema apresenta a Tela de Cadastro de Profissionais		
-2	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema habilita os campos para preenchimento nas abas Identificação do Profissional, e Identificação Complementar		
-3	usuario: O Usuário preenche o campo CPF e seleciona o botão Obter CNS		SYSTEM O Sistema acessa o Sistema Cartão Nacional de Saúde (CNS) para obter dados atrelados ao CPF		
-4	usuario: O Usuário, na aba Vínculos, seleciona o botão Pesquisar no grupo CNES e Nome Fantasia do Estabelecimento.		SYSTEM O Sistema executa o Caso de Uso Pesquisar Estabelecimento para que o Usuário possa selecionar um Estabelecimento		
-5	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
-6	usuario: O Usuário seleciona o botão Pesquisar no grupo CBO – Código Brasileiro de Ocupação		SYSTEM O Sistema executa o Caso de Uso Pesquisar Ocupação para que o Usuário possa selecionar a ocupação do Profissional		
-7	usuario: acompanha e prossegue enquanto o sistema preenche os campos CNES e Nome Fantasia do estabelecimento com		SYSTEM O Sistema preenche os campos CNES e Nome Fantasia do estabelecimento com as informações do registro selecionado		
-8	usuario: O Usuário preenche as informações de Órgão emissor, UF CRM e Reg. Conselho Classe caso a ocupação do médico exija preenchimento		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche as informações de Carga Horária Semanal		
-9	usuario: O Usuário preenche as informações de Carga Horária Semanal.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se existe vínculo ou não com o SUS		
-10	usuario: O Usuário informa se existe vínculo ou não com o SUS		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Preceptor na Equipe		
-11	usuario: O Usuário informa se o Profissional é Preceptor na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário informa se o Profissional é Residente na Equipe		
-12	usuario: O Usuário informa se o Profissional é Residente na Equipe		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a Forma de Contratação com o Estabelecimento		
-13	usuario: O Usuário seleciona a Forma de Contratação com o Estabelecimento		SYSTEM O Sistema filtra as opções de Forma de Contratação com o Empregado		
-14	usuario: O Usuário seleciona a Forma de Contratação com o Empregado		SYSTEM O Sistema filtra o Detalhamento da Forma de Contratação		
-15	usuario: O Usuário seleciona o Detalhamento da Forma de Contratação		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche o CNPJ caso a seleção de Forma de contratação		
-16	usuario: O Usuário preenche o CNPJ caso a seleção de Forma de contratação exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário preenche a Natureza Jurídica caso o Detalhamento exija		
-17	usuario: O Usuário Preenche a Natureza Jurídica caso o Detalhamento exija.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão Incluir		
-18	usuario: O Usuário seleciona o botão Incluir		SYSTEM O Sistema inclui o vínculo na lista de Vínculos cadastrados		
-19	usuario: O Usuário, na aba Identificação Complementar, preenche opcionalmente os Dados Pessoais		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Nascimento do Profissional		
-20	usuario: O Usuário preenche opcionalmente as informações de Endereço		SYSTEM O Sistema executa o Caso de Uso Pesquisar Município para que o Usuário selecione o Município de Residência do Profissional		
-21	usuario: O Usuário preenche opcionalmente as informações de Dados Bancários		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar		
-22	usuario: O Usuário seleciona o botão gravar		SYSTEM O Sistema identifica CBOs não permitidos		
 23	usuario: aguarda a exibição da mensagem pelo sistema		SYSTEM O Sistema exibe mensagem de erro		
 24	usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O Sistema retorna ao fluxo chamador		
 Postcondition:	Flow interrupted due to exception / error

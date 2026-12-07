@@ -1,14 +1,14 @@
 systemName "CNES"
 usecase "UC019 – Consultar Profissional" {
-  version "1.0" type "Creation" user "author-03" date "23/08/2022"
+  version "2.0" type "Modification" user "author-02" date "15/07/2017"
   actor usuario "Profissionais dos estabelecimentos de saúde"
-  preCondition "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; #### Imprimir Vínculos Profissionais Ativos ; #### Imprimir Histórico Vínculo Profissionais ; ### Fluxos de Exceção ; #### Critério de busca"
+  preCondition "Executar o caso de uso 001 – Acessar Página Principal ; ### Fluxo Básico ; ### Fluxos Alternativos ; #### Geral ; #### Mais 2 Vínculos Públicos ; #### Mais 5 Vínculos Particulares ; #### CHS Superior a 168 Horas ; #### Equipe Mais de 3 Vínculos ; #### Vínculos Ativos ; #### Histórico de Vínculos ; #### Vínculos com Equipes ; #### Extração ; ### Fluxos de Exceção ; #### Critério de busca"
   basic {
     step 1 usuario "Usuário informa Nome Profissional ou CPF ou CNS no campo de busca e clica em 'Pesquisar'"
     step 2 system "Sistema valida os dados desejados" ef[1]
     step 3 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
     step 4 system "Sistema retorna a lista de profissionais que possui vínculos com estabelecimentos"
-    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso" af[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso" af[1, 2, 3, 4, 5, 6, 7, 8, 9]
     step 6 system "Finaliza caso de uso"
   }
   alternative 1 "Geral" {
@@ -72,22 +72,6 @@ usecase "UC019 – Consultar Profissional" {
     step 2 system "Sistema abre tela para download"
     step 3 usuario "Usuário clica em OK"
     step 4 system "Sistema baixa o arquivo ‘*.CSV’ de acordo com os dados provenientes de cada solicitação de origem"
-    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 6 system "Finaliza caso de uso."
-  }
-  alternative 10 "Imprimir Vínculos Profissionais Ativos" {
-    step 1 usuario "Usuário clica no botão 'Gerar PDF'"
-    step 2 system "Sistema abre tela para download"
-    step 3 usuario "Usuário clica em OK"
-    step 4 system "Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"
-    step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 6 system "Finaliza caso de uso."
-  }
-  alternative 11 "Imprimir Histórico Vínculo Profissionais" {
-    step 1 usuario "Usuário clica no botão 'Gerar PDF'"
-    step 2 system "Sistema abre tela para download"
-    step 3 usuario "Usuário clica em OK"
-    step 4 system "Sistema baixa o relatório em formato arquivo ‘*.PDF’ de acordo com os dados provenientes de cada solicitação de origem"
     step 5 usuario "conclui a visualização e aguarda a finalização do caso de uso"
     step 6 system "Finaliza caso de uso."
   }

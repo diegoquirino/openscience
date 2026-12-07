@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="EUC_0018 – Exibir Ficha de Estabelecimento">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona o módulo]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página do módulo selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Filtro Competência">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Filtro Competência]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona a competência desejada]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página de ficha de estabelecimento referente à competência desejada]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna passo 1 fluxo básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona o módulo]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página do módulo selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Imprimir Ficha Reduzida (Fluxo desabilitado)">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Imprimir Ficha Reduzida (Fluxo desabilitado)]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: Usuário clica em Impressão no topo da ficha]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe a página da ficha com informações reduzidas]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Finaliza caso de uso.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Imprimir Modulo Selecionado">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Imprimir Modulo Selecionado]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona o ícone de impressora]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe tela de seleção dos módulos para a impressão]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona uma ou mais opção]]></actions>
+        <expectedresults><![CDATA[SYSTEM Sistema exibe relatório em *pdf dos módulos selecionados]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: Lista Profissionais Equipe">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Lista Profissionais Equipe]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona o módulo]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página do módulo selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona módulo de ‘Equipes’]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica módulo ‘Equipes’ selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica na opção ‘+’ de um registro da lista de equipes]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe lista de profissionais existentes na equipe]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Alternative Flow 5: Lista Profissionais Residência Terapêutica">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 5: Lista Profissionais Residência Terapêutica]]></summary>
+    <preconditions><![CDATA[Acesso a funcionalidade de Consultar Estabelecimento ou de Consultar Envio de Arquivo.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa a Consulta de Estabelecimento.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página da Ficha de Estabelecimento]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona o módulo]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe a página do módulo selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: O Usuário seleciona módulo de ‘Residência Terapêutica’]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica módulo ‘Residência Terapêutica’ selecionado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica na opção ‘+’ de um registro da lista de residência terapêutica]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe lista de profissionais existentes na residência terapêutica]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

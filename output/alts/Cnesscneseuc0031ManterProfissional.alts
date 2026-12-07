@@ -1,5 +1,5 @@
 ALTS_SPECIFICATION "EUC_0031 – Manter Profissional" {
-  VERSION: "1.0"
+  VERSION: "2.0"
   PRE_CONDITION: "O Usuário deve ter credenciais para acesso ao Sistema."
   POST_CONDITION: "O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas."
 
@@ -53,7 +53,7 @@ ALTS_SPECIFICATION "EUC_0031 – Manter Profissional" {
     S_BF_41 [flow: "basic", actor: "usuario", action: "O Usuário preenche opcionalmente as informações de Dados Bancários"]
     S_BF_42 [flow: "basic", actor: "system", action: "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona o botão gravar"]
     S_BF_43 [flow: "basic", actor: "usuario", action: "O Usuário seleciona o botão gravar"]
-    S_BF_44 [flow: "basic", actor: "system", action: "O Sistema realiza crítica sobre as informações, persiste os dados, e informa mensagem de sucesso.", branches_ef: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]]
+    S_BF_44 [flow: "basic", actor: "system", action: "O Sistema realiza crítica sobre as informações, persiste os dados, e informa mensagem de sucesso.", branches_ef: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]]
     S_BF_45 [flow: "basic", actor: "usuario", action: "conclui a visualização e aguarda a finalização do caso de uso"]
     S_BF_46 [flow: "basic", actor: "system", action: "Caso de Uso é finalizado"]
     S_AF1_1 [flow: "alternative_1", description: "Alterar Profissional", actor: "usuario", action: "O Usuário seleciona opção 'Alterar'"]
@@ -231,11 +231,6 @@ ALTS_SPECIFICATION "EUC_0031 – Manter Profissional" {
     S_EF21_3 [flow: "exception_21", description: "Dados inconsistentes - Carga Horária Superior 168hs", actor: "system", action: "O Sistema exibe mensagem de erro"]
     S_EF21_4 [flow: "exception_21", description: "Dados inconsistentes - Carga Horária Superior 168hs", actor: "usuario", action: "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
     S_EF21_5 [flow: "exception_21", description: "Dados inconsistentes - Carga Horária Superior 168hs", actor: "system", action: "O Sistema retorna ao fluxo chamador"]
-    S_EF22_1 [flow: "exception_22", description: "Cbos Não Permitidos", actor: "system", action: "O Sistema identifica CBOs não permitidos"]
-    S_EF22_2 [flow: "exception_22", description: "Cbos Não Permitidos", actor: "usuario", action: "aguarda a exibição da mensagem pelo sistema"]
-    S_EF22_3 [flow: "exception_22", description: "Cbos Não Permitidos", actor: "system", action: "O Sistema exibe mensagem de erro"]
-    S_EF22_4 [flow: "exception_22", description: "Cbos Não Permitidos", actor: "usuario", action: "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
-    S_EF22_5 [flow: "exception_22", description: "Cbos Não Permitidos", actor: "system", action: "O Sistema retorna ao fluxo chamador"]
     S_END [terminal, guard: "O Sistema fica disponível para cadastrar novas equipes, ou fazer manutenção de equipes já cadastradas."]
   }
 
@@ -316,7 +311,6 @@ ALTS_SPECIFICATION "EUC_0031 – Manter Profissional" {
     S_BF_44 -> S_EF19_1 [branch: "EF_19 - Nome do Profissional Incompatível com a Receita Federal"]
     S_BF_44 -> S_EF20_1 [branch: "EF_20 - Profissional com Mais de 2 (dois) Cargos ou Empregos Públicos"]
     S_BF_44 -> S_EF21_1 [branch: "EF_21 - Dados inconsistentes - Carga Horária Superior 168hs"]
-    S_BF_44 -> S_EF22_1 [branch: "EF_22 - Cbos Não Permitidos"]
     S_BF_45 -> S_BF_46 [event: "system: Caso de Uso é finalizado"]
     S_BF_46 -> S_END [event: "Complete"]
     S_AF1_1 -> S_AF1_2 [event: "system: O Sistema executa o Caso de Uso Pesquisar Profissionais para que o Usuário possa selecionar um registro para edição"]
@@ -494,10 +488,5 @@ ALTS_SPECIFICATION "EUC_0031 – Manter Profissional" {
     S_EF21_3 -> S_EF21_4 [event: "usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
     S_EF21_4 -> S_EF21_5 [event: "system: O Sistema retorna ao fluxo chamador"]
     S_EF21_5 -> S_END [event: "ErrorExit"]
-    S_EF22_1 -> S_EF22_2 [event: "usuario: aguarda a exibição da mensagem pelo sistema"]
-    S_EF22_2 -> S_EF22_3 [event: "system: O Sistema exibe mensagem de erro"]
-    S_EF22_3 -> S_EF22_4 [event: "usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"]
-    S_EF22_4 -> S_EF22_5 [event: "system: O Sistema retorna ao fluxo chamador"]
-    S_EF22_5 -> S_END [event: "ErrorExit"]
   }
 }
