@@ -1,6 +1,6 @@
 systemName "CNES"
 usecase "EUC_0003 – Consistir Base Nacional" {
-  version "8.0" type "Modification" user "author-01" date "27/06/2019"
+  version "9.0" type "Modification" user "author-01" date "05/07/2019"
   actor usuario "Usuário - Usuário responsável por consistir a Base Nacional."
   preCondition "Credenciais de acesso ao SCNES de Produção."
   basic {
@@ -9,7 +9,7 @@ usecase "EUC_0003 – Consistir Base Nacional" {
     step 3 usuario "O Usuário clica no botão 'Ok'"
     step 4 system "O Sistema verifica que o executor é COMPLETO"
     step 5 usuario "acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados" af[1]
-    step 6 system "O Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da Base Nacional" ef[1]
+    step 6 system "O Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da Base Nacional" ef[1, 2, 3, 4, 5, 6, 7]
     step 7 usuario "acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos"
     step 8 system "O Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos"
     step 9 usuario "acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos"
@@ -39,20 +39,54 @@ usecase "EUC_0003 – Consistir Base Nacional" {
     step 3 usuario "conclui a visualização e aguarda a finalização do caso de uso"
     step 4 system "Caso de Uso é finalizado"
   }
-  exception 1 "Dados inconsistentes" {
-    step 1 system "verifica a condição de exceção: Dados inconsistentes"
-    step 2 usuario "O Usuário consiste a base"
-    step 3 system "O Sistema exibe mensagem de erro caso exista problemas com o prazo de validade"
-    step 4 usuario "aguarda a exibição da mensagem pelo sistema"
-    step 5 system "O Sistema exibe mensagem de erro caso exista problemas com reclassificação de equipes"
-    step 6 usuario "aguarda a exibição da mensagem pelo sistema"
-    step 7 system "O Sistema exibe mensagem de erro caso exista problemas com desativação de equipe"
-    step 8 usuario "aguarda a exibição da mensagem pelo sistema"
-    step 9 system "O Sistema exibe mensagem de erro caso exista problemas com Forma de Contratação"
-    step 10 usuario "aguarda a exibição da mensagem pelo sistema"
-    step 11 system "O Sistema exibe mensagem de erro caso ausência de contrato informado para determinado grupo"
-    step 12 usuario "conclui a visualização e aguarda a finalização do caso de uso"
-    step 13 system "Caso de Uso é finalizado"
+  exception 1 "Dados inconsistentes – Validade expirada" {
+    step 1 system "O Sistema identifica problemas com o prazo de validade"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
+  }
+  exception 2 "Dados inconsistentes – Reclassificação de Equipes" {
+    step 1 system "O Sistema identifica problemas com reclassificação de equipes"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
+  }
+  exception 3 "Dados inconsistentes – Desativação de Equipe" {
+    step 1 system "O Sistema identifica problemas com desativação de equipe"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
+  }
+  exception 4 "Dados inconsistentes – Forma de Contratação" {
+    step 1 system "O Sistema identifica problemas com a Forma de Contratação"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
+  }
+  exception 5 "Dados inconsistentes – Contrato informado" {
+    step 1 system "O Sistema identifica problemas com ausência de contrato informado para determinado grupo"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
+  }
+  exception 6 "Dados inconsistentes – Certificação de Ensino expirada" {
+    step 1 system "O Sistema identifica problemas com expiração de Certificação de Ensino"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
+  }
+  exception 7 "Dados inconsistentes - Certificação de Metas expirada" {
+    step 1 system "O Sistema identifica problemas com expiração de Certificação de Metas"
+    step 2 usuario "aguarda a exibição da mensagem pelo sistema"
+    step 3 system "O Sistema exibe mensagem de erro"
+    step 4 usuario "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "Retorna ao passo 4 do Fluxo Básico"
   }
   postCondition "O Sistema fica disponível para realizar a Carga Definitiva."
 }

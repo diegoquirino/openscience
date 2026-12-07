@@ -233,11 +233,11 @@
       </step>
     </steps>
   </testcase>
-  <testcase name="TC4 - Exception Flow 1: Dados inconsistentes">
+  <testcase name="TC4 - Exception Flow 1: Dados inconsistentes – Validade expirada">
     <node_order><![CDATA[4]]></node_order>
     <externalid><![CDATA[TC4]]></externalid>
     <version><![CDATA[1]]></version>
-    <summary><![CDATA[Exception Flow 1: Dados inconsistentes]]></summary>
+    <summary><![CDATA[Exception Flow 1: Dados inconsistentes – Validade expirada]]></summary>
     <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
     <execution_type><![CDATA[1]]></execution_type>
     <importance><![CDATA[2]]></importance>
@@ -257,43 +257,265 @@
       <step>
         <step_number><![CDATA[3]]></step_number>
         <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
-        <expectedresults><![CDATA[SYSTEM verifica a condição de exceção: Dados inconsistentes]]></expectedresults>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com o prazo de validade]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
         <step_number><![CDATA[4]]></step_number>
-        <actions><![CDATA[usuario: O Usuário consiste a base]]></actions>
-        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com o prazo de validade]]></expectedresults>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
         <step_number><![CDATA[5]]></step_number>
-        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
-        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com reclassificação de equipes]]></expectedresults>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Exception Flow 2: Dados inconsistentes – Reclassificação de Equipes">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 2: Dados inconsistentes – Reclassificação de Equipes]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[6]]></step_number>
-        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
-        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com desativação de equipe]]></expectedresults>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[7]]></step_number>
-        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
-        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso exista problemas com Forma de Contratação]]></expectedresults>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com reclassificação de equipes]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[8]]></step_number>
+        <step_number><![CDATA[4]]></step_number>
         <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
-        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro caso ausência de contrato informado para determinado grupo]]></expectedresults>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
       <step>
-        <step_number><![CDATA[9]]></step_number>
-        <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
-        <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Exception Flow 3: Dados inconsistentes – Desativação de Equipe">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 3: Dados inconsistentes – Desativação de Equipe]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com desativação de equipe]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Exception Flow 4: Dados inconsistentes – Forma de Contratação">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 4: Dados inconsistentes – Forma de Contratação]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com a Forma de Contratação]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC8 - Exception Flow 5: Dados inconsistentes – Contrato informado">
+    <node_order><![CDATA[8]]></node_order>
+    <externalid><![CDATA[TC8]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 5: Dados inconsistentes – Contrato informado]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com ausência de contrato informado para determinado grupo]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC9 - Exception Flow 6: Dados inconsistentes – Certificação de Ensino expirada">
+    <node_order><![CDATA[9]]></node_order>
+    <externalid><![CDATA[TC9]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 6: Dados inconsistentes – Certificação de Ensino expirada]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com expiração de Certificação de Ensino]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC10 - Exception Flow 7: Dados inconsistentes - Certificação de Metas expirada">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 7: Dados inconsistentes - Certificação de Metas expirada]]></summary>
+    <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema identifica problemas com expiração de Certificação de Metas]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[usuario: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema exibe mensagem de erro]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
         <execution_type><![CDATA[1]]></execution_type>
       </step>
     </steps>
