@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="UC075 – Importar Procedimento Ambulatorial">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O caso de uso é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Importar procedimento ambulatorial">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Importar procedimento ambulatorial]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: No passo 4 do fluxo básico, caso o ator queira importar um procedimento ambulatorial do SIGTAP; O Ator seleciona a opção 'Importar' na célula em que o procedimento esta disponível para importação;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa um código interno para o procedimento ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema habilita o botão 'Importar';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administradorFederal: aguarda a exibição da mensagem pelo sistema]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo [FA01.2] do fluxo alternativo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Detalhar procedimento ambulatorial">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Detalhar procedimento ambulatorial]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: No passo 2 do fluxo básico, caso o ator queira detalhar informações de importação do procedimento ambulatorial; O Ator seleciona a opção 'Detalhar' disponível no canto superior da tela de informações do procedimento;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta a lista de informações referente as importações do procedimento realizadas;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é finalizado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Alterar procedimento ambulatorial">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Alterar procedimento ambulatorial]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: Nos passos [FA02.2] e [FA08.1] do fluxo alternativo, caso o ator queira alterar um procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Editar' disponível na célula do procedimento ambulatorial que deseja alterar;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator altera a descrição do procedimento;]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator seleciona a opção 'Salvar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo [FA03.2] do fluxo alternativo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: Excluir procedimento ambulatorial">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Excluir procedimento ambulatorial]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: Nos passos [FA03.2] e [FA08.1] do fluxo alternativo, caso o ator queira excluir o procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Excluir';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo 2 do fluxo básico.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O caso de uso é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Alternative Flow 5: Voltar">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 5: Voltar]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: Nos passos [FA03.2] e [FA08.1]do fluxo alternativo, caso o ator queira voltar a tela inicial da funcionalidade; O Ator seleciona a opção 'Voltar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo 2 do fluxo básico .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O caso de uso é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Alternative Flow 6: Sugerir número para procedimento interno">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 6: Sugerir número para procedimento interno]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: No passo [FA01.3] do fluxo alternativo, caso o ator queira que O Sistema sugira dígitos para o código interno do procedimento ambulatorial; O Ator seleciona a opção 'Sugerir';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema preenche o campo com os dígitos faltantes;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo [FA01.4] do fluxo alternativo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC8 - Alternative Flow 7: Cancelar">
+    <node_order><![CDATA[8]]></node_order>
+    <externalid><![CDATA[TC8]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 7: Cancelar]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: Nos passos [FA01.6] e [FA08.9] do fluxo alternativo, caso o ator queira cancelar a operação; O Ator seleciona a opção 'Cancelar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema mantem na tela de origem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC9 - Alternative Flow 8: Alterar código unificado">
+    <node_order><![CDATA[9]]></node_order>
+    <externalid><![CDATA[TC9]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 8: Alterar código unificado]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: No passo [FA03.2] do fluxo alternativo, caso o ator queira alterar o código unificado de um procedimento importado no nível federal; O Ator seleciona a opção 'Alterar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator seleciona a opção 'Selecionar' na célula em que o procedimento esta disponível alteração;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta os dados do procedimento selecionado;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator seleciona a opção 'Salvar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[7]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[8]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma a mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo 2 do fluxo básico .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[9]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[10]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O caso de uso é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC10 - Exception Flow 1: Erro não esperado ao excluir o procedimento.">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Erro não esperado ao excluir o procedimento.]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM No passo [FA04.3] do fluxo alternativo, caso o procedimento importado possuir outros relacionamentos no Sistema com exceção da escala, teto e importação em outras centrais; O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema retorna ao passo [FA03.2] do fluxo alternativo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC11 - Exception Flow 2: Código interno já existente">
+    <node_order><![CDATA[11]]></node_order>
+    <externalid><![CDATA[TC11]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 2: Código interno já existente]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM No passo [FA04.3] do fluxo alternativo, caso o código interno informado pelo Ator já tenha no banco de dados; O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema retorna ao passo [FA03.2] do fluxo alternativo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC13 - Exception Flow 4: Procedimento possui escala cadastrada">
+    <node_order><![CDATA[12]]></node_order>
+    <externalid><![CDATA[TC13]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 4: Procedimento possui escala cadastrada]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator aciona o menu 'Cadastro' 'Procedimentos'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema apresenta o(s) filtro(s) para pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s).]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorFederal: acompanha e prossegue enquanto o sistema o caso de uso é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM No passo [FA04.3] do fluxo alternativo, caso o código interno informado pelo ator já tenha no banco de dados; O Sistema apresenta mensagem;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorFederal: O Ator confirma mensagem;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O Sistema retorna ao passo [FA03.2] do fluxo alternativo .]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

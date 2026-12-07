@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="UC051 – Consultar Solicitações Marcadas Pelo Regulador">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo básico é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Alterar Status de Aviso">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Alterar Status de Aviso]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Avisado' na frente da solicitação desejada.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema altera o novo status da solicitação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Visualizar Autorização">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Visualizar Autorização]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a solicitação que deseja visualizar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC174 Visualizar Ficha de Autorização.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Limpar">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Limpar]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Limpar'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema limpa os campos preenchidos.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: Visualizar Solicitação">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Visualizar Solicitação]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a solicitação que deseja visualizar.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema direciona para o UC173 – Visualizar Ficha de Solicitação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC6 - Exception Flow 1: Erro Inesperado">
+    <node_order><![CDATA[6]]></node_order>
+    <externalid><![CDATA[TC6]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 1: Erro Inesperado]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema verifica que não foi possível exibir a tela de agendados pela regulação.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator confirma a operação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM encerra o tratamento da exceção]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC7 - Exception Flow 2: Período não preenchido">
+    <node_order><![CDATA[7]]></node_order>
+    <externalid><![CDATA[TC7]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 2: Período não preenchido]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema verifica que o período não foi preenchido.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator confirma a operação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna ao passo 2 do fluxo básico.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC8 - Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada">
+    <node_order><![CDATA[8]]></node_order>
+    <externalid><![CDATA[TC8]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema valida as informações preenchidas.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema verifica que não foi encontrada nenhuma solicitação de acordo com os parâmetros informados.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[6]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: O fluxo de exceção é finalizado.]]></actions>
+        <expectedresults><![CDATA[SYSTEM encerra o tratamento da exceção]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC9 - Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias">
+    <node_order><![CDATA[9]]></node_order>
+    <externalid><![CDATA[TC9]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31dias.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator confirma a operação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna ao passo 2 do fluxo básico.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC10 - Exception Flow 5: Data inicial ou Data final inválida">
+    <node_order><![CDATA[10]]></node_order>
+    <externalid><![CDATA[TC10]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 5: Data inicial ou Data final inválida]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema verifica que a data inicial ou data final informada é inválida.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator confirma a operação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna ao passo 2 do fluxo básico.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC11 - Exception Flow 6: Data inicial deve ser menor ou igual à data final">
+    <node_order><![CDATA[11]]></node_order>
+    <externalid><![CDATA[TC11]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Exception Flow 6: Data inicial deve ser menor ou igual à data final]]></summary>
+    <preconditions><![CDATA[O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[ator: O ator preenche os campos desejados.]]></actions>
+        <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR']]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator seleciona a opção 'PESQUISAR'.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema verifica que a data final informada e menor do que a data inicial informada.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe a mensagem.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator confirma a operação.]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna ao passo 2 do fluxo básico.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

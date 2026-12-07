@@ -1,0 +1,193 @@
+systemName "SISREG"
+usecase "UC171 – Solicitar Ambulatorial" {
+  version "1.0" type "Creation" user "author-05" date "19/01/2017"
+  requirements "PE01 – UC174 – Visualizar Ficha de Autorização PE02 – UC173 – Visualizar Ficha de Solicitação PI03 – UC175 – Executar Rotina Fila de Espera"
+  actor ator "Ator"
+  actor executanteSolicitante "Perfil responsável por solicitar e ou agendar procedimentos ambulatoriais."
+  actor reguladorAutorizador "Perfil responsável por solicitar e ou autorizar procedimentos ambulatoriais."
+  actor solicitante "Perfil responsável por solicitar e ou agendar procedimentos ambulatoriais."
+  preCondition "Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;"
+  basic {
+    step 1 ator "Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial."
+    step 2 system "O sistema apresenta a tela para solicitação de consulta ambulatorial." ef[2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]
+    step 3 ator "O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'."
+    step 4 system "O sistema valida as informações inseridas." ef[1, 3, 16]
+    step 5 solicitante "acompanha e prossegue enquanto o sistema identifica o procedimento selecionado"
+    step 6 system "O sistema identifica o procedimento selecionado."
+    step 7 solicitante "acompanha e prossegue enquanto o sistema o caso de uso é encerrado" af[1, 2, 3, 4, 5, 6, 7, 8]
+    step 8 system "O caso de uso é encerrado."
+  }
+  alternative 1 "Procedimento não Regulado" {
+    step 1 solicitante "seleciona e aciona a opção Procedimento não Regulado"
+    step 2 system "O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação."
+    step 3 solicitante "aguarda a exibição da mensagem pelo sistema"
+    step 4 system "O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem. Quando não existir vagas o sistema deve apresentar a mensagem."
+    step 5 ator "O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos."
+    step 6 system "O sistema direciona para o UC 174 Visualizar ficha de Autorização."
+    step 7 solicitante "acompanha e prossegue enquanto o sistema o Fluxo é encerrado"
+    step 8 system "O Fluxo é encerrado."
+  }
+  alternative 2 "Procedimento Regulado" {
+    step 1 solicitante "seleciona e aciona a opção Procedimento Regulado"
+    step 2 system "O sistema exibe a tela com os dados informados do paciente, do procedimento e da solicitação."
+    step 3 solicitante "acompanha e prossegue enquanto o sistema identifica que o perfil logado é diferente do perfil de"
+    step 4 system "O sistema identifica que o perfil logado é diferente do perfil de Regulador/Autorizador."
+    step 5 solicitante "aguarda a exibição da mensagem pelo sistema"
+    step 6 system "O sistema verifica que o procedimento é regulado e apresenta mensagem."
+    step 7 ator "O ator aciona a opção 'Solicitar'."
+    step 8 system "O sistema apresenta a tela para a realização da solicitação;"
+    step 9 ator "O ator altera/preenche as informações necessárias e seleciona a opção 'REGULAÇÃO' e aciona a opção 'Enviar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior."
+    step 10 system "O sistema valida as informações inseridas."
+    step 11 solicitante "acompanha e prossegue enquanto o sistema direciona para o UC 173 Visualizar ficha de Solicitação;"
+    step 12 system "O sistema direciona para o UC 173 Visualizar ficha de Solicitação;"
+    step 13 solicitante "acompanha e prossegue enquanto o sistema o Fluxo é encerrado"
+    step 14 system "O Fluxo é encerrado."
+  }
+  alternative 3 "Selecionar Item de Procedimento de grupo" {
+    step 1 solicitante "seleciona e aciona a opção Selecionar Item de Procedimento de grupo"
+    step 2 system "O sistema apresenta a tela com os procedimentos disponíveis para seleção."
+    step 3 ator "O ator seleciona os itens desejados e aciona a opção 'Confirmar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos."
+    step 4 system "O sistema valida as informações inseridas."
+    step 5 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 6 system "O sistema retorna para o passo, conforme situação: Procedimento não regulado: passo 1 do fluxo FA01; Procedimento regulado: passo 1 do fluxo FA02."
+  }
+  alternative 4 "Procedimento Regulado Perfil Regulador" {
+    step 1 solicitante "seleciona e aciona a opção Procedimento Regulado Perfil Regulador"
+    step 2 system "O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem."
+    step 3 ator "O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos."
+    step 4 system "O sistema direciona para o UC 174 Visualizar ficha de Autorização."
+    step 5 solicitante "acompanha e prossegue enquanto o sistema o Fluxo é encerrado"
+    step 6 system "O Fluxo é encerrado."
+  }
+  alternative 5 "Procedimento não regulado encaminhado ao regulador" {
+    step 1 solicitante "seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador"
+    step 2 system "O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'."
+    step 3 ator "O ator aciona a opção 'Solicitar'."
+    step 4 system "O sistema apresenta a tela para a realização da solicitação;"
+    step 5 ator "O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar'"
+    step 6 system "O sistema direciona para o UC 173 Visualizar ficha de Solicitação;"
+    step 7 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 8 system "O sistema retorna para o passo, conforme situação: FA02 passo 5 para solicitar regulação;"
+  }
+  alternative 6 "Voltar" {
+    step 1 ator "O ator seleciona a opção 'Voltar'."
+    step 2 system "O sistema retorna para tela anterior."
+  }
+  alternative 7 "Exibir listada detalhada Telefones" {
+    step 1 ator "O ator a qualquer momento pode acionar a opção para 'Exibir lista detalhada' dos telefones do paciente. Caso o ator não queira mais visualizar os telefones da lista é necessário acionar a opção 'Fechar'."
+    step 2 system "O sistema retorna para o FA02, passo 5"
+  }
+  alternative 8 "Procedimento regulado encaminhado ao regulador" {
+    step 1 solicitante "seleciona e aciona a opção Procedimento regulado encaminhado ao regulador"
+    step 2 system "O sistema identifica que já existe uma solicitação com o mesmo procedimento e mesmo paciente enviada pelo perfil 'Solicitante' ou 'Executante/ Solicitante' ao 'Regulador/Autorizador' e apresenta as mensagens juntas na tela."
+    step 3 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 4 system "O sistema retorna para o FA04, passo 2."
+  }
+  exception 1 "Campos obrigatórios" {
+    step 1 system "O sistema verifica que os campos obrigatórios não foram preenchidos."
+    step 2 solicitante "acompanha e prossegue enquanto o sistema apresenta a mensagem"
+    step 3 system "O sistema apresenta a mensagem."
+    step 4 ator "O ator aciona a opção 'OK'."
+    step 5 system "O sistema retorna para o passo, conforme origem: Fluxo Básico, passo 3; Fluxo FA02, passo 6; Fluxo FA03, passo 2."
+  }
+  exception 2 "Paciente com registro de Óbito" {
+    step 1 system "O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;"
+    step 2 solicitante "acompanha e prossegue enquanto o sistema o fluxo é encerrado"
+    step 3 system "O fluxo é encerrado."
+  }
+  exception 3 "CID inválido" {
+    step 1 system "O sistema verifica que o CID informado não é válido e apresenta mensagem"
+    step 2 solicitante "acompanha e prossegue enquanto o sistema o fluxo é encerrado"
+    step 3 system "O fluxo é encerrado."
+  }
+  exception 4 "Existência de uma solicitação pendente" {
+    step 1 system "O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, pendente para o usuário e apresenta as mensagens juntas na tela de acordo com a regra."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o Fluxo básico, passo 2"
+  }
+  exception 5 "Existência de solicitação marcada para o usuário." {
+    step 1 system "O sistema identifica que existe uma solicitação, com o mesmo procedimento informado, marcada para o mesmo usuário e apresenta as mensagens juntas na tela."
+    step 2 ator "O ator aciona a opção 'Voltar'."
+    step 3 system "O sistema retorna para o FA01, passo 2 apresentando as vagas disponíveis."
+  }
+  exception 6 "Procedimento não regulado pendente na regulação" {
+    step 1 system "O sistema identifica que o procedimento não é regulado e foi encaminhado ao regulador por não haver vaga disponível, porém já possui um mesmo procedimento pendente para este paciente e apresenta as mensagens."
+    step 2 ator "O ator aciona a opção 'Voltar'."
+    step 3 system "O sistema retorna para a tela anterior."
+    step 4 solicitante "conclui a visualização e aguarda a finalização do caso de uso"
+    step 5 system "O fluxo é finalizado."
+  }
+  exception 7 "Sexo do paciente incompatível com o procedimento" {
+    step 1 system "O sistema identifica que o sexo do paciente é incompatível com sexo configurado para o procedimento e apresenta mensagem na tela"
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o Fluxo básico, passo 2"
+  }
+  exception 8 "Idade do paciente incompatível com o procedimento" {
+    step 1 system "O sistema identifica que a idade do paciente é incompatível com a idade configurada para o procedimento e apresenta mensagem na tela"
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o Fluxo básico, passo 2"
+    step 4 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 5 system "O sistema retorna para o passo, conforme situação: Fluxo básico, passo 2 FA03, passo 1"
+  }
+  exception 9 "Retorno não permitido para o procedimento" {
+    step 1 system "O sistema verifica que não é possível realizar retorno de acordo com a configuração do procedimento e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o Fluxo básico, passo 2"
+  }
+  exception 10 "Quantidade máxima de retornos atingida" {
+    step 1 system "O sistema verifica que a quantidade máxima de retornos no período e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o Fluxo básico, passo 2"
+  }
+  exception 11 "Profissional de retorno diferente do profissional da 1º vez" {
+    step 1 system "O sistema identifica que o profissional selecionado para realizar o retorno é diferente do profissional que realizou a consulta de primeira vez e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o FA01, passo 2."
+  }
+  exception 12 "Data de retorno é no mesmo dia da consulta de 1º vez" {
+    step 1 system "O sistema identifica que a data da consulta de retorno é no mesmo dia da data de consulta de primeira vez e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o FA01, passo 2."
+  }
+  exception 13 "Data de retorno é anterior à data de primeira vez" {
+    step 1 system "O sistema verifica que a data da consulta de retorno é menor que a data de consulta de primeira vez e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o FA01, passo 2."
+  }
+  exception 14 "Consulta de 1ª vez inexistente para um ou mais itens" {
+    step 1 system "O sistema identifica que foi selecionado um ou mais itens no retorno do procedimento que não foram selecionados na consulta de primeira vez e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o FA03, passo 1."
+  }
+  exception 15 "Existência de uma marcação recente para o usuário" {
+    step 1 system "O sistema identifica que existe uma marcação dentro do intervalo configurado para o procedimento e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o FA01, passo 2."
+  }
+  exception 16 "Data inválida" {
+    step 1 system "O sistema identifica que a data informada é inválida e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'OK'"
+    step 3 system "O sistema retorna para o Fluxo Básico, passo 3;"
+  }
+  exception 17 "Quantidade de itens selecionados maior que o permitido" {
+    step 1 system "O sistema identifica que a data informada é inválida e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'OK'"
+    step 3 system "O sistema retorna para o FA03, passo 2;"
+  }
+  exception 18 "Nenhum item de grupo selecionado" {
+    step 1 system "O sistema identifica que nenhum item do grupo foi selecionado e apresenta mensagem."
+    step 2 ator "O ator aciona a opção 'OK'"
+    step 3 system "O sistema retorna para o FA03, passo 2;"
+  }
+  exception 19 "Horário de acesso para os municípios pactuados não permitido" {
+    step 1 system "O sistema verifica que existe uma limitação de horário para o município pactuado e apresenta mensagem."
+    step 2 ator "O ator seleciona a opção 'Voltar'"
+    step 3 system "O sistema retorna para o Fluxo Básico, passo 3;"
+  }
+  exception 20 "Solicitação já existente para o usuário." {
+    step 1 system "O sistema verifica que já existe uma solicitação do mesmo procedimento para o mesmo CNS (Paciente); O sistema apresenta a mensagem;"
+    step 2 ator "O ator seleciona a opção 'Voltar';"
+    step 3 system "O sistema retorna ao Fluxo Básico, passo 1."
+  }
+  postCondition "Não se aplica."
+}

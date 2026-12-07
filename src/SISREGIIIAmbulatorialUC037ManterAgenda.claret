@@ -1,0 +1,111 @@
+systemName "SISREG"
+usecase "UC037 – Manter Agenda" {
+  version "1.0" type "Creation" user "author-06" date "26/07/2017"
+  actor administrador "É responsável por realizar a consulta e a impressão dos agendamentos."
+  actor ator "Ator"
+  actor executante "É o responsável por confirmar agendamentos de solicitações de procedimentos realizados em sua central."
+  actor executanteSolicitante "É o responsável por confirmar agendamentos de solicitações de procedimentos realizados em sua central."
+  preCondition "O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado."
+  basic {
+    step 1 ator "Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'"
+    step 2 system "O sistema apresenta os parâmetros de pesquisa da agenda;"
+    step 3 ator "O ator informa os parâmetros de pesquisa da agenda;"
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda"
+    step 5 ator "O ator seleciona a opção 'Consulta' no campo tipo agenda" af[1, 2]
+    step 6 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;"
+    step 7 ator "O ator seleciona a opção OK;"
+    step 8 system "O sistema valida os parâmetros informados;" ef[1, 2, 3, 4, 5, 6, 7, 8]
+    step 9 executante "acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;"
+    step 10 system "O sistema apresenta o resultado da pesquisa conforme parâmetros informados;" ef[9]
+    step 11 executante "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado"
+    step 12 system "O fluxo básico é encerrado."
+  }
+  alternative 1 "Confirmar Agenda" {
+    step 1 ator "O ator seleciona a opção 'confirma';"
+    step 2 system "O sistema valida os parâmetros informados;"
+    step 3 executante "acompanha e prossegue enquanto o sistema apresenta os agendamentos cadastrados;"
+    step 4 system "O sistema apresenta os agendamentos cadastrados;"
+    step 5 ator "O ator informa o código da chave;"
+    step 6 system "O sistema valida a chave digitada;"
+    step 7 executante "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 8 system "O sistema exibe a mensagem;"
+    step 9 executante "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 10 system "O fluxo alternativo é encerrado"
+  }
+  alternative 2 "Imprimir Agenda" {
+    step 1 ator "O ator informa os parâmetros da pesquisa;"
+    step 2 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Listar p/ Impressão';"
+    step 3 ator "O ator seleciona a opção 'Listar p/ Impressão';"
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'OK';"
+    step 5 ator "O ator seleciona a opção 'OK';"
+    step 6 system "O sistema valida os parâmetros informados;"
+    step 7 ator "O ator seleciona a opção imprimir;"
+    step 8 system "O sistema disponibiliza a impressão do(s) agendamento(s) da semana;"
+    step 9 executante "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 10 system "O fluxo alternativo é encerrado."
+  }
+  exception 1 "Erro Inesperado" {
+    step 1 system "O sistema verifica que não foi possível exibir a busca da agenda;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  exception 2 "Data inicial ou Data final não preenchida" {
+    step 1 system "O sistema verifica que a data inicia ou a data final não foi preenchida;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 3 "Data inicial ou Data final inválida" {
+    step 1 system "O sistema verifica que a data inicial ou data final informada é inválida;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 4 "Data inicial deve ser menor ou igual a data final" {
+    step 1 system "O sistema verifica que a data final informada e menor do que a data inicial informada;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 5 "Campos obrigatórios para consultar ou confirmar a agenda" {
+    step 1 system "O sistema verifica que os campos obrigatórios não foram informados;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 6 "Intervalo especificado não pode ser maior que 31 dias" {
+    step 1 system "O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31 dias;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 7 "Agendamento não encontrado" {
+    step 1 system "O sistema verifica que não foi encontrado nenhum agendamento de acordo com a pesquisa realizada;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 executante "O fluxo de exceção é finalizado."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  exception 8 "Intervalo especificado não pode exceder a 7 dias" {
+    step 1 system "O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 7dias;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 9 "Nenhum resultado encontrado" {
+    step 1 system "O sistema verifica que não encontrou nenhum resultado para os parâmetros informados;"
+    step 2 executante "acompanha e prossegue enquanto o sistema exibe a mensagem na tela;"
+    step 3 system "O sistema exibe a mensagem na tela;"
+    step 4 executante "O fluxo exceção é encerrado."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  postCondition "Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos."
+}

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="UC174 – Visualizar Ficha de Autorização">
+  <node_order><![CDATA[0]]></node_order>
+  <details><![CDATA[Test suite automatically generated from CLARET specifications (UFCG)]]></details>
+  <testcase name="TC1 - Basic Flow (Happy Path)">
+    <node_order><![CDATA[1]]></node_order>
+    <externalid><![CDATA[TC1]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Basic Flow (Happy Path)]]></summary>
+    <preconditions><![CDATA[O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a ficha de autorização ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorMunicipal: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna para o caso de uso de origem quando chamado, quando não, o caso de uso é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo básico é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC2 - Alternative Flow 1: Visualizar Ficha de Autorização Reduzida">
+    <node_order><![CDATA[2]]></node_order>
+    <externalid><![CDATA[TC2]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 1: Visualizar Ficha de Autorização Reduzida]]></summary>
+    <preconditions><![CDATA[O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a ficha de autorização ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorMunicipal: seleciona e aciona a opção Visualizar Ficha de Autorização Reduzida]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Ficha Reduzida';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema exibe na tela a ficha de autorização de forma reduzida;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe na tela a ficha de autorização de forma reduzida;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator visualiza a ficha de autorização reduzida;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC3 - Alternative Flow 2: Exibir Lista Detalhada de Telefones">
+    <node_order><![CDATA[3]]></node_order>
+    <externalid><![CDATA[TC3]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 2: Exibir Lista Detalhada de Telefones]]></summary>
+    <preconditions><![CDATA[O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a ficha de autorização ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorMunicipal: seleciona e aciona a opção Exibir Lista Detalhada de Telefones]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Lista detalhada de Telefones';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema exibe na tela (pop-up) lista detalhada de telefones]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe na tela (pop-up) lista detalhada de telefones]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator visualiza tela (pop-up) lista detalhada de telefones;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC4 - Alternative Flow 3: Exibir Histórico de Observações">
+    <node_order><![CDATA[4]]></node_order>
+    <externalid><![CDATA[TC4]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 3: Exibir Histórico de Observações]]></summary>
+    <preconditions><![CDATA[O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a ficha de autorização ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[administradorMunicipal: seleciona e aciona a opção Exibir Histórico de Observações]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Histórico de Observações';]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema exibe tela (pop-up) o histórico de observações de forma reduzida;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema exibe tela (pop-up) o histórico de observações de forma reduzida;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[ator: O ator visualiza a tela (pop-up) de observações;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo alternativo é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="TC5 - Alternative Flow 4: Fechar">
+    <node_order><![CDATA[5]]></node_order>
+    <externalid><![CDATA[TC5]]></externalid>
+    <version><![CDATA[1]]></version>
+    <summary><![CDATA[Alternative Flow 4: Fechar]]></summary>
+    <preconditions><![CDATA[O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.]]></preconditions>
+    <execution_type><![CDATA[1]]></execution_type>
+    <importance><![CDATA[2]]></importance>
+    <steps>
+      <step>
+        <step_number><![CDATA[1]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo]]></actions>
+        <expectedresults><![CDATA[SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[2]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema apresenta a ficha de autorização ambulatorial;]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[3]]></step_number>
+        <actions><![CDATA[ator: O ator selecionar a opção 'Fechar';]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo retorna ao passo FB.2.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[4]]></step_number>
+        <actions><![CDATA[administradorMunicipal: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+        <expectedresults><![CDATA[SYSTEM O sistema retorna para o caso de uso de origem quando chamado, quando não, o caso de uso é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+      <step>
+        <step_number><![CDATA[5]]></step_number>
+        <actions><![CDATA[administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado]]></actions>
+        <expectedresults><![CDATA[SYSTEM O fluxo básico é encerrado.]]></expectedresults>
+        <execution_type><![CDATA[1]]></execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testsuite>

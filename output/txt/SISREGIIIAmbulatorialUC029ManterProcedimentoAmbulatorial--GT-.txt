@@ -1,0 +1,138 @@
+System:	SISREG
+Use Case:	UC029 – Manter Procedimento Ambulatorial	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 9 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+4	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+5	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+6	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+7	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+8	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+9	administrador: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O caso de Uso é finalizado.		
+Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Excluir Procedimento Importado da central			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+4	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+5	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+6	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+7	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+8	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+9	administrador: No passo 12 do fluxo básico, caso o ator queira excluir um procedimento importado na central; O ator seleciona a opção 'Excluir'		SYSTEM O sistema apresenta mensagem;		
+10	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+11	administrador: O ator confirma mensagem;		SYSTEM O sistema exclui o procedimento importado da central;		
+12	administrador: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
+13	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+14	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+15	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+16	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+17	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+18	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+19	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+20	administrador: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O caso de Uso é finalizado.		
+Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Editar Procedimento Importado na central			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+4	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+5	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+6	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+7	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+8	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+9	administrador: No passo 12 do fluxo básico, caso o ator queira alterar parâmetros do procedimento ambulatorial importado na central; O ator edita as informações;		SYSTEM O sistema apresenta mensagem;		
+10	administrador: O ator confirma mensagem;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';		
+11	administrador: O ator seleciona a opção 'Salvar';		SYSTEM O sistema verifica as informações informadas;		
+12	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+13	administrador: O ator confirma mensagem;		SYSTEM O sistema salva as informações editadas;		
+14	administrador: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
+15	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+16	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+17	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+18	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+19	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+20	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+21	administrador: O ator confirma mensagem;		SYSTEM O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;		
+22	administrador: conclui a visualização e aguarda a finalização do caso de uso		SYSTEM O caso de Uso é finalizado.		
+Postcondition:	Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM O sistema valida informação;		
+4	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+5	administrador: O ator confirma mensagem;		SYSTEM O sistema apresenta mensagem;		
+6	administrador: acompanha e prossegue enquanto o sistema grava o procedimento informado;		SYSTEM O sistema grava o procedimento informado;		
+7	administrador: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema apresenta mensagem;		
+8	administrador: O ator confirma mensagem;		SYSTEM Nos passos 12 do fluxo básico, caso ocorra algum erro inesperado em banco de dados; O sistema exibe a mensagem;		
+9	administrador: O ator confirma a operação;		SYSTEM O caso de uso é finalizado.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Escala ativa vinculada ao procedimento			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM No passo [FA01.1] do fluxo alternativo , caso exista escala vinculada ao procedimento; O sistema apresenta mensagem;		
+4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 12 do fluxo básico com as informações do procedimento selecionado.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Procedimento não encontrado na central			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM No passo 5 do fluxo alternativo , caso não exista o procedimento na central; O sistema apresenta mensagem;		
+4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Procedimento não encontrado na base Federal			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM No passo 5 do fluxo alternativo, caso não exista o procedimento na base federal; O sistema apresenta mensagem;		
+4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Procedimento importado na central			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM No passo 5 do fluxo alternativo, caso o procedimento esteja importado na central; O sistema apresenta mensagem;		
+4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 6: Quantidade de retornos superior ao permitido			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;		SYSTEM O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;		
+2	administrador: O ator informa o código interno para importação do procedimento ambulatorial;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';		
+3	administrador: O ator seleciona a opção 'Importar';		SYSTEM No passo [FA02.5] do fluxo alternativo , caso a quantidade de retornos possíveis esteja superior ao permitido; O sistema apresenta mensagem;		
+4	administrador: O ator confirma a mensagem;		SYSTEM O fluxo retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+

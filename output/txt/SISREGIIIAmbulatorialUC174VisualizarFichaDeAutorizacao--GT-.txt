@@ -1,0 +1,56 @@
+System:	SISREG
+Use Case:	UC174 – Visualizar Ficha de Autorização	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 5 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo		SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;		
+2	administrador: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;		SYSTEM O sistema apresenta a ficha de autorização ambulatorial;		
+3	administrador: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
+Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Visualizar Ficha de Autorização Reduzida			Execution Date:	
+Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo		SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;		
+2	administrador: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;		SYSTEM O sistema apresenta a ficha de autorização ambulatorial;		
+3	administrador: seleciona e aciona a opção Visualizar Ficha de Autorização Reduzida		SYSTEM Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Ficha Reduzida';		
+4	administrador: acompanha e prossegue enquanto o sistema exibe na tela a ficha de autorização de forma reduzida;		SYSTEM O sistema exibe na tela a ficha de autorização de forma reduzida;		
+5	ator: O ator visualiza a ficha de autorização reduzida;		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Exibir Lista Detalhada de Telefones			Execution Date:	
+Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo		SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;		
+2	administrador: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;		SYSTEM O sistema apresenta a ficha de autorização ambulatorial;		
+3	administrador: seleciona e aciona a opção Exibir Lista Detalhada de Telefones		SYSTEM Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Lista detalhada de Telefones';		
+4	administrador: acompanha e prossegue enquanto o sistema exibe na tela (pop-up) lista detalhada de telefones		SYSTEM O sistema exibe na tela (pop-up) lista detalhada de telefones		
+5	ator: O ator visualiza tela (pop-up) lista detalhada de telefones;		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Exibir Histórico de Observações			Execution Date:	
+Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo		SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;		
+2	administrador: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;		SYSTEM O sistema apresenta a ficha de autorização ambulatorial;		
+3	administrador: seleciona e aciona a opção Exibir Histórico de Observações		SYSTEM Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Histórico de Observações';		
+4	administrador: acompanha e prossegue enquanto o sistema exibe tela (pop-up) o histórico de observações de forma reduzida;		SYSTEM O sistema exibe tela (pop-up) o histórico de observações de forma reduzida;		
+5	ator: O ator visualiza a tela (pop-up) de observações;		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Fechar			Execution Date:	
+Precondition:	O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	administrador: acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo		SYSTEM Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;		
+2	administrador: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;		SYSTEM O sistema apresenta a ficha de autorização ambulatorial;		
+3	ator: O ator selecionar a opção 'Fechar';		SYSTEM O fluxo retorna ao passo FB.2.		
+4	administrador: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
+Postcondition:	Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida.
+

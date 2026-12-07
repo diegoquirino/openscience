@@ -1,0 +1,151 @@
+System:	SISREG
+Use Case:	UC037 – Manter Agenda	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 12 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema valida os parâmetros informados;		
+5	executante: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;		SYSTEM O sistema apresenta o resultado da pesquisa conforme parâmetros informados;		
+6	executante: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
+Postcondition:	Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Confirmar Agenda			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'confirma';		SYSTEM O sistema valida os parâmetros informados;		
+4	executante: acompanha e prossegue enquanto o sistema apresenta os agendamentos cadastrados;		SYSTEM O sistema apresenta os agendamentos cadastrados;		
+5	ator: O ator informa o código da chave;		SYSTEM O sistema valida a chave digitada;		
+6	executante: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+7	executante: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado		
+Postcondition:	Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Imprimir Agenda			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator informa os parâmetros da pesquisa;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Listar p/ Impressão';		
+4	ator: O ator seleciona a opção 'Listar p/ Impressão';		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'OK';		
+5	ator: O ator seleciona a opção 'OK';		SYSTEM O sistema valida os parâmetros informados;		
+6	ator: O ator seleciona a opção imprimir;		SYSTEM O sistema disponibiliza a impressão do(s) agendamento(s) da semana;		
+7	executante: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso, o perfil executante terá agendas confirmadas e o perfil de administrador poderá apenas pesquisar os agendamentos.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que não foi possível exibir a busca da agenda;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+6	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Data inicial ou Data final não preenchida			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que a data inicia ou a data final não foi preenchida;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Data inicial ou Data final inválida			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que a data inicial ou data final informada é inválida;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Data inicial deve ser menor ou igual a data final			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que a data final informada e menor do que a data inicial informada;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Campos obrigatórios para consultar ou confirmar a agenda			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que os campos obrigatórios não foram informados;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+6	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 6: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31 dias;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 7: Agendamento não encontrado			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que não foi encontrado nenhum agendamento de acordo com a pesquisa realizada;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+6	executante: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 8: Intervalo especificado não pode exceder a 7 dias			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 7dias;		
+5	executante: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+6	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC12	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 9: Nenhum resultado encontrado			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir agendamento cadastrado.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: Quando o ator for Executante ou Executante/Solicitante seleciona o submenu 'Impressão/confirmação de agenda' no menu 'Consultas' Quando o ator for Administrador Municipal seleciona o submenu Agendas do menu 'Consulta Amb'		SYSTEM O sistema apresenta os parâmetros de pesquisa da agenda;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Consulta' no campo tipo agenda		
+3	ator: O ator seleciona a opção 'Consulta' no campo tipo agenda		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+4	ator: O ator seleciona a opção OK;		SYSTEM O sistema valida os parâmetros informados;		
+5	executante: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;		SYSTEM O sistema verifica que não encontrou nenhum resultado para os parâmetros informados;		
+6	executante: acompanha e prossegue enquanto o sistema exibe a mensagem na tela;		SYSTEM O sistema exibe a mensagem na tela;		
+7	executante: O fluxo exceção é encerrado.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+

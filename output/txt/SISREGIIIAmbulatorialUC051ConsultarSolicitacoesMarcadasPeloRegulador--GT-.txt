@@ -1,0 +1,126 @@
+System:	SISREG
+Use Case:	UC051 – Consultar Solicitações Marcadas Pelo Regulador	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 11 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema valida as informações preenchidas.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas		SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.		
+5	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Alterar Status de Aviso			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema valida as informações preenchidas.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas		SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.		
+5	ator: O ator seleciona a opção 'Avisado' na frente da solicitação desejada.		SYSTEM O sistema altera o novo status da solicitação.		
+6	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Visualizar Autorização			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema valida as informações preenchidas.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas		SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.		
+5	ator: O ator seleciona a solicitação que deseja visualizar.		SYSTEM O sistema direciona para o UC174 Visualizar Ficha de Autorização.		
+6	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 3: Limpar			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'Limpar'.		SYSTEM O sistema limpa os campos preenchidos.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 4: Visualizar Solicitação			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema valida as informações preenchidas.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas		SYSTEM O sistema apresenta o resultado da pesquisa conforme as informações preenchidas.		
+5	ator: O ator seleciona a solicitação que deseja visualizar.		SYSTEM O sistema direciona para o UC173 – Visualizar Ficha de Solicitação.		
+6	reguladorAutorizador: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado.
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema verifica que não foi possível exibir a tela de agendados pela regulação.		
+2	reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+3	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Período não preenchido			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema verifica que o período não foi preenchido.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Nenhuma Solicitação marcada pelo regulador encontrada			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema valida as informações preenchidas.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas		SYSTEM O sistema verifica que não foi encontrada nenhuma solicitação de acordo com os parâmetros informados.		
+5	reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+6	reguladorAutorizador: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31dias.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Data inicial ou Data final inválida			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema verifica que a data inicial ou data final informada é inválida.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC11	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 6: Data inicial deve ser menor ou igual à data final			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'.		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa.		
+2	ator: O ator preenche os campos desejados.		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'		
+3	ator: O ator seleciona a opção 'PESQUISAR'.		SYSTEM O sistema verifica que a data final informada e menor do que a data inicial informada.		
+4	reguladorAutorizador: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+5	ator: O ator confirma a operação.		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+

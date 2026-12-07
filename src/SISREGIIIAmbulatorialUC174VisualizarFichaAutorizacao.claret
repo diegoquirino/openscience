@@ -1,0 +1,52 @@
+systemName "SISREG"
+usecase "UC174 – Visualizar Ficha de Autorização" {
+  version "1.0" type "Creation" user "unknown" date "25/03/2022"
+  requirements "PE01 – UC171 – Solicitar Ambulatorial."
+  actor administradorMunicipal "Perfil responsável por visualizar ficha de autorização."
+  actor ator "Ator"
+  actor auditor "Perfil responsável por visualizar ficha de autorização."
+  actor coordenadorDeUnidade "Perfil responsável por visualizar ficha de autorização."
+  actor executanteSolicitante "Perfil responsável por visualizar ficha de autorização."
+  actor reguladorAutorizador "Perfil responsável por visualizar ficha de autorização."
+  actor solicitante "Perfil responsável por visualizar ficha de autorização."
+  preCondition "O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização."
+  basic {
+    step 1 administradorMunicipal "acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo"
+    step 2 system "Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;"
+    step 3 administradorMunicipal "acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;"
+    step 4 system "O sistema apresenta a ficha de autorização ambulatorial;"
+    step 5 administradorMunicipal "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador" af[1, 2, 3, 4]
+    step 6 system "O sistema retorna para o caso de uso de origem quando chamado, quando não, o caso de uso é encerrado."
+    step 7 administradorMunicipal "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado"
+    step 8 system "O fluxo básico é encerrado."
+  }
+  alternative 1 "Visualizar Ficha de Autorização Reduzida" {
+    step 1 administradorMunicipal "seleciona e aciona a opção Visualizar Ficha de Autorização Reduzida"
+    step 2 system "Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Ficha Reduzida';"
+    step 3 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe na tela a ficha de autorização de forma reduzida;"
+    step 4 system "O sistema exibe na tela a ficha de autorização de forma reduzida;"
+    step 5 ator "O ator visualiza a ficha de autorização reduzida;"
+    step 6 system "O fluxo alternativo é encerrado."
+  }
+  alternative 2 "Exibir Lista Detalhada de Telefones" {
+    step 1 administradorMunicipal "seleciona e aciona a opção Exibir Lista Detalhada de Telefones"
+    step 2 system "Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Lista detalhada de Telefones';"
+    step 3 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe na tela (pop-up) lista detalhada de telefones"
+    step 4 system "O sistema exibe na tela (pop-up) lista detalhada de telefones"
+    step 5 ator "O ator visualiza tela (pop-up) lista detalhada de telefones;"
+    step 6 system "O fluxo alternativo é encerrado."
+  }
+  alternative 3 "Exibir Histórico de Observações" {
+    step 1 administradorMunicipal "seleciona e aciona a opção Exibir Histórico de Observações"
+    step 2 system "Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Histórico de Observações';"
+    step 3 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe tela (pop-up) o histórico de observações de forma reduzida;"
+    step 4 system "O sistema exibe tela (pop-up) o histórico de observações de forma reduzida;"
+    step 5 ator "O ator visualiza a tela (pop-up) de observações;"
+    step 6 system "O fluxo alternativo é encerrado."
+  }
+  alternative 4 "Fechar" {
+    step 1 ator "O ator selecionar a opção 'Fechar';"
+    step 2 system "O fluxo retorna ao passo FB.2." bs 5
+  }
+  postCondition "Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida."
+}

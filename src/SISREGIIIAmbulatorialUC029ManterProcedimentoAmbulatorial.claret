@@ -1,0 +1,81 @@
+systemName "SISREG"
+usecase "UC029 – Manter Procedimento Ambulatorial" {
+  version "1.0" type "Creation" user "author-06" date "05/01/2017"
+  actor administrador "É o responsável por importar procedimentos ambulatoriais, bem como realizar sua alteração."
+  preCondition "O Ator precisa estar autenticado no Sistema."
+  basic {
+    step 1 administrador "O Caso de uso inicia quando o ator opta por 'Importar Procedimento Ambulatorial', bem como realizar alteração em seus parâmetros; O ator seleciona a opção 'Procedimentos' no menu denominado 'Cadastro Amb'.;"
+    step 2 system "O sistema apresenta o(s) parâmetro(s) para pesquisa e importação do procedimento ambulatorial;"
+    step 3 administrador "O ator informa o código interno para importação do procedimento ambulatorial;"
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Importar';"
+    step 5 administrador "O ator seleciona a opção 'Importar';"
+    step 6 system "O sistema valida informação;" ef[2, 3, 4, 5, 6]
+    step 7 administrador "aguarda a exibição da mensagem pelo sistema"
+    step 8 system "O sistema apresenta mensagem;"
+    step 9 administrador "O ator confirma mensagem;"
+    step 10 system "O sistema apresenta mensagem;"
+    step 11 administrador "acompanha e prossegue enquanto o sistema grava o procedimento informado;"
+    step 12 system "O sistema grava o procedimento informado;"
+    step 13 administrador "aguarda a exibição da mensagem pelo sistema"
+    step 14 system "O sistema apresenta mensagem;"
+    step 15 administrador "O ator confirma mensagem;"
+    step 16 system "O sistema atualiza e apresenta as informações do procedimento ambulatorial e opção para nova importação: Descrição do Procedimento; Código do Procedimento; Máximo de Retornos Possíveis; Máximo por Marcação; Marcar Somente na Regulação; Sexo Permitido; Intervalo para nova execução; Faixa Etária Permitida; Financeiro; Valor SIA ($); Valor Real ($); Utilizar Valor SIA; Atualizar Valores Automaticamente; Solicitante Envia Diretamente para Regulação; Regulador Respeita Cota da Unidade Solicitante;" ef[1]
+    step 17 administrador "conclui a visualização e aguarda a finalização do caso de uso" af[1, 2]
+    step 18 system "O caso de Uso é finalizado."
+  }
+  alternative 1 "Excluir Procedimento Importado da central" {
+    step 1 administrador "No passo 12 do fluxo básico, caso o ator queira excluir um procedimento importado na central; O ator seleciona a opção 'Excluir'"
+    step 2 system "O sistema apresenta mensagem;"
+    step 3 administrador "O ator confirma mensagem;"
+    step 4 system "O sistema apresenta mensagem;"
+    step 5 administrador "O ator confirma mensagem;"
+    step 6 system "O sistema exclui o procedimento importado da central;"
+    step 7 administrador "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 8 system "O fluxo retorna ao passo 2 do fluxo básico." bs 3
+  }
+  alternative 2 "Editar Procedimento Importado na central" {
+    step 1 administrador "No passo 12 do fluxo básico, caso o ator queira alterar parâmetros do procedimento ambulatorial importado na central; O ator edita as informações;"
+    step 2 system "O sistema apresenta mensagem;"
+    step 3 administrador "O ator confirma mensagem;"
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';"
+    step 5 administrador "O ator seleciona a opção 'Salvar';"
+    step 6 system "O sistema verifica as informações informadas;"
+    step 7 administrador "aguarda a exibição da mensagem pelo sistema"
+    step 8 system "O sistema apresenta mensagem;"
+    step 9 administrador "O ator confirma mensagem;"
+    step 10 system "O sistema salva as informações editadas;"
+    step 11 administrador "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 12 system "O fluxo retorna ao passo 2 do fluxo básico." bs 3
+  }
+  exception 1 "Erro Inesperado" {
+    step 1 system "Nos passos 12 do fluxo básico, caso ocorra algum erro inesperado em banco de dados; O sistema exibe a mensagem;"
+    step 2 administrador "O ator confirma a operação;"
+    step 3 system "O caso de uso é finalizado."
+  }
+  exception 2 "Escala ativa vinculada ao procedimento" {
+    step 1 system "No passo [FA01.1] do fluxo alternativo , caso exista escala vinculada ao procedimento; O sistema apresenta mensagem;"
+    step 2 administrador "O ator confirma a mensagem;"
+    step 3 system "O fluxo retorna ao passo 12 do fluxo básico com as informações do procedimento selecionado."
+  }
+  exception 3 "Procedimento não encontrado na central" {
+    step 1 system "No passo 5 do fluxo alternativo , caso não exista o procedimento na central; O sistema apresenta mensagem;"
+    step 2 administrador "O ator confirma a mensagem;"
+    step 3 system "O fluxo retorna ao passo 2 do fluxo básico."
+  }
+  exception 4 "Procedimento não encontrado na base Federal" {
+    step 1 system "No passo 5 do fluxo alternativo, caso não exista o procedimento na base federal; O sistema apresenta mensagem;"
+    step 2 administrador "O ator confirma a mensagem;"
+    step 3 system "O fluxo retorna ao passo 2 do fluxo básico."
+  }
+  exception 5 "Procedimento importado na central" {
+    step 1 system "No passo 5 do fluxo alternativo, caso o procedimento esteja importado na central; O sistema apresenta mensagem;"
+    step 2 administrador "O ator confirma a mensagem;"
+    step 3 system "O fluxo retorna ao passo 2 do fluxo básico."
+  }
+  exception 6 "Quantidade de retornos superior ao permitido" {
+    step 1 system "No passo [FA02.5] do fluxo alternativo , caso a quantidade de retornos possíveis esteja superior ao permitido; O sistema apresenta mensagem;"
+    step 2 administrador "O ator confirma a mensagem;"
+    step 3 system "O fluxo retorna ao passo 2 do fluxo básico."
+  }
+  postCondition "Ao final deste caso de uso, o administrador terá procedimentos com tetos cadastrados."
+}

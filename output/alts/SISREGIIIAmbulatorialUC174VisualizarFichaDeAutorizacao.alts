@@ -1,0 +1,80 @@
+ALTS_SPECIFICATION "UC174 – Visualizar Ficha de Autorização" {
+  VERSION: "1.0"
+  PRE_CONDITION: "O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização."
+  POST_CONDITION: "Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida."
+
+  ACTORS {
+    administrador: "Perfil responsável por visualizar ficha de autorização."
+    ator: "Ator"
+    coordenadorDeUnidade: "Perfil responsável por visualizar ficha de autorização."
+    executanteSolicitante: "Perfil responsável por visualizar ficha de autorização."
+    reguladorAutorizador: "Perfil responsável por visualizar ficha de autorização."
+    solicitante: "Perfil responsável por visualizar ficha de autorização."
+    videofonista: "Perfil responsável por visualizar ficha de autorização."
+  }
+
+  STATES {
+    S_INIT [initial, guard: "O ator deve está autenticado no sistema e possuir um dos perfis acima citados; Um dos casos abaixo deve ser executado antes da exibição da ficha de autorização."]
+    S_BF_1 [flow: "basic", actor: "administrador", action: "acessa a funcionalidade e solicita que o sistema este fluxo inicia-se quando o chamado é disparado ou pelo"]
+    S_BF_2 [flow: "basic", actor: "system", action: "Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;"]
+    S_BF_3 [flow: "basic", actor: "administrador", action: "acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;"]
+    S_BF_4 [flow: "basic", actor: "system", action: "O sistema apresenta a ficha de autorização ambulatorial;"]
+    S_BF_5 [flow: "basic", actor: "administrador", action: "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado", branches_af: [1, 2, 3, 4]]
+    S_BF_6 [flow: "basic", actor: "system", action: "O fluxo básico é encerrado."]
+    S_AF1_1 [flow: "alternative_1", description: "Visualizar Ficha de Autorização Reduzida", actor: "administrador", action: "seleciona e aciona a opção Visualizar Ficha de Autorização Reduzida"]
+    S_AF1_2 [flow: "alternative_1", description: "Visualizar Ficha de Autorização Reduzida", actor: "system", action: "Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Ficha Reduzida';"]
+    S_AF1_3 [flow: "alternative_1", description: "Visualizar Ficha de Autorização Reduzida", actor: "administrador", action: "acompanha e prossegue enquanto o sistema exibe na tela a ficha de autorização de forma reduzida;"]
+    S_AF1_4 [flow: "alternative_1", description: "Visualizar Ficha de Autorização Reduzida", actor: "system", action: "O sistema exibe na tela a ficha de autorização de forma reduzida;"]
+    S_AF1_5 [flow: "alternative_1", description: "Visualizar Ficha de Autorização Reduzida", actor: "ator", action: "O ator visualiza a ficha de autorização reduzida;"]
+    S_AF1_6 [flow: "alternative_1", description: "Visualizar Ficha de Autorização Reduzida", actor: "system", action: "O fluxo alternativo é encerrado."]
+    S_AF2_1 [flow: "alternative_2", description: "Exibir Lista Detalhada de Telefones", actor: "administrador", action: "seleciona e aciona a opção Exibir Lista Detalhada de Telefones"]
+    S_AF2_2 [flow: "alternative_2", description: "Exibir Lista Detalhada de Telefones", actor: "system", action: "Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Lista detalhada de Telefones';"]
+    S_AF2_3 [flow: "alternative_2", description: "Exibir Lista Detalhada de Telefones", actor: "administrador", action: "acompanha e prossegue enquanto o sistema exibe na tela (pop-up) lista detalhada de telefones"]
+    S_AF2_4 [flow: "alternative_2", description: "Exibir Lista Detalhada de Telefones", actor: "system", action: "O sistema exibe na tela (pop-up) lista detalhada de telefones"]
+    S_AF2_5 [flow: "alternative_2", description: "Exibir Lista Detalhada de Telefones", actor: "ator", action: "O ator visualiza tela (pop-up) lista detalhada de telefones;"]
+    S_AF2_6 [flow: "alternative_2", description: "Exibir Lista Detalhada de Telefones", actor: "system", action: "O fluxo alternativo é encerrado."]
+    S_AF3_1 [flow: "alternative_3", description: "Exibir Histórico de Observações", actor: "administrador", action: "seleciona e aciona a opção Exibir Histórico de Observações"]
+    S_AF3_2 [flow: "alternative_3", description: "Exibir Histórico de Observações", actor: "system", action: "Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Histórico de Observações';"]
+    S_AF3_3 [flow: "alternative_3", description: "Exibir Histórico de Observações", actor: "administrador", action: "acompanha e prossegue enquanto o sistema exibe tela (pop-up) o histórico de observações de forma reduzida;"]
+    S_AF3_4 [flow: "alternative_3", description: "Exibir Histórico de Observações", actor: "system", action: "O sistema exibe tela (pop-up) o histórico de observações de forma reduzida;"]
+    S_AF3_5 [flow: "alternative_3", description: "Exibir Histórico de Observações", actor: "ator", action: "O ator visualiza a tela (pop-up) de observações;"]
+    S_AF3_6 [flow: "alternative_3", description: "Exibir Histórico de Observações", actor: "system", action: "O fluxo alternativo é encerrado."]
+    S_AF4_1 [flow: "alternative_4", description: "Fechar", actor: "ator", action: "O ator selecionar a opção 'Fechar';"]
+    S_AF4_2 [flow: "alternative_4", description: "Fechar", actor: "system", action: "O fluxo retorna ao passo FB.2.", returns_to_bf: 5]
+    S_END [terminal, guard: "Ao finalizar esse caso de uso o ator pode visualizar a ficha de autorização de forma completa ou reduzida."]
+  }
+
+  TRANSITIONS {
+    S_INIT -> S_BF_1 [trigger: "Start"]
+    S_BF_1 -> S_BF_2 [event: "system: Este fluxo inicia-se quando o chamado é disparado ou pelo UC019, UC170, UC171 ou UC051 ou UC053;"]
+    S_BF_2 -> S_BF_3 [event: "administrador: acompanha e prossegue enquanto o sistema apresenta a ficha de autorização ambulatorial;"]
+    S_BF_3 -> S_BF_4 [event: "system: O sistema apresenta a ficha de autorização ambulatorial;"]
+    S_BF_4 -> S_BF_5 [event: "administrador: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado"]
+    S_BF_5 -> S_BF_6 [event: "system: O fluxo básico é encerrado."]
+    S_BF_5 -> S_AF1_1 [branch: "AF_1 - Visualizar Ficha de Autorização Reduzida"]
+    S_BF_5 -> S_AF2_1 [branch: "AF_2 - Exibir Lista Detalhada de Telefones"]
+    S_BF_5 -> S_AF3_1 [branch: "AF_3 - Exibir Histórico de Observações"]
+    S_BF_5 -> S_AF4_1 [branch: "AF_4 - Fechar"]
+    S_BF_6 -> S_END [event: "Complete"]
+    S_AF1_1 -> S_AF1_2 [event: "system: Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Ficha Reduzida';"]
+    S_AF1_2 -> S_AF1_3 [event: "administrador: acompanha e prossegue enquanto o sistema exibe na tela a ficha de autorização de forma reduzida;"]
+    S_AF1_3 -> S_AF1_4 [event: "system: O sistema exibe na tela a ficha de autorização de forma reduzida;"]
+    S_AF1_4 -> S_AF1_5 [event: "ator: O ator visualiza a ficha de autorização reduzida;"]
+    S_AF1_5 -> S_AF1_6 [event: "system: O fluxo alternativo é encerrado."]
+    S_AF1_6 -> S_END [event: "Complete"]
+    S_AF2_1 -> S_AF2_2 [event: "system: Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Lista detalhada de Telefones';"]
+    S_AF2_2 -> S_AF2_3 [event: "administrador: acompanha e prossegue enquanto o sistema exibe na tela (pop-up) lista detalhada de telefones"]
+    S_AF2_3 -> S_AF2_4 [event: "system: O sistema exibe na tela (pop-up) lista detalhada de telefones"]
+    S_AF2_4 -> S_AF2_5 [event: "ator: O ator visualiza tela (pop-up) lista detalhada de telefones;"]
+    S_AF2_5 -> S_AF2_6 [event: "system: O fluxo alternativo é encerrado."]
+    S_AF2_6 -> S_END [event: "Complete"]
+    S_AF3_1 -> S_AF3_2 [event: "system: Este fluxo inicia-se quando o ator seleciona a opção 'Exibir Histórico de Observações';"]
+    S_AF3_2 -> S_AF3_3 [event: "administrador: acompanha e prossegue enquanto o sistema exibe tela (pop-up) o histórico de observações de forma reduzida;"]
+    S_AF3_3 -> S_AF3_4 [event: "system: O sistema exibe tela (pop-up) o histórico de observações de forma reduzida;"]
+    S_AF3_4 -> S_AF3_5 [event: "ator: O ator visualiza a tela (pop-up) de observações;"]
+    S_AF3_5 -> S_AF3_6 [event: "system: O fluxo alternativo é encerrado."]
+    S_AF3_6 -> S_END [event: "Complete"]
+    S_AF4_1 -> S_AF4_2 [event: "system: O fluxo retorna ao passo FB.2."]
+    S_AF4_2 -> S_BF_5 [resume_basic_flow: 5]
+  }
+}

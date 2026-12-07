@@ -1,0 +1,106 @@
+systemName "SISREG"
+usecase "UC075 – Importar Procedimento Ambulatorial" {
+  version "1.0" type "Creation" user "author-05" date "11/11/2015"
+  actor administradorFederal "Ator responsável por consultar, detalhar, importar, alterar ou excluir um procedimento ambulatorial."
+  preCondition "O Ator precisa estar autenticado no Sistema."
+  basic {
+    step 1 administradorFederal "O Ator aciona o menu 'Cadastro' 'Procedimentos'."
+    step 2 system "O Sistema apresenta o(s) filtro(s) para pesquisa."
+    step 3 administradorFederal "O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'."
+    step 4 system "O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s)."
+    step 5 administradorFederal "acompanha e prossegue enquanto o sistema o caso de uso é encerrado" af[1, 2, 3, 4, 5, 6, 7, 8]
+    step 6 system "O caso de uso é encerrado." ef[1, 2, 3, 4, 5]
+  }
+  alternative 1 "Importar procedimento ambulatorial" {
+    step 1 administradorFederal "No passo 4 do fluxo básico, caso o ator queira importar um procedimento ambulatorial do SIGTAP; O Ator seleciona a opção 'Importar' na célula em que o procedimento esta disponível para importação;"
+    step 2 system "O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"
+    step 3 administradorFederal "O Ator informa um código interno para o procedimento ambulatorial;"
+    step 4 system "O Sistema habilita o botão 'Importar';"
+    step 5 administradorFederal "aguarda a exibição da mensagem pelo sistema"
+    step 6 system "O Sistema apresenta mensagem;"
+    step 7 administradorFederal "O Ator confirma a mensagem;"
+    step 8 system "O Sistema apresenta mensagem;"
+    step 9 administradorFederal "O Ator confirma a mensagem;"
+    step 10 system "O fluxo retorna ao passo [FA01.2] do fluxo alternativo ."
+  }
+  alternative 2 "Detalhar procedimento ambulatorial" {
+    step 1 administradorFederal "No passo 2 do fluxo básico, caso o ator queira detalhar informações de importação do procedimento ambulatorial; O Ator seleciona a opção 'Detalhar' disponível no canto superior da tela de informações do procedimento;"
+    step 2 system "O Sistema apresenta a lista de informações referente as importações do procedimento realizadas;"
+    step 3 administradorFederal "conclui a visualização e aguarda a finalização do caso de uso"
+    step 4 system "O fluxo alternativo é finalizado."
+  }
+  alternative 3 "Alterar procedimento ambulatorial" {
+    step 1 administradorFederal "Nos passos [FA02.2] e [FA08.1] do fluxo alternativo, caso o ator queira alterar um procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Editar' disponível na célula do procedimento ambulatorial que deseja alterar;"
+    step 2 system "O Sistema recupera e apresenta a tela com os parâmetros do procedimento selecionado;"
+    step 3 administradorFederal "O Ator altera a descrição do procedimento;"
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'Salvar';"
+    step 5 administradorFederal "O Ator seleciona a opção 'Salvar';"
+    step 6 system "O Sistema apresenta mensagem;"
+    step 7 administradorFederal "O Ator confirma a mensagem;"
+    step 8 system "O Sistema apresenta mensagem;"
+    step 9 administradorFederal "O Ator confirma a mensagem;"
+    step 10 system "O fluxo retorna ao passo [FA03.2] do fluxo alternativo ."
+  }
+  alternative 4 "Excluir procedimento ambulatorial" {
+    step 1 administradorFederal "Nos passos [FA03.2] e [FA08.1] do fluxo alternativo, caso o ator queira excluir o procedimento ambulatorial do SIGTAP importado no Sistema; O Ator seleciona a opção 'Excluir';"
+    step 2 system "O Sistema apresenta mensagem;"
+    step 3 administradorFederal "O Ator confirma a mensagem;"
+    step 4 system "O Sistema apresenta mensagem;"
+    step 5 administradorFederal "O Ator confirma a mensagem;"
+    step 6 system "O fluxo retorna ao passo 2 do fluxo básico." bs 3
+  }
+  alternative 5 "Voltar" {
+    step 1 administradorFederal "Nos passos [FA03.2] e [FA08.1]do fluxo alternativo, caso o ator queira voltar a tela inicial da funcionalidade; O Ator seleciona a opção 'Voltar';"
+    step 2 system "O fluxo retorna ao passo 2 do fluxo básico ." bs 3
+  }
+  alternative 6 "Sugerir número para procedimento interno" {
+    step 1 administradorFederal "No passo [FA01.3] do fluxo alternativo, caso o ator queira que O Sistema sugira dígitos para o código interno do procedimento ambulatorial; O Ator seleciona a opção 'Sugerir';"
+    step 2 system "O Sistema preenche o campo com os dígitos faltantes;"
+    step 3 administradorFederal "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
+    step 4 system "O fluxo retorna ao passo [FA01.4] do fluxo alternativo ."
+  }
+  alternative 7 "Cancelar" {
+    step 1 administradorFederal "Nos passos [FA01.6] e [FA08.9] do fluxo alternativo, caso o ator queira cancelar a operação; O Ator seleciona a opção 'Cancelar';"
+    step 2 system "O Sistema mantem na tela de origem."
+  }
+  alternative 8 "Alterar código unificado" {
+    step 1 administradorFederal "No passo [FA03.2] do fluxo alternativo, caso o ator queira alterar o código unificado de um procedimento importado no nível federal; O Ator seleciona a opção 'Alterar';"
+    step 2 system "O Sistema apresenta o(s) filtro(s) para pesquisa."
+    step 3 administradorFederal "O Ator informa os filtros para pesquisa e seleciona a opção 'Consultar'."
+    step 4 system "O Sistema recupera e apresenta os dados conforme o(s) parâmetro(s) informado(s)."
+    step 5 administradorFederal "O Ator seleciona a opção 'Selecionar' na célula em que o procedimento esta disponível alteração;"
+    step 6 system "O Sistema apresenta os dados do procedimento selecionado;"
+    step 7 administradorFederal "O Ator seleciona a opção 'Salvar';"
+    step 8 system "O Sistema apresenta mensagem;"
+    step 9 administradorFederal "O Ator confirma a mensagem;"
+    step 10 system "O Sistema apresenta mensagem;"
+    step 11 administradorFederal "O Ator confirma a mensagem;"
+    step 12 system "O fluxo retorna ao passo 2 do fluxo básico ." bs 3
+  }
+  exception 1 "Erro não esperado ao excluir o procedimento." {
+    step 1 system "No passo [FA04.3] do fluxo alternativo, caso o procedimento importado possuir outros relacionamentos no Sistema com exceção da escala, teto e importação em outras centrais; O Sistema apresenta mensagem;"
+    step 2 administradorFederal "O Ator confirma mensagem;"
+    step 3 system "O Sistema retorna ao passo [FA03.2] do fluxo alternativo ."
+  }
+  exception 2 "Código interno já existente" {
+    step 1 system "No passo [FA04.3] do fluxo alternativo, caso o código interno informado pelo Ator já tenha no banco de dados; O Sistema apresenta mensagem;"
+    step 2 administradorFederal "O Ator confirma mensagem;"
+    step 3 system "O Sistema retorna ao passo [FA03.2] do fluxo alternativo ."
+  }
+  exception 3 "Procedimento importado em uma ou mais centrais de regulação" {
+    step 1 system "No passo [FA04.3] do fluxo alternativo, caso o código interno informado pelo Ator já tenha no banco de dados; O Sistema apresenta mensagem;"
+    step 2 administradorFederal "O Ator confirma mensagem;"
+    step 3 system "O Sistema retorna ao passo [FA03.2] do fluxo alternativo ."
+  }
+  exception 4 "Procedimento possui escala cadastrada" {
+    step 1 system "No passo [FA04.3] do fluxo alternativo, caso o código interno informado pelo ator já tenha no banco de dados; O Sistema apresenta mensagem;"
+    step 2 administradorFederal "O Ator confirma mensagem;"
+    step 3 system "O Sistema retorna ao passo [FA03.2] do fluxo alternativo ."
+  }
+  exception 5 "Procedimento possui teto cadastrado" {
+    step 1 system "No passo [FA04.3] do fluxo alternativo, caso o código interno informado pelo Ator já tenha no banco de dados; O Sistema apresenta mensagem;"
+    step 2 administradorFederal "O Ator confirma mensagem;"
+    step 3 system "O Sistema retorna ao passo [FA03.2] do fluxo alternativo ."
+  }
+  postCondition "Procedimento ambulatorial disponível no SIGTAP importado no Sistema."
+}

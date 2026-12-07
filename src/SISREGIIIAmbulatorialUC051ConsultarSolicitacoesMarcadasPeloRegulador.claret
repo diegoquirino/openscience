@@ -1,0 +1,91 @@
+systemName "SISREG"
+usecase "UC051 – Consultar Solicitações Marcadas Pelo Regulador" {
+  version "1.0" type "Creation" user "author-06" date "23/03/2018"
+  requirements "PE01 – UC174 Visualizar Ficha de Autorização. PE02 – UC173 Visualizar Ficha de Solicitação."
+  actor administradorMunicipal "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
+  actor ator "Ator"
+  actor coordenadorDeUnidade "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
+  actor executanteSolicitante "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
+  actor reguladorAutorizador "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
+  actor solicitante "Ator responsável por consultar solicitações marcadas e/ou avisar o paciente."
+  preCondition "O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES. Deve existir solicitação autorizada pelo regulador e/ou marcações de procedimentos não regulados feitos pelo solicitante."
+  basic {
+    step 1 ator "O ator seleciona a opção 'Agendados Pela Regulação' no menu denominado 'Consulta AMB'."
+    step 2 system "O sistema apresenta a tela para inserir os parâmetros de pesquisa." ef[1]
+    step 3 ator "O ator preenche os campos desejados."
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção 'PESQUISAR'"
+    step 5 ator "O ator seleciona a opção 'PESQUISAR'." af[3]
+    step 6 system "O sistema valida as informações preenchidas." ef[2, 4, 5, 6]
+    step 7 reguladorAutorizador "acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme as informações preenchidas"
+    step 8 system "O sistema apresenta o resultado da pesquisa conforme as informações preenchidas." ef[3]
+    step 9 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado" af[1, 2, 4]
+    step 10 system "O fluxo básico é encerrado."
+  }
+  alternative 1 "Alterar Status de Aviso" {
+    step 1 ator "O ator seleciona a opção 'Avisado' na frente da solicitação desejada."
+    step 2 system "O sistema altera o novo status da solicitação."
+    step 3 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 4 system "O fluxo alternativo é encerrado."
+  }
+  alternative 2 "Visualizar Autorização" {
+    step 1 ator "O ator seleciona a solicitação que deseja visualizar."
+    step 2 system "O sistema direciona para o UC174 Visualizar Ficha de Autorização."
+    step 3 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 4 system "O fluxo alternativo é encerrado."
+  }
+  alternative 3 "Limpar" {
+    step 1 ator "O ator seleciona a opção 'Limpar'."
+    step 2 system "O sistema limpa os campos preenchidos."
+    step 3 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 4 system "O fluxo alternativo é encerrado."
+  }
+  alternative 4 "Visualizar Solicitação" {
+    step 1 ator "O ator seleciona a solicitação que deseja visualizar."
+    step 2 system "O sistema direciona para o UC173 – Visualizar Ficha de Solicitação."
+    step 3 reguladorAutorizador "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 4 system "O fluxo alternativo é encerrado."
+  }
+  exception 1 "Erro Inesperado" {
+    step 1 system "O sistema verifica que não foi possível exibir a tela de agendados pela regulação."
+    step 2 reguladorAutorizador "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  exception 2 "Período não preenchido" {
+    step 1 system "O sistema verifica que o período não foi preenchido."
+    step 2 reguladorAutorizador "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 3 "Nenhuma Solicitação marcada pelo regulador encontrada" {
+    step 1 system "O sistema verifica que não foi encontrada nenhuma solicitação de acordo com os parâmetros informados."
+    step 2 reguladorAutorizador "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 reguladorAutorizador "O fluxo de exceção é finalizado."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  exception 4 "Intervalo especificado não pode ser maior que 31 dias" {
+    step 1 system "O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31dias."
+    step 2 reguladorAutorizador "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 5 "Data inicial ou Data final inválida" {
+    step 1 system "O sistema verifica que a data inicial ou data final informada é inválida."
+    step 2 reguladorAutorizador "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 6 "Data inicial deve ser menor ou igual à data final" {
+    step 1 system "O sistema verifica que a data final informada e menor do que a data inicial informada."
+    step 2 reguladorAutorizador "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  postCondition "Ao final deste caso de uso ator terá visualizado marcações autorizadas e/ou status atualizado se o paciente foi avisado."
+}

@@ -1,0 +1,86 @@
+systemName "SISREG"
+usecase "UC053 – Consultar Solicitações Marcadas Pela Fila de Espera" {
+  version "1.0" type "Creation" user "unknown" date "09/02/2017"
+  requirements "PE01 – UC174 Visualizar Ficha de Autorização."
+  actor administradorMunicipal "Ator responsável por consultar solicitações marcadas pela fila de espera e/ou alterar o status do paciente para avisado."
+  actor ator "Ator"
+  actor coordenadorDeUnidade "Ator responsável por consultar solicitações marcadas pela fila de espera e/ou alterar o status do paciente para avisado."
+  actor executanteSolicitante "Ator responsável por consultar solicitações marcadas pela fila de espera e/ou alterar o status do paciente para avisado."
+  actor reguladorAutorizador "Ator responsável por consultar solicitações marcadas pela fila de espera e/ou alterar o status do paciente para avisado."
+  actor solicitante "Ator responsável por consultar solicitações marcadas pela fila de espera e/ou alterar o status do paciente para avisado."
+  preCondition "O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES."
+  basic {
+    step 1 ator "O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;"
+    step 2 system "O sistema apresenta a tela para inserir os parâmetros de pesquisa;" ef[1]
+    step 3 ator "O ator informa os parâmetros de pesquisa da agenda;"
+    step 4 system "registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;"
+    step 5 ator "O ator seleciona a opção OK;"
+    step 6 system "O sistema valida os parâmetros informados;" ef[2, 3, 4, 5, 6]
+    step 7 administradorMunicipal "acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;"
+    step 8 system "O sistema apresenta o resultado da pesquisa conforme parâmetros informados;" ef[7]
+    step 9 administradorMunicipal "acompanha e prossegue enquanto o sistema o fluxo básico é encerrado" af[1, 2]
+    step 10 system "O fluxo básico é encerrado."
+  }
+  alternative 1 "Alterar Status de Aviso" {
+    step 1 ator "O ator seleciona a opção 'Avisado' da solicitação desejada;"
+    step 2 system "O sistema altera o novo status da solicitação;"
+    step 3 administradorMunicipal "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 4 system "O fluxo alternativo é encerrado."
+  }
+  alternative 2 "Visualizar Autorização" {
+    step 1 ator "O ator seleciona a autorização que deseja visualizar;"
+    step 2 system "O sistema direcionar a para o UC174 Visualizar Ficha de Autorização;"
+    step 3 administradorMunicipal "acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado"
+    step 4 system "O fluxo alternativo é encerrado."
+  }
+  exception 1 "Erro Inesperado" {
+    step 1 system "O sistema verifica que não foi possível exibir a tela de agendados pela fila de espera;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 ator "O ator confirma a operação."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  exception 2 "Data não preenchida" {
+    step 1 system "O sistema verifica que a data inicial não foi preenchida;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 3 do fluxo básico."
+  }
+  exception 3 "Período não preenchido" {
+    step 1 system "O sistema verifica que o período não foi preenchido;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 4 "Intervalo especificado não pode ser maior que 31 dias" {
+    step 1 system "O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31dias;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 3 do fluxo básico."
+  }
+  exception 5 "Data inválida" {
+    step 1 system "O sistema verifica que a data inicial ou data final informada é inválida;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 3 do fluxo básico."
+  }
+  exception 6 "Data inicial deve ser menor ou igual à data final" {
+    step 1 system "O sistema verifica que a data final informada e menor do que a data inicial informada;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem;"
+    step 3 system "O sistema exibe a mensagem;"
+    step 4 ator "O ator confirma a operação;"
+    step 5 system "O sistema retorna ao passo 2 do fluxo básico."
+  }
+  exception 7 "Nenhuma Solicitação marcada pela fila de espera encontrada" {
+    step 1 system "O sistema verifica que não foi encontrada nenhuma solicitação de acordo com os parâmetros informados;"
+    step 2 administradorMunicipal "acompanha e prossegue enquanto o sistema exibe a mensagem"
+    step 3 system "O sistema exibe a mensagem."
+    step 4 administradorMunicipal "O fluxo de exceção é finalizado."
+    step 5 system "encerra o tratamento da exceção"
+  }
+  postCondition "Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado."
+}

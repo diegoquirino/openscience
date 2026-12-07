@@ -1,0 +1,115 @@
+System:	SISREG
+Use Case:	UC053 – Consultar Solicitações Marcadas Pela Fila de Espera	Version:	1.0
+Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 10 test case(s)	Creation Date:	06/12/2026
+
+Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
+Description:	Basic Flow (Happy Path)			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema valida os parâmetros informados;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;		SYSTEM O sistema apresenta o resultado da pesquisa conforme parâmetros informados;		
+5	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo básico é encerrado		SYSTEM O fluxo básico é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
+
+Test Case ID:	TC2	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 1: Alterar Status de Aviso			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema valida os parâmetros informados;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;		SYSTEM O sistema apresenta o resultado da pesquisa conforme parâmetros informados;		
+5	ator: O ator seleciona a opção 'Avisado' da solicitação desejada;		SYSTEM O sistema altera o novo status da solicitação;		
+6	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
+
+Test Case ID:	TC3	Priority (low,medium,high):		Executed by:	
+Description:	Alternative Flow 2: Visualizar Autorização			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema valida os parâmetros informados;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;		SYSTEM O sistema apresenta o resultado da pesquisa conforme parâmetros informados;		
+5	ator: O ator seleciona a autorização que deseja visualizar;		SYSTEM O sistema direcionar a para o UC174 Visualizar Ficha de Autorização;		
+6	administradorMunicipal: acompanha e prossegue enquanto o sistema o fluxo alternativo é encerrado		SYSTEM O fluxo alternativo é encerrado.		
+Postcondition:	Ao final deste caso de uso ator terá visualizado solicitações marcadas pela fila de espera e/ou status atualizado.
+
+Test Case ID:	TC4	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 1: Erro Inesperado			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema verifica que não foi possível exibir a tela de agendados pela fila de espera;		
+2	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+3	ator: O ator confirma a operação.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC5	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 2: Data não preenchida			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que a data inicial não foi preenchida;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 3: Período não preenchido			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que o período não foi preenchido;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC7	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 4: Intervalo especificado não pode ser maior que 31 dias			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que o intervalo entre a data inicial e a data final informado é maior que 31dias;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC8	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 5: Data inválida			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que a data inicial ou data final informada é inválida;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 3 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC9	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 6: Data inicial deve ser menor ou igual à data final			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema verifica que a data final informada e menor do que a data inicial informada;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem;		SYSTEM O sistema exibe a mensagem;		
+5	ator: O ator confirma a operação;		SYSTEM O sistema retorna ao passo 2 do fluxo básico.		
+Postcondition:	Flow interrupted due to exception / error
+
+Test Case ID:	TC10	Priority (low,medium,high):		Executed by:	
+Description:	Exception Flow 7: Nenhuma Solicitação marcada pela fila de espera encontrada			Execution Date:	
+Precondition:	O Ator precisa estar autenticado no Sistema. As informações de especialidade/clínica e unidade devem ter sido importadas da base do CNES.
+#	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
+1	ator: O ator seleciona a opção Agendados Pela Fila de Espera no menu denominado Consulta Amb;		SYSTEM O sistema apresenta a tela para inserir os parâmetros de pesquisa;		
+2	ator: O ator informa os parâmetros de pesquisa da agenda;		SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário seleciona a opção OK;		
+3	ator: O ator seleciona a opção OK;		SYSTEM O sistema valida os parâmetros informados;		
+4	administradorMunicipal: acompanha e prossegue enquanto o sistema apresenta o resultado da pesquisa conforme parâmetros informados;		SYSTEM O sistema verifica que não foi encontrada nenhuma solicitação de acordo com os parâmetros informados;		
+5	administradorMunicipal: acompanha e prossegue enquanto o sistema exibe a mensagem		SYSTEM O sistema exibe a mensagem.		
+6	administradorMunicipal: O fluxo de exceção é finalizado.		SYSTEM encerra o tratamento da exceção		
+Postcondition:	Flow interrupted due to exception / error
+
