@@ -1,6 +1,6 @@
 systemName "SISREG"
 usecase "UC171 – Solicitar Ambulatorial" {
-  version "3.0" type "Modification" user "author-06" date "05/04/2018"
+  version "4.0" type "Modification" user "author-06" date "06/12/2026"
   requirements "PI01 – UC174 – Visualizar Ficha de Autorização PI02 – UC173 – Visualizar Ficha de Solicitação PI03 – UC169 – Manter Paciente no CadSus Web"
   actor ator "Ator"
   actor executanteSolicitante "Perfil responsável por solicitar e ou agendar procedimentos ambulatoriais."
@@ -25,7 +25,7 @@ usecase "UC171 – Solicitar Ambulatorial" {
     step 3 solicitante "aguarda a exibição da mensagem pelo sistema"
     step 4 system "O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem. Quando não existir vagas o sistema deve apresentar a mensagem."
     step 5 ator "O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos."
-    step 6 system "O sistema direciona para o UC 174 Visualizar ficha de Autorização."
+    step 6 system "O sistema direciona para o UC174 - Visualizar ficha de Autorização."
     step 7 solicitante "acompanha e prossegue enquanto o sistema o Fluxo é encerrado"
     step 8 system "O Fluxo é encerrado."
   }
@@ -40,8 +40,8 @@ usecase "UC171 – Solicitar Ambulatorial" {
     step 8 system "O sistema apresenta a tela para a realização da solicitação;"
     step 9 ator "O ator altera/preenche as informações necessárias e seleciona a opção 'REGULAÇÃO' e aciona a opção 'Enviar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior."
     step 10 system "O sistema valida as informações inseridas."
-    step 11 solicitante "acompanha e prossegue enquanto o sistema direciona para o UC 173 Visualizar ficha de Solicitação;"
-    step 12 system "O sistema direciona para o UC 173 Visualizar ficha de Solicitação;"
+    step 11 solicitante "acompanha e prossegue enquanto o sistema direciona para o UC173 - Visualizar ficha de Solicitação;"
+    step 12 system "O sistema direciona para o UC173 - Visualizar ficha de Solicitação;"
     step 13 solicitante "acompanha e prossegue enquanto o sistema o Fluxo é encerrado"
     step 14 system "O Fluxo é encerrado."
   }
@@ -57,17 +57,17 @@ usecase "UC171 – Solicitar Ambulatorial" {
     step 1 solicitante "seleciona e aciona a opção Procedimento Regulado Perfil Regulador"
     step 2 system "O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem."
     step 3 ator "O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos."
-    step 4 system "O sistema direciona para o UC 174 Visualizar ficha de Autorização."
+    step 4 system "O sistema direciona para o UC174 - Visualizar ficha de Autorização."
     step 5 solicitante "acompanha e prossegue enquanto o sistema o Fluxo é encerrado"
     step 6 system "O Fluxo é encerrado."
   }
-  alternative 5 "Procedimento não regulado encaminhado ao regulador" {
-    step 1 solicitante "seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador"
+  alternative 5 "Procedimento não regulado encaminhado ao regulador/fila de espera." {
+    step 1 solicitante "seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador/fila de espera."
     step 2 system "O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'."
     step 3 ator "O ator aciona a opção 'Solicitar'."
     step 4 system "O sistema apresenta a tela para a realização da solicitação;"
     step 5 ator "O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar'"
-    step 6 system "O sistema direciona para o UC 173 Visualizar ficha de Solicitação;"
+    step 6 system "O sistema direciona para o UC173 - Visualizar ficha de Solicitação;"
     step 7 solicitante "toma ciência da informação exibida e aguarda o retorno ao fluxo chamador"
     step 8 system "O sistema retorna para o passo, conforme situação: FA02 passo 5 para solicitar regulação;"
   }
@@ -87,7 +87,7 @@ usecase "UC171 – Solicitar Ambulatorial" {
     step 5 system "O sistema retorna para o passo, conforme origem: Fluxo Básico, passo 3; Fluxo FA02, passo 6; Fluxo FA03, passo 2."
   }
   exception 2 "Paciente com registro de Óbito" {
-    step 1 system "O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;"
+    step 1 system "O sistema verifica que o paciente selecionado está com registro de óbito e apresenta mensagem;"
     step 2 solicitante "acompanha e prossegue enquanto o sistema o fluxo é encerrado"
     step 3 system "O fluxo é encerrado."
   }

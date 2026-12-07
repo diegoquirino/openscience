@@ -1,5 +1,5 @@
 System:	SISREG
-Use Case:	UC171 – Solicitar Ambulatorial	Version:	3.0
+Use Case:	UC171 – Solicitar Ambulatorial	Version:	4.0
 Suite Type:	Reduced (Greedy Heuristic - Transition Coverage)	Size: 29 test case(s)	Creation Date:	06/12/2026
 
 Test Case ID:	TC1	Priority (low,medium,high):		Executed by:	
@@ -23,7 +23,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
 5	solicitante: seleciona e aciona a opção Procedimento não Regulado		SYSTEM O sistema apresenta a tela com os dados informados do paciente, do procedimento e da solicitação.		
 6	solicitante: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem. Quando não existir vagas o sistema deve apresentar a mensagem.		
-7	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.		
+7	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC174 - Visualizar ficha de Autorização.		
 8	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
 Postcondition:	Não se aplica.
 
@@ -40,7 +40,7 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 7	solicitante: aguarda a exibição da mensagem pelo sistema		SYSTEM O sistema verifica que o procedimento é regulado e apresenta mensagem.		
 8	ator: O ator aciona a opção 'Solicitar'.		SYSTEM O sistema apresenta a tela para a realização da solicitação;		
 9	ator: O ator altera/preenche as informações necessárias e seleciona a opção 'REGULAÇÃO' e aciona a opção 'Enviar' Caso acione a opção 'Voltar' o sistema retorna para a tela anterior.		SYSTEM O sistema valida as informações inseridas.		
-10	solicitante: acompanha e prossegue enquanto o sistema direciona para o UC 173 Visualizar ficha de Solicitação;		SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;		
+10	solicitante: acompanha e prossegue enquanto o sistema direciona para o UC173 - Visualizar ficha de Solicitação;		SYSTEM O sistema direciona para o UC173 - Visualizar ficha de Solicitação;		
 11	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
 Postcondition:	Não se aplica.
 
@@ -66,21 +66,21 @@ Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao
 3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
 4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
 5	solicitante: seleciona e aciona a opção Procedimento Regulado Perfil Regulador		SYSTEM O sistema verifica que existe(m) vaga(s) disponível(is) e apresenta mensagem.		
-6	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC 174 Visualizar ficha de Autorização.		
+6	ator: O ator seleciona a vaga de acordo com seu interesse e aciona a opção 'Marcar'. Caso acione a opção 'Voltar' o sistema retorna para a tela anterior com os disponíveis para serem preenchidos.		SYSTEM O sistema direciona para o UC174 - Visualizar ficha de Autorização.		
 7	solicitante: acompanha e prossegue enquanto o sistema o Fluxo é encerrado		SYSTEM O Fluxo é encerrado.		
 Postcondition:	Não se aplica.
 
 Test Case ID:	TC6	Priority (low,medium,high):		Executed by:	
-Description:	Alternative Flow 5: Procedimento não regulado encaminhado ao regulador			Execution Date:	
+Description:	Alternative Flow 5: Procedimento não regulado encaminhado ao regulador/fila de espera.			Execution Date:	
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
 2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema apresenta a tela para solicitação de consulta ambulatorial.		
 3	ator: O ator seleciona/insere os dados necessários da solicitação e aciona a opção 'OK'.		SYSTEM O sistema valida as informações inseridas.		
 4	solicitante: acompanha e prossegue enquanto o sistema identifica o procedimento selecionado		SYSTEM O sistema identifica o procedimento selecionado.		
-5	solicitante: seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador		SYSTEM O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'.		
+5	solicitante: seleciona e aciona a opção Procedimento não regulado encaminhado ao regulador/fila de espera.		SYSTEM O sistema identifica que o procedimento não é regulado, não possui vaga disponível e apresenta a opção 'Solicitar'.		
 6	ator: O ator aciona a opção 'Solicitar'.		SYSTEM O sistema apresenta a tela para a realização da solicitação;		
-7	ator: O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar'		SYSTEM O sistema direciona para o UC 173 Visualizar ficha de Solicitação;		
+7	ator: O ator altera/preenche as informações necessárias e seleciona o destino da solicitação ('REGULAÇÃO' ou 'FILA DE ESPERA') e aciona a opção 'Enviar'		SYSTEM O sistema direciona para o UC173 - Visualizar ficha de Solicitação;		
 8	solicitante: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador		SYSTEM O sistema retorna para o passo, conforme situação: FA02 passo 5 para solicitar regulação;		
 Postcondition:	Não se aplica.
 
@@ -122,7 +122,7 @@ Description:	Exception Flow 2: Paciente com registro de Óbito			Execution Date:
 Precondition:	Existir CNS válido do paciente; Possuir permissão para acesso ao módulo; O caso de uso Manter Paciente no CadSus Web deve ter sido acionado; Os parâmetros do município devem estar configurados; Deve existir procedimento configurado;
 #	Steps	Test Data	Expected Results	Execution Status (pass/fail/blocked)	Actual Result
 1	ator: Este caso de uso é iniciado quando o ator aciona a opção para realizar uma solicitação ambulatorial.		SYSTEM O sistema inclui 'UC169 – Manter Paciente no CadSus Web' para o ator selecionar o paciente.		
-2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que o paciente selecionado esta com registro de óbito e apresenta mensagem;		
+2	solicitante: acompanha e prossegue enquanto o sistema apresenta a tela para solicitação de consulta ambulatorial		SYSTEM O sistema verifica que o paciente selecionado está com registro de óbito e apresenta mensagem;		
 3	solicitante: acompanha e prossegue enquanto o sistema o fluxo é encerrado		SYSTEM O fluxo é encerrado.		
 Postcondition:	Flow interrupted due to exception / error
 
