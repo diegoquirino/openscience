@@ -227,7 +227,7 @@ _SYSTEM_STEP_PREFIX_RE = re.compile(
 def _domain_phrase(text: str, max_words: int = 10) -> str:
     """Extracts a concise domain phrase from a step without introducing ellipsis."""
     s = _clean_claret_str(text).rstrip('.')
-    s = re.sub(r'^(?:o\s+|a\s+)?(?:sistema|usu[aá]rio|analista\s+de\s+sistemas)\s+', '', s, flags=re.I).strip()
+    s = re.sub(r'^(?:o\s+|a\s+)?(?:sistema|usu[aá]rio|analista\s+de\s+sistemas|ator)\s+', '', s, flags=re.I).strip()
     if not s:
         return "a operação solicitada"
     words = s.split()
@@ -385,9 +385,9 @@ class UCSParser:
                     continue
             i += 1
 
-        # Extract sections by level-2 headings (## ...)
+        # Extract sections by level-2 headings (## ...), stopping at next level-2..4 heading
         def extract_section_lines(pattern: str) -> List[str]:
-            m = re.search(rf'^##\s+(?:{pattern})\s*$(.*?)(?=^##\s+|\Z)', content, re.M | re.S | re.I)
+            m = re.search(rf'^##\s+(?:{pattern})\s*$(.*?)(?=^#{{2,4}}\s+|\Z)', content, re.M | re.S | re.I)
             if not m:
                 return []
             return [l.strip() for l in m.group(1).splitlines() if l.strip()]
