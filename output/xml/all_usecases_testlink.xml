@@ -649,133 +649,157 @@
       <steps>
         <step>
           <step_number><![CDATA[1]]></step_number>
-          <actions><![CDATA[analistaDeSistemas: Analista de Sistemas acessa menu ‘Movimento > Consistência’]]></actions>
+          <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
           <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
-          <actions><![CDATA[analistaDeSistemas: Analista de Sistemas clica no botão 'Ok']]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema verifica que sistema executor é COMPLETO]]></expectedresults>
+          <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da base nacional]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da Base Nacional]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema limpa informações de consistência gravadas anteriormente]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema limpa informações de consistência gravadas anteriormente]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[7]]></step_number>
-          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></expectedresults>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[8]]></step_number>
-          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou (Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’]]></expectedresults>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[9]]></step_number>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2 ou]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica os estabelecimentos que não caíram em crítica (Status=2 ou Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[10]]></step_number>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema apresenta tela de sumário de consistência]]></actions>
+          <expectedresults><![CDATA[SYSTEM Sistema apresenta tela de sumário de consistência.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[11]]></step_number>
           <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
-          <expectedresults><![CDATA[SYSTEM Finaliza caso de uso]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
       </steps>
     </testcase>
-    <testcase name="TC2 - Alternative Flow 1: Crítica em exceção">
+    <testcase name="TC2 - Alternative Flow 1: Crítica em Exceção">
       <node_order><![CDATA[2]]></node_order>
       <externalid><![CDATA[TC2]]></externalid>
       <version><![CDATA[1]]></version>
-      <summary><![CDATA[Alternative Flow 1: Crítica em exceção]]></summary>
+      <summary><![CDATA[Alternative Flow 1: Crítica em Exceção]]></summary>
       <preconditions><![CDATA[Credenciais de acesso ao SCNES de Produção.]]></preconditions>
       <execution_type><![CDATA[1]]></execution_type>
       <importance><![CDATA[2]]></importance>
       <steps>
         <step>
           <step_number><![CDATA[1]]></step_number>
-          <actions><![CDATA[analistaDeSistemas: Analista de Sistemas acessa menu ‘Movimento > Consistência’]]></actions>
+          <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
           <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
-          <actions><![CDATA[analistaDeSistemas: Analista de Sistemas clica no botão 'Ok']]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema verifica que sistema executor é COMPLETO]]></expectedresults>
+          <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[3]]></step_number>
-          <actions><![CDATA[usuario: seleciona e aciona a opção Crítica em exceção]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema verifica que sistema executor é SIMPLIFICADO]]></expectedresults>
+          <actions><![CDATA[usuario: O Usuário executa o sistema com o modulo SIMPLIFICADO]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema não realiza validação da crítica ‘CR1194’]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[4]]></step_number>
-          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema não realiza validação da crítica ‘CR1194’]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema não realiza validação da crítica ‘CR1194’]]></expectedresults>
+          <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema retorna ao passo 3 do Fluxo Básico]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[5]]></step_number>
-          <actions><![CDATA[usuario: toma ciência da informação exibida e aguarda o retorno ao fluxo chamador]]></actions>
-          <expectedresults><![CDATA[SYSTEM Retorna ao passo 4 do Fluxo Básico]]></expectedresults>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da Base Nacional]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[7]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[8]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema limpa informações de consistência gravadas anteriormente]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema limpa informações de consistência gravadas anteriormente]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[9]]></step_number>
-          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></expectedresults>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[10]]></step_number>
-          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou (Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’]]></expectedresults>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[11]]></step_number>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2 ou]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica os estabelecimentos que não caíram em crítica (Status=2 ou Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[12]]></step_number>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema apresenta tela de sumário de consistência]]></actions>
+          <expectedresults><![CDATA[SYSTEM Sistema apresenta tela de sumário de consistência.]]></expectedresults>
+          <execution_type><![CDATA[1]]></execution_type>
+        </step>
+        <step>
+          <step_number><![CDATA[13]]></step_number>
           <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
-          <expectedresults><![CDATA[SYSTEM Finaliza caso de uso]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
       </steps>
@@ -791,56 +815,56 @@
       <steps>
         <step>
           <step_number><![CDATA[1]]></step_number>
-          <actions><![CDATA[analistaDeSistemas: Analista de Sistemas acessa menu ‘Movimento > Consistência’]]></actions>
+          <actions><![CDATA[usuario: O Usuário acessa o menu ‘Movimento > Consistência’]]></actions>
           <expectedresults><![CDATA[SYSTEM registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok']]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[2]]></step_number>
-          <actions><![CDATA[analistaDeSistemas: Analista de Sistemas clica no botão 'Ok']]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema verifica que sistema executor é COMPLETO]]></expectedresults>
+          <actions><![CDATA[usuario: O Usuário clica no botão 'Ok']]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema verifica que o executor é COMPLETO]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[3]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da base nacional]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da Base Nacional]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[4]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[5]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[6]]></step_number>
           <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema limpa informações de consistência gravadas anteriormente]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM O Sistema limpa informações de consistência gravadas anteriormente]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[7]]></step_number>
-          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’]]></expectedresults>
+          <actions><![CDATA[usuario: acompanha e prossegue enquanto o sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[8]]></step_number>
-          <actions><![CDATA[usuario: seleciona e aciona a opção Não Consistidos]]></actions>
-          <expectedresults><![CDATA[SYSTEM Sistema atualiza os estabelecimentos que não foram criticados com Status = ‘2-Consistido’]]></expectedresults>
+          <actions><![CDATA[usuario: O Usuário apresenta para consistência Estabelecimentos ainda não criticados.]]></actions>
+          <expectedresults><![CDATA[SYSTEM O Sistema atualiza os estabelecimentos que não foram criticados com Status = ‘2 - Consistido’]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
         <step>
           <step_number><![CDATA[9]]></step_number>
           <actions><![CDATA[usuario: conclui a visualização e aguarda a finalização do caso de uso]]></actions>
-          <expectedresults><![CDATA[SYSTEM Finaliza caso de uso]]></expectedresults>
+          <expectedresults><![CDATA[SYSTEM Caso de Uso é finalizado]]></expectedresults>
           <execution_type><![CDATA[1]]></execution_type>
         </step>
       </steps>

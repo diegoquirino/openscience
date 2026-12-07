@@ -28,24 +28,30 @@
 28 28
 29 29
 30 30
+31 31
+32 32
 #
 1 2 [c] Credenciais de acesso ao SCNES de Produção.
-2 3 [s] analistaDeSistemas Analista de Sistemas acessa menu ‘Movimento > Consistência’
+2 3 [s] usuario O Usuário acessa o menu ‘Movimento > Consistência’
 3 4 [e] system registra a ação anterior e disponibiliza a tela enquanto o usuário clica no botão 'Ok'
-4 5 [s] analistaDeSistemas Analista de Sistemas clica no botão 'Ok'
-5 6 [e] system Sistema verifica que sistema executor é COMPLETO
+4 5 [s] usuario O Usuário clica no botão 'Ok'
+5 6 [e] system O Sistema verifica que o executor é COMPLETO
 6 7 [s] usuario acompanha e prossegue enquanto o sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados
-7 8 [e] system Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da base nacional
+7 8 [e] system O Sistema identifica críticas do tipo ‘Consistência’ e realiza validação dos dados da Base Nacional
 8 9 [s] usuario acompanha e prossegue enquanto o sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos
-9 10 [e] system Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos
+9 10 [e] system O Sistema exibe quantitativo de estabelecimentos cadastrados, a consistir e consistidos
 10 11 [s] usuario acompanha e prossegue enquanto o sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos
-11 12 [e] system Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos
+11 12 [e] system O Sistema exibe quantitativo de profissionais cadastrados, a consistir e consistidos
 12 13 [s] usuario acompanha e prossegue enquanto o sistema limpa informações de consistência gravadas anteriormente
-13 14 [e] system Sistema limpa informações de consistência gravadas anteriormente
-14 15 [s] usuario acompanha e prossegue enquanto o sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica;
-15 16 [e] system Sistema grava informações dos estabelecimentos criticados: CNES, Módulo, Campo, Ocorrência, Identifica; e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’
-16 17 [s] usuario acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou
-17 18 [e] system Sistema identifica os estabelecimentos que não caíram em crítica (Status=2) ou (Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’
-18 19 [s] usuario conclui a visualização e aguarda a finalização do caso de uso
-19 20 [e] system Finaliza caso de uso
-20 21 [c] O Sistema fica disponível realizar a Carga Definitiva.
+13 14 [e] system O Sistema limpa informações de consistência gravadas anteriormente
+14 15 [s] usuario acompanha e prossegue enquanto o sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;
+15 16 [e] system O Sistema grava informações dos Estabelecimentos criticados: CNES; Módulo; Campo; Ocorrência;
+16 17 [s] usuario acompanha e prossegue enquanto o sistema identifica e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’
+17 18 [e] system O Sistema identifica e atualiza os estabelecimentos com Status = ‘1-Não Aprovado’
+18 19 [s] usuario acompanha e prossegue enquanto o sistema identifica os estabelecimentos que não caíram em crítica (Status=2 ou
+19 20 [e] system O Sistema identifica os estabelecimentos que não caíram em crítica (Status=2 ou Status=3) e atualiza as tabelas de relacionamento com Status ‘2=Consistido’
+20 21 [s] usuario acompanha e prossegue enquanto o sistema apresenta tela de sumário de consistência
+21 22 [e] system Sistema apresenta tela de sumário de consistência.
+22 23 [s] usuario conclui a visualização e aguarda a finalização do caso de uso
+23 24 [e] system Caso de Uso é finalizado
+24 25 [c] O Sistema fica disponível para realizar a Carga Definitiva.
