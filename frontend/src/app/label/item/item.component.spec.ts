@@ -489,6 +489,11 @@ describe('LabelItemComponent', () => {
     ]);
     expect(root.querySelectorAll('.impact .option-label')).toHaveLength(2);
     expect(root.querySelectorAll('.operation .option-label')).toHaveLength(8);
+    expect(root.querySelector('[data-testid="impact-tag-LOW"]')?.className).toContain('impact-LOW');
+    expect(root.querySelector('[data-testid="impact-tag-HIGH"]')?.className).toContain('impact-HIGH');
+    expect(root.querySelector('[data-testid="impact-tag-LOW"]')?.className).toContain('impact-size');
+    expect(root.querySelector('[data-testid="operation-tag-KEEP"]')?.className).toContain('operation-KEEP');
+    expect(root.querySelector('[data-testid="operation-tag-FLAG"]')?.className).toContain('operation-FLAG');
     expect(root.querySelector('.explanation.option-label')).toBeNull();
     expect(root.querySelectorAll('.explanation .option-label')).toHaveLength(0);
 

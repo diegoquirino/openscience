@@ -1,6 +1,5 @@
 package io.github.diegoquirino.veredito.api.v1;
 
-import io.github.diegoquirino.veredito.dashboard.DashboardService.LabelPreviewSystem;
 import io.github.diegoquirino.veredito.dashboard.DashboardService.Participants;
 import io.github.diegoquirino.veredito.dashboard.DashboardService.Reservation;
 import io.github.diegoquirino.veredito.dashboard.DashboardService.Snapshot;
@@ -61,12 +60,6 @@ public class DashboardModel extends RepresentationModel<DashboardModel> {
     @Schema(description = "Rolling 24-hour e-mail budget; lowRemaining when fewer than 10 are left.")
     public EmailQuota getEmailQuota() {
         return snapshot.emailQuota();
-    }
-
-    @Schema(description = "Per-system line preview of rater 1 and rater 2 final classifications (spec 053); "
-            + "no origin/target bodies, comments or PII.")
-    public List<LabelPreviewSystem> getLabelPreview() {
-        return snapshot.labelPreview();
     }
 
     /** The participants section: flat status counts, the skill map and the contributors. */

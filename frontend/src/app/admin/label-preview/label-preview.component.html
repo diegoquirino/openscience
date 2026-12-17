@@ -1,0 +1,106 @@
+<section class="label-preview admin-page">
+  <p class="back">
+    <a routerLink="/admin" data-testid="label-preview-back">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_back</mat-icon>
+      <span i18n="@@labelPreview.back">Back to administration</span>
+    </a>
+  </p>
+
+  <h1 class="page-title">
+    <mat-icon class="page-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">table_rows</mat-icon>
+    <span i18n="@@labelPreview.title">Label preview</span>
+  </h1>
+  <p class="page-intro" i18n="@@labelPreview.intro">
+    Per system, a short line per item with rater 1 and rater 2 final codes — a preview of the export, without full texts
+    or comments.
+  </p>
+
+  <div class="toolbar">
+    <button type="button" mat-stroked-button data-testid="label-preview-refresh" [disabled]="loading()" (click)="refresh()">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">refresh</mat-icon>
+      <span i18n="@@labelPreview.refresh">Refresh</span>
+    </button>
+    @if (resource(); as current) {
+      <span class="generated" data-testid="label-preview-generated" i18n="@@labelPreview.generatedAt">
+        Updated at {{ current.generatedAt | date: 'medium' }}
+      </span>
+    }
+  </div>
+
+  @if (loading() && !resource()) {
+    <p class="status" i18n="@@labelPreview.loading">Loading…</p>
+  }
+
+  @if (resource(); as current) {
+    @if (current.systems.length === 0) {
+      <p class="hint page-panel" data-testid="label-preview-empty" i18n="@@labelPreview.empty">
+        No items to preview yet.
+      </p>
+    } @else {
+      <mat-accordion multi data-testid="label-preview-accordion">
+        @for (system of current.systems; track system.system) {
+          <mat-expansion-panel class="page-panel" [attr.data-testid]="'label-preview-' + system.system">
+            <mat-expansion-panel-header>
+              <mat-panel-title>{{ system.system }}</mat-panel-title>
+              <mat-panel-description>{{ system.rows.length }}</mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="scroll">
+              <table class="preview-table">
+                <thead>
+                  <tr>
+                    <th scope="col" i18n="@@labelPreview.colEditKey">Edit key</th>
+                    <th scope="col" i18n="@@labelPreview.colUc">UC</th>
+                    <th scope="col" i18n="@@labelPreview.colKind">Kind</th>
+                    <th scope="col" i18n="@@labelPreview.colField">Field</th>
+                    <th scope="col" i18n="@@labelPreview.colRater1">Rater 1</th>
+                    <th scope="col" i18n="@@labelPreview.colRater2">Rater 2</th>
+                    <th scope="col" i18n="@@labelPreview.colAgree">Agree</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of system.rows; track row.editKey) {
+                    <tr>
+                      <th scope="row" class="edit-key" [title]="row.editKey">{{ row.editKey }}</th>
+                      <td>{{ row.uc }}</td>
+                      <td>{{ row.kind }}</td>
+                      <td>{{ row.field }}</td>
+                      <td class="codes">
+                        @if (hasChoice(row.rater1)) {
+                          <span [class]="impactTagClass(row.rater1.changeImpact)">{{ row.rater1.changeImpact }}</span>
+                          <span [class]="operationTagClass(row.rater1.maintenanceOperation)">{{
+                            row.rater1.maintenanceOperation
+                          }}</span>
+                        } @else {
+                          <span>—</span>
+                        }
+                      </td>
+                      <td class="codes">
+                        @if (hasChoice(row.rater2)) {
+                          <span [class]="impactTagClass(row.rater2.changeImpact)">{{ row.rater2.changeImpact }}</span>
+                          <span [class]="operationTagClass(row.rater2.maintenanceOperation)">{{
+                            row.rater2.maintenanceOperation
+                          }}</span>
+                        } @else {
+                          <span>—</span>
+                        }
+                      </td>
+                      <td>
+                        @if (row.agree === true) {
+                          <span data-testid="agree-yes" i18n="@@labelPreview.agreeYes">Yes</span>
+                        } @else if (row.agree === false) {
+                          <span data-testid="agree-no" i18n="@@labelPreview.agreeNo">No</span>
+                        } @else {
+                          <span data-testid="agree-pending">—</span>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </mat-expansion-panel>
+        }
+      </mat-accordion>
+    }
+  }
+</section>

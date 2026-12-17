@@ -133,6 +133,16 @@ public final class LinkRelations {
             "Ordered list of systems for next-task priority; PUT replaces the order (spec 051).",
             HttpMethod.GET,
             "/swagger-ui.html#/Administration");
+    public static final Relation BLOCK_SIZE = new Relation(
+            "block-size",
+            "Items per rater for future imports (5, 10, 15, 20, 25 or 30); PUT replaces the value (spec 054).",
+            HttpMethod.GET,
+            "/swagger-ui.html#/Administration");
+    public static final Relation LABEL_PREVIEW = new Relation(
+            "label-preview",
+            "Per-system lean preview of rater 1 and rater 2 final classifications (spec 056).",
+            HttpMethod.GET,
+            "/swagger-ui.html#/Administration");
     private static final Map<String, Relation> BY_NAME = new LinkedHashMap<>();
 
     static {
@@ -142,7 +152,7 @@ public final class LinkRelations {
             CONSENT_TEXT, CONSENT, SKILL, ORGANIZATION_SUGGESTIONS, SCREENING, SCREENING_EXAMPLE, EXPORTS,
             EXPORT_WIDE, EXPORT_LONG,
             EXPORT_COMPLETO, EXPORT_RATER1, EXPORT_RATER2, DASHBOARD, PARTICIPANTS, ANONYMIZE, EMAIL_SETTINGS,
-            EMAIL_TEMPLATE, SYSTEM_ORDER
+            EMAIL_TEMPLATE, SYSTEM_ORDER, BLOCK_SIZE, LABEL_PREVIEW
         }) {
             BY_NAME.put(relation.name(), relation);
         }

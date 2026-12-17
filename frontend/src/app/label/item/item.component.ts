@@ -35,6 +35,7 @@ import {
   isOperationAllowedForImpact,
   operationPairBlockReason,
 } from '../../core/labels/impact-operation-pairs';
+import { impactTagClass, operationTagClass } from '../../core/labels/label-code-tag';
 import {
   OPERATION_PRECEDENCE,
   impactExplanation,
@@ -109,6 +110,8 @@ export class LabelItemComponent {
   protected readonly operations = MAINTENANCE_OPERATIONS;
   protected readonly impactLabel = changeImpactLabel;
   protected readonly operationLabel = maintenanceOperationLabel;
+  protected readonly impactTagClass = impactTagClass;
+  protected readonly operationTagClass = operationTagClass;
   protected readonly impactExplanation = impactExplanation;
   protected readonly operationExplanation = operationExplanation;
   protected readonly impactText = impactStatement();

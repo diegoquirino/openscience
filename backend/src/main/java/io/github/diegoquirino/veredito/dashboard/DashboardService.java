@@ -41,8 +41,11 @@ public class DashboardService {
             LabelChoice rater2,
             Boolean agree) {}
 
-    /** Items of one system for the dashboard label preview. */
+    /** Items of one system for the label preview screen (spec 056). */
     public record LabelPreviewSystem(String system, List<LabelPreviewRow> rows) {}
+
+    /** Dedicated label-preview payload (moved off the dashboard in spec 056). */
+    public record LabelPreviewView(Instant generatedAt, List<LabelPreviewSystem> systems) {}
 
     /** The whole snapshot. */
     public record Snapshot(
@@ -52,8 +55,7 @@ public class DashboardService {
             List<Reservation> reservations,
             Participants participants,
             List<LanguageTally.Row> languages,
-            EmailQuota emailQuota,
-            List<LabelPreviewSystem> labelPreview) {
+            EmailQuota emailQuota) {
 
         /** Whether any item was imported; otherwise every number is zero and the UI offers the import. */
         public boolean empty() {
@@ -90,8 +92,14 @@ public class DashboardService {
                 reservations,
                 participants,
                 languages,
-                emailQuota.current(),
-                labelPreview(query.labelPreviewFacts()));
+                emailQuota.current());
+    }
+
+    /** Lean Av1/Av2 classification preview for the dedicated admin screen (spec 056). */
+    @Transactional(readOnly = true)
+    public LabelPreviewView labelPreviewView() {
+        Instant now = clock.instant();
+        return new LabelPreviewView(now, labelPreview(query.labelPreviewFacts()));
     }
 
     private static Reservation reservation(ReservationRow row, Instant now) {

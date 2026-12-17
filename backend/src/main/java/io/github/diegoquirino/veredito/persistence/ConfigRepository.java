@@ -39,6 +39,15 @@ public class ConfigRepository {
         return jdbc.sql("SELECT block_size FROM config WHERE id = 1").query(Integer.class).single();
     }
 
+    /** Items per rater block for future imports (spec 054). */
+    public void updateBlockSize(int blockSize, Instant now) {
+        jdbc.sql("""
+                        UPDATE config SET block_size = ?, updated_at = ?
+                        WHERE id = 1""")
+                .params(blockSize, Timestamp.from(now))
+                .update();
+    }
+
     public int reservationMinutes() {
         return jdbc.sql("SELECT reservation_minutes FROM config WHERE id = 1")
                 .query(Integer.class)

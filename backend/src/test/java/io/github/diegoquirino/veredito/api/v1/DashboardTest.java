@@ -119,28 +119,29 @@ class DashboardTest extends ApiTestBase {
                 .body("reservations.size()", equalTo(0))
                 .body("participants.completedByPseudonym.size()", equalTo(0))
                 .body("languages.size()", equalTo(3))
-                .body("labelPreview.size()", equalTo(0))
+                .body("$", not(hasKey("labelPreview")))
                 .body("_links.'vd:batches'.href", equalTo("/api/v1/batches"));
     }
 
     @Test
-    void labelPreviewShowsFinalRaterCodesPerSystemWithoutBodies() {
+    void labelPreviewResourceShowsFinalRaterCodesPerSystemWithoutBodies() {
         completeTask(1, 1, rater("test_analyst", "pt-BR"), "pt-BR");
         completeTask(1, 2, rater("test_analyst", "en-US"), "en-US");
 
-        JsonPath json = dashboard().jsonPath();
-        assertThat(json.getList("labelPreview")).isNotEmpty();
-        assertThat(json.getString("labelPreview[0].system")).isEqualTo("minitest");
-        assertThat(json.getList("labelPreview[0].rows")).isNotEmpty();
-        assertThat(json.getString("labelPreview[0].rows[0].editKey")).isNotBlank();
-        assertThat(json.getString("labelPreview[0].rows[0].kind")).isNotBlank();
-        assertThat(json.getString("labelPreview[0].rows[0].field")).isNotBlank();
-        assertThat(json.getString("labelPreview[0].rows[0].rater1.changeImpact")).isEqualTo("LOW");
-        assertThat(json.getString("labelPreview[0].rows[0].rater1.maintenanceOperation")).isEqualTo("KEEP");
-        assertThat(json.getString("labelPreview[0].rows[0].rater2.changeImpact")).isEqualTo("LOW");
-        assertThat(json.getBoolean("labelPreview[0].rows[0].agree")).isTrue();
-        assertThat(json.getMap("labelPreview[0].rows[0]")).doesNotContainKeys("origin", "target", "comment");
-        assertThat(dashboard().asString()).doesNotContain("private comment");
+        String href = href(as(admin).get("/api/v1"), "label-preview");
+        JsonPath json = as(admin).get(href).jsonPath();
+        assertThat(json.getList("systems")).isNotEmpty();
+        assertThat(json.getString("systems[0].system")).isEqualTo("minitest");
+        assertThat(json.getList("systems[0].rows")).isNotEmpty();
+        assertThat(json.getString("systems[0].rows[0].editKey")).isNotBlank();
+        assertThat(json.getString("systems[0].rows[0].kind")).isNotBlank();
+        assertThat(json.getString("systems[0].rows[0].field")).isNotBlank();
+        assertThat(json.getString("systems[0].rows[0].rater1.changeImpact")).isEqualTo("LOW");
+        assertThat(json.getString("systems[0].rows[0].rater1.maintenanceOperation")).isEqualTo("KEEP");
+        assertThat(json.getString("systems[0].rows[0].rater2.changeImpact")).isEqualTo("LOW");
+        assertThat(json.getBoolean("systems[0].rows[0].agree")).isTrue();
+        assertThat(json.getMap("systems[0].rows[0]")).doesNotContainKeys("origin", "target", "comment");
+        assertThat(as(admin).get(href).asString()).doesNotContain("private comment");
     }
 
     @Test

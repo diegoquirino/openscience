@@ -123,5 +123,16 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./admin/system-order/system-order.component').then((m) => m.SystemOrderComponent),
   },
+  {
+    path: 'admin/block-size',
+    canActivate: [administratorOnly],
+    loadComponent: () => import('./admin/block-size/block-size.component').then((m) => m.BlockSizeComponent),
+  },
+  {
+    path: 'admin/label-preview',
+    canActivate: [administratorOnly],
+    loadComponent: () =>
+      import('./admin/label-preview/label-preview.component').then((m) => m.LabelPreviewComponent),
+  },
   { path: '**', component: NotFoundComponent },
 ];

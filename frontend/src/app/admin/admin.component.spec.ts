@@ -34,6 +34,8 @@ describe('AdminComponent', () => {
       'Anonymization of Participants',
       'E-mail send settings',
       'System evaluation order',
+      'Items per rater',
+      'Label preview',
     ]);
     expect(links[0].getAttribute('href')).toContain('/admin/import');
     expect(links[1].getAttribute('href')).toContain('/admin/export');
@@ -41,6 +43,8 @@ describe('AdminComponent', () => {
     expect(links[3].getAttribute('href')).toContain('/admin/participants');
     expect(links[4].getAttribute('href')).toContain('/admin/email-settings');
     expect(links[5].getAttribute('href')).toContain('/admin/system-order');
-    expect(element.querySelectorAll('mat-icon.action-card-icon').length).toBe(6);
+    expect(links[6].getAttribute('href')).toContain('/admin/block-size');
+    expect(links[7].getAttribute('href')).toContain('/admin/label-preview');
+    expect(element.querySelectorAll('mat-icon.action-card-icon').length).toBe(8);
   });
 });
