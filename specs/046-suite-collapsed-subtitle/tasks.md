@@ -17,4 +17,4 @@
 
 ## Phase 3: Polish
 
-- [ ] T006 Clean local staging; Complete; push; no cloud; no 1.0
+- [x] T006 Clean local staging; Complete; push; no cloud; no 1.0
