@@ -61,7 +61,29 @@ export interface EmailQuota {
   lowRemaining: boolean;
 }
 
-/** The read-only snapshot of `GET /api/v1/dashboard` (spec 010); it carries no name or e-mail. */
+/** Final impact + operation of one rater on a preview row (spec 053). */
+export interface LabelChoice {
+  changeImpact: string;
+  maintenanceOperation: string;
+}
+
+/** Compact export-style row for the dashboard label preview. */
+export interface LabelPreviewRow {
+  editKey: string;
+  uc: string;
+  kind: string;
+  field: string;
+  rater1: LabelChoice | null;
+  rater2: LabelChoice | null;
+  agree: boolean | null;
+}
+
+export interface LabelPreviewSystem {
+  system: string;
+  rows: LabelPreviewRow[];
+}
+
+/** The read-only snapshot of `GET /api/v1/dashboard` (spec 010 / 053); it carries no name or e-mail. */
 export interface DashboardSnapshot extends HalResource {
   generatedAt: string;
   firstFreeQueuePosition: number | null;
@@ -70,6 +92,7 @@ export interface DashboardSnapshot extends HalResource {
   participants: Participants;
   languages: LanguageRow[];
   emailQuota: EmailQuota;
+  labelPreview: LabelPreviewSystem[];
 }
 
 /** The snapshot and the way to the import, which the server links only while no item exists. */

@@ -158,6 +158,71 @@
       </div>
     </section>
 
+    <section class="panel page-panel" data-testid="panel-label-preview">
+      <h2 class="section-title">
+        <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+          >table_rows</mat-icon
+        >
+        <span i18n="@@dashboard.labelPreviewHeading">Label preview</span>
+      </h2>
+      <p class="hint" i18n="@@dashboard.labelPreviewIntro">
+        Per system, a short line per item with rater 1 and rater 2 final codes — a preview of the export, without full
+        texts or comments.
+      </p>
+      @if (snapshot.labelPreview.length === 0) {
+        <p class="hint" data-testid="label-preview-empty" i18n="@@dashboard.labelPreviewEmpty">
+          No items to preview yet.
+        </p>
+      } @else {
+        <mat-accordion multi data-testid="label-preview-accordion">
+          @for (system of snapshot.labelPreview; track system.system) {
+            <mat-expansion-panel [attr.data-testid]="'label-preview-' + system.system">
+              <mat-expansion-panel-header>
+                <mat-panel-title>{{ system.system }}</mat-panel-title>
+                <mat-panel-description>{{ system.rows.length }}</mat-panel-description>
+              </mat-expansion-panel-header>
+              <div class="scroll label-preview-scroll">
+                <table class="label-preview-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" i18n="@@dashboard.colEditKey">Edit key</th>
+                      <th scope="col" i18n="@@dashboard.colUc">UC</th>
+                      <th scope="col" i18n="@@dashboard.colKind">Kind</th>
+                      <th scope="col" i18n="@@dashboard.colField">Field</th>
+                      <th scope="col" i18n="@@dashboard.colRater1">Rater 1</th>
+                      <th scope="col" i18n="@@dashboard.colRater2">Rater 2</th>
+                      <th scope="col" i18n="@@dashboard.colAgree">Agree</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of system.rows; track row.editKey) {
+                      <tr>
+                        <th scope="row" class="edit-key" [title]="row.editKey">{{ row.editKey }}</th>
+                        <td>{{ row.uc }}</td>
+                        <td>{{ row.kind }}</td>
+                        <td>{{ row.field }}</td>
+                        <td class="codes">{{ labelCell(row.rater1) }}</td>
+                        <td class="codes">{{ labelCell(row.rater2) }}</td>
+                        <td>
+                          @if (row.agree === true) {
+                            <span data-testid="agree-yes" i18n="@@dashboard.agreeYes">Yes</span>
+                          } @else if (row.agree === false) {
+                            <span data-testid="agree-no" i18n="@@dashboard.agreeNo">No</span>
+                          } @else {
+                            <span data-testid="agree-pending">—</span>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      }
+    </section>
+
     <section class="panel page-panel" data-testid="panel-reservations">
       <h2 class="section-title">
         <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">timer</mat-icon>

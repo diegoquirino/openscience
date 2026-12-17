@@ -24,6 +24,18 @@ public class DashboardQuery {
     public record ReservationRow(
             String pseudonym, String system, int block, int role, long draftCount, Instant expiresAt) {}
 
+    /** One item with final classification codes per role (spec 053); null role when not completed. */
+    public record LabelPreviewFact(
+            String system,
+            String editKey,
+            String uc,
+            String kind,
+            String field,
+            String rater1Impact,
+            String rater1Operation,
+            String rater2Impact,
+            String rater2Operation) {}
+
     private final JdbcClient jdbc;
 
     public DashboardQuery(JdbcClient jdbc) {
@@ -126,6 +138,35 @@ public class DashboardQuery {
                 FROM response
                 WHERE state = 'final'
                 GROUP BY language""");
+    }
+
+    /**
+     * Compact export-style rows for the dashboard preview (spec 053): item keys plus final
+     * impact/operation of each completed role; no origin/target, comment or PII.
+     */
+    public List<LabelPreviewFact> labelPreviewFacts() {
+        return jdbc.sql("""
+                        SELECT i.`system`, i.edit_key, i.uc, i.kind, i.field,
+                               r1.change_impact AS r1_impact, r1.maintenance_operation AS r1_operation,
+                               r2.change_impact AS r2_impact, r2.maintenance_operation AS r2_operation
+                        FROM item i
+                        JOIN block b ON b.id = i.block_id
+                        LEFT JOIN task t1 ON t1.block_id = i.block_id AND t1.role = 1 AND t1.status = 'completed'
+                        LEFT JOIN response r1 ON r1.task_id = t1.id AND r1.item_id = i.id AND r1.state = 'final'
+                        LEFT JOIN task t2 ON t2.block_id = i.block_id AND t2.role = 2 AND t2.status = 'completed'
+                        LEFT JOIN response r2 ON r2.task_id = t2.id AND r2.item_id = i.id AND r2.state = 'final'
+                        ORDER BY b.number, i.position""")
+                .query((rs, row) -> new LabelPreviewFact(
+                        rs.getString("system"),
+                        rs.getString("edit_key"),
+                        rs.getString("uc"),
+                        rs.getString("kind"),
+                        rs.getString("field"),
+                        rs.getString("r1_impact"),
+                        rs.getString("r1_operation"),
+                        rs.getString("r2_impact"),
+                        rs.getString("r2_operation")))
+                .list();
     }
 
     private Map<String, Long> counts(String sql) {

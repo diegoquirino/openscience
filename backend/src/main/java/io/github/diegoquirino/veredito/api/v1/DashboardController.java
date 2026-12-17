@@ -37,6 +37,7 @@ public class DashboardController {
             description = """
                     One snapshot, computed on each call and never stored: tasks free, in progress and completed \
                     per role (overall first, then per system and batch; an expired reservation counts as free), \
+                    a per-system label preview of rater 1 and rater 2 final codes (spec 053), \
                     the reserved tasks with the pseudonym that holds them, participants by status and skill, \
                     completed tasks per pseudonym, final responses per language and the rolling 24-hour e-mail \
                     quota. Carries no name or e-mail. When no item was imported, every number is zero and \

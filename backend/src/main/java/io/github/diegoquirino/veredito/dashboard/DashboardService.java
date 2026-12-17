@@ -1,5 +1,6 @@
 package io.github.diegoquirino.veredito.dashboard;
 
+import io.github.diegoquirino.veredito.dashboard.DashboardQuery.LabelPreviewFact;
 import io.github.diegoquirino.veredito.dashboard.DashboardQuery.ReservationRow;
 import io.github.diegoquirino.veredito.domain.dashboard.DashboardProgress;
 import io.github.diegoquirino.veredito.domain.dashboard.EmailQuota;
@@ -8,7 +9,11 @@ import io.github.diegoquirino.veredito.domain.dashboard.ParticipantTotals;
 import io.github.diegoquirino.veredito.withdrawal.EmailQuotaService;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +28,22 @@ public class DashboardService {
     /** Participant totals and the completed-task shares. */
     public record Participants(ParticipantTotals totals, List<ParticipantTotals.Contributor> completedByPseudonym) {}
 
+    /** Final impact and maintenance codes of one rater for a preview row (spec 053). */
+    public record LabelChoice(String changeImpact, String maintenanceOperation) {}
+
+    /** One export-style summary row for the label preview. */
+    public record LabelPreviewRow(
+            String editKey,
+            String uc,
+            String kind,
+            String field,
+            LabelChoice rater1,
+            LabelChoice rater2,
+            Boolean agree) {}
+
+    /** Items of one system for the dashboard label preview. */
+    public record LabelPreviewSystem(String system, List<LabelPreviewRow> rows) {}
+
     /** The whole snapshot. */
     public record Snapshot(
             Instant generatedAt,
@@ -31,7 +52,8 @@ public class DashboardService {
             List<Reservation> reservations,
             Participants participants,
             List<LanguageTally.Row> languages,
-            EmailQuota emailQuota) {
+            EmailQuota emailQuota,
+            List<LabelPreviewSystem> labelPreview) {
 
         /** Whether any item was imported; otherwise every number is zero and the UI offers the import. */
         public boolean empty() {
@@ -61,12 +83,56 @@ public class DashboardService {
                 ParticipantTotals.contributors(query.completedByPseudonym()));
         List<LanguageTally.Row> languages =
                 LanguageTally.rows(query.preferredLanguages(), query.finalResponseLanguages());
-        return new Snapshot(now, progress.firstFreeQueuePosition(), progress.rows(), reservations, participants,
-                languages, emailQuota.current());
+        return new Snapshot(
+                now,
+                progress.firstFreeQueuePosition(),
+                progress.rows(),
+                reservations,
+                participants,
+                languages,
+                emailQuota.current(),
+                labelPreview(query.labelPreviewFacts()));
     }
 
     private static Reservation reservation(ReservationRow row, Instant now) {
         return new Reservation(row.pseudonym(), row.system(), row.block(), row.role(), row.draftCount(),
                 row.expiresAt(), !row.expiresAt().isAfter(now));
+    }
+
+    static List<LabelPreviewSystem> labelPreview(List<LabelPreviewFact> facts) {
+        Map<String, List<LabelPreviewRow>> bySystem = new LinkedHashMap<>();
+        for (LabelPreviewFact fact : facts) {
+            LabelChoice rater1 = choice(fact.rater1Impact(), fact.rater1Operation());
+            LabelChoice rater2 = choice(fact.rater2Impact(), fact.rater2Operation());
+            bySystem
+                    .computeIfAbsent(fact.system(), key -> new ArrayList<>())
+                    .add(new LabelPreviewRow(
+                            fact.editKey(),
+                            fact.uc(),
+                            fact.kind(),
+                            fact.field(),
+                            rater1,
+                            rater2,
+                            agree(rater1, rater2)));
+        }
+        List<LabelPreviewSystem> systems = new ArrayList<>(bySystem.size());
+        bySystem.forEach((system, rows) -> systems.add(new LabelPreviewSystem(system, List.copyOf(rows))));
+        return List.copyOf(systems);
+    }
+
+    private static LabelChoice choice(String impact, String operation) {
+        if (impact == null || operation == null) {
+            return null;
+        }
+        return new LabelChoice(impact, operation);
+    }
+
+    /** True when both sides completed with the same pair; false when they differ; null if either is missing. */
+    static Boolean agree(LabelChoice rater1, LabelChoice rater2) {
+        if (rater1 == null || rater2 == null) {
+            return null;
+        }
+        return Objects.equals(rater1.changeImpact(), rater2.changeImpact())
+                && Objects.equals(rater1.maintenanceOperation(), rater2.maintenanceOperation());
     }
 }

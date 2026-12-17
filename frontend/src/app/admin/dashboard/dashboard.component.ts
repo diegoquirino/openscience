@@ -1,17 +1,18 @@
 import { DatePipe, PercentPipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { skillLabel } from '../../core/labels/skill-labels';
 import { problemMessage, problemOf, unexpectedErrorMessage } from '../../core/problem-messages';
 import { ToastService } from '../../core/toast.service';
-import { DashboardService, DashboardView, ProgressRow } from './dashboard.service';
+import { DashboardService, DashboardView, LabelChoice, ProgressRow } from './dashboard.service';
 
-/** The administrator's read-only progress snapshot, reached through the HAL link `vd:dashboard` (spec 010). */
+/** The administrator's read-only progress snapshot, reached through the HAL link `vd:dashboard` (spec 010 / 053). */
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, PercentPipe, MatButtonModule, MatIconModule, RouterLink],
+  imports: [DatePipe, PercentPipe, MatButtonModule, MatExpansionModule, MatIconModule, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
@@ -55,6 +56,11 @@ export class DashboardComponent implements OnInit {
       total,
     })),
   );
+
+  /** Formats impact+operation for the compact preview cell. */
+  protected labelCell(choice: LabelChoice | null): string {
+    return choice ? `${choice.changeImpact} · ${choice.maintenanceOperation}` : '—';
+  }
 
   ngOnInit(): void {
     this.load();

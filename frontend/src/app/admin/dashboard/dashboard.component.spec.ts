@@ -50,6 +50,22 @@ const SNAPSHOT = {
     { language: 'es-ES', participantsPreferred: 0, finalResponses: 0 },
   ],
   emailQuota: { emailsSentLast24h: 6, dailyEmailLimit: 15, emailsRemaining: 9, lowRemaining: true },
+  labelPreview: [
+    {
+      system: 'minitest',
+      rows: [
+        {
+          editKey: 'LoginTest|1|1',
+          uc: 'LoginTest',
+          kind: 'MOD',
+          field: 'step',
+          rater1: { changeImpact: 'LOW', maintenanceOperation: 'KEEP' },
+          rater2: { changeImpact: 'LOW', maintenanceOperation: 'KEEP' },
+          agree: true,
+        },
+      ],
+    },
+  ],
   _links: { self: { href: '/api/v1/dashboard' } },
 };
 
@@ -75,6 +91,7 @@ const EMPTY = {
     { language: 'es-ES', participantsPreferred: 0, finalResponses: 0 },
   ],
   emailQuota: { emailsSentLast24h: 0, dailyEmailLimit: 450, emailsRemaining: 450, lowRemaining: false },
+  labelPreview: [],
   _links: { self: { href: '/api/v1/dashboard' }, 'vd:batches': { href: '/api/v1/batches' } },
 };
 
