@@ -147,20 +147,61 @@
             <th i18n="@@import.batches.systems">Systems</th>
             <th i18n="@@import.batches.items">Items</th>
             <th i18n="@@import.batches.blocks">Blocks</th>
+            <th i18n="@@import.batches.actions">Actions</th>
           </tr>
         </thead>
         <tbody>
           @for (row of batches(); track row.id) {
-            <tr>
+            <tr [attr.data-testid]="'import-batch-' + row.id">
               <td>{{ row.importedAt }}</td>
               <td>{{ row.fileName }}</td>
               <td>{{ row.systems.join(', ') }}</td>
               <td>{{ row.includedCount }}</td>
               <td>{{ row.blockCount }}</td>
+              <td>
+                <button
+                  type="button"
+                  mat-stroked-button
+                  color="warn"
+                  [disabled]="busy() || !row.selfHref"
+                  [attr.data-testid]="'import-delete-' + row.id"
+                  (click)="askDelete(row)"
+                >
+                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">delete</mat-icon>
+                  <span i18n="@@import.delete">Delete</span>
+                </button>
+              </td>
             </tr>
           }
         </tbody>
       </table>
     </section>
+  }
+
+  @if (deleting(); as doomed) {
+    <div class="confirm page-panel" role="dialog" data-testid="import-delete-confirm">
+      <h2 i18n="@@import.delete.confirmTitle">Delete this import?</h2>
+      <p i18n="@@import.delete.confirmBody">
+        This permanently removes the file {{ doomed.fileName }}, all of its items and blocks, and every classification
+        (draft or final) for that import. Other imports and participants are kept.
+      </p>
+      <div class="actions">
+        <button type="button" mat-stroked-button [disabled]="busy()" (click)="cancelDelete()" data-testid="import-delete-cancel">
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">close</mat-icon>
+          <span i18n="@@import.delete.cancel">Keep import</span>
+        </button>
+        <button
+          type="button"
+          mat-flat-button
+          color="warn"
+          [disabled]="busy()"
+          (click)="confirmDelete()"
+          data-testid="import-delete-confirm-btn"
+        >
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">delete</mat-icon>
+          <span i18n="@@import.delete.confirm">Delete import</span>
+        </button>
+      </div>
+    </div>
   }
 </section>

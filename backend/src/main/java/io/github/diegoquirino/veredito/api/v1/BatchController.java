@@ -17,8 +17,11 @@ import java.util.List;
 import java.util.Locale;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.Link;
+import org.springframework.hateoas.mediatype.Affordances;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -201,10 +204,37 @@ public class BatchController {
         return model(batches.get(id, locale));
     }
 
+    @DeleteMapping(path = "/{id}", version = "v1")
+    @Operation(
+            summary = "Delete a confirmed import batch",
+            description = """
+                    Removes the batch and all of its items, blocks, tasks and classification responses \
+                    (draft and final). Other batches and participants are unchanged.""")
+    @ApiResponse(responseCode = "204", description = "Batch deleted")
+    @ApiResponse(
+            responseCode = "401",
+            description = "Visitor",
+            content = @Content(mediaType = PROBLEM_JSON, schema = @Schema(implementation = ProblemDetailsSchema.class)))
+    @ApiResponse(
+            responseCode = "403",
+            description = "Participant",
+            content = @Content(mediaType = PROBLEM_JSON, schema = @Schema(implementation = ProblemDetailsSchema.class)))
+    @ApiResponse(
+            responseCode = "404",
+            description = "Unknown batch",
+            content = @Content(mediaType = PROBLEM_JSON, schema = @Schema(implementation = ProblemDetailsSchema.class)))
+    public ResponseEntity<Void> delete(@PathVariable long id) {
+        batches.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
     private static ImportBatchModel model(ConfirmResult result) {
         ImportBatchModel model = new ImportBatchModel(result);
         if (result.id() != null) {
-            model.add(Link.of(COLLECTION + "/" + result.id()));
+            String self = COLLECTION + "/" + result.id();
+            model.add(Affordances.of(Link.of(self))
+                    .afford(HttpMethod.DELETE)
+                    .toLink());
         }
         model.add(Link.of(COLLECTION, LinkRelations.BATCHES.curied()));
         return model;

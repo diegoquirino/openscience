@@ -187,6 +187,14 @@ public class BatchImportService {
         return summary(batchId);
     }
 
+    /** Deletes one confirmed batch and all classifications belonging to it (spec 057). */
+    @Transactional
+    public void delete(long batchId) {
+        if (!batches.deleteCascade(batchId)) {
+            throw new ProblemException(ProblemType.NOT_FOUND);
+        }
+    }
+
     private ConfirmResult summary(long batchId) {
         var batch = batches.findById(batchId).orElseThrow(() -> new ProblemException(ProblemType.NOT_FOUND));
         List<Block> batchBlocks = blocks.listByBatch(batchId);

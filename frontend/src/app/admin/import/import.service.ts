@@ -38,6 +38,8 @@ export interface ImportBatch {
   blockSizes: number[];
   queuePositions: { from: number; to: number } | null;
   systems: string[];
+  /** Self link used for DELETE (spec 057). */
+  selfHref: string | null;
 }
 
 export interface StudyPhase {
@@ -122,6 +124,15 @@ export class ImportService {
       .put<StudyPhaseBody>(selfHref, { phase: 'collection' })
       .pipe(map((body) => toStudyPhase(body, selfHref)));
   }
+
+  /** Deletes a confirmed batch and all of its classifications (spec 057). */
+  deleteBatch(batch: ImportBatch): Observable<void> {
+    const href = batch.selfHref;
+    if (!href) {
+      throw new Error('batch self missing');
+    }
+    return this.http.delete<void>(href);
+  }
 }
 
 interface StudyPhaseBody extends HalResource {
@@ -177,6 +188,7 @@ function toBatch(body: BatchBody): ImportBatch {
     blockSizes: body.blockSizes ?? [],
     queuePositions: body.queuePositions ?? null,
     systems: body.systems ?? [],
+    selfHref: Links.of(body).href('self') ?? null,
   };
 }
 

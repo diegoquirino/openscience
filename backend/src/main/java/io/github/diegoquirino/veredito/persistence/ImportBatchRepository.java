@@ -57,6 +57,33 @@ public class ImportBatchRepository {
                 .list();
     }
 
+    /**
+     * Removes one confirmed batch and all study rows that belong to it (spec 057).
+     * Order respects FKs without {@code ON DELETE CASCADE}. Returns {@code false} when the batch is unknown.
+     */
+    public boolean deleteCascade(long batchId) {
+        if (findById(batchId).isEmpty()) {
+            return false;
+        }
+        jdbc.sql("""
+                        DELETE r FROM response r
+                        INNER JOIN task t ON t.id = r.task_id
+                        INNER JOIN block b ON b.id = t.block_id
+                        WHERE b.batch_id = ?""")
+                .param(batchId)
+                .update();
+        jdbc.sql("""
+                        DELETE t FROM task t
+                        INNER JOIN block b ON b.id = t.block_id
+                        WHERE b.batch_id = ?""")
+                .param(batchId)
+                .update();
+        jdbc.sql("DELETE FROM item WHERE batch_id = ?").param(batchId).update();
+        jdbc.sql("DELETE FROM block WHERE batch_id = ?").param(batchId).update();
+        jdbc.sql("DELETE FROM import_batch WHERE id = ?").param(batchId).update();
+        return true;
+    }
+
     private static Batch map(ResultSet rs, int row) throws SQLException {
         return new Batch(
                 rs.getLong("id"),

@@ -22,6 +22,8 @@ export class ImportComponent implements OnInit {
   protected readonly batch = signal<ImportBatch | null>(null);
   protected readonly studyPhase = signal<StudyPhase | null>(null);
   protected readonly batches = signal<ImportBatch[]>([]);
+  /** Batch awaiting delete confirmation (spec 057). */
+  protected readonly deleting = signal<ImportBatch | null>(null);
 
   ngOnInit(): void {
     this.imports.studyPhase().subscribe({
@@ -105,6 +107,42 @@ export class ImportComponent implements OnInit {
   protected cancel(): void {
     this.preview.set(null);
     this.batch.set(null);
+  }
+
+  protected askDelete(row: ImportBatch): void {
+    if (!row.selfHref || this.busy()) {
+      return;
+    }
+    this.deleting.set(row);
+  }
+
+  protected cancelDelete(): void {
+    this.deleting.set(null);
+  }
+
+  protected confirmDelete(): void {
+    const row = this.deleting();
+    if (!row?.selfHref || this.busy()) {
+      return;
+    }
+    this.busy.set(true);
+    this.imports.deleteBatch(row).subscribe({
+      next: () => {
+        this.busy.set(false);
+        this.deleting.set(null);
+        if (this.batch()?.id === row.id) {
+          this.batch.set(null);
+        }
+        this.reloadBatches();
+        this.reloadPhase();
+        this.toast.success($localize`:@@import.delete.done:Import deleted.`);
+      },
+      error: (error: unknown) => {
+        this.busy.set(false);
+        const problem = problemOf(error);
+        this.toast.error(problem ? (problemMessage(problem) ?? unexpectedErrorMessage()) : unexpectedErrorMessage());
+      },
+    });
   }
 
   protected trackIssue(_index: number, issue: RowIssue): string {
