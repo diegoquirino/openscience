@@ -94,6 +94,16 @@ public class ItemRepository {
         return jdbc.sql("SELECT COUNT(*) FROM item").query(Long.class).single();
     }
 
+    /** Distinct {@code item.system} values in first-seen order (spec 051). */
+    public List<String> listDistinctSystems() {
+        return jdbc.sql("""
+                        SELECT `system` FROM item
+                        GROUP BY `system`
+                        ORDER BY MIN(id)""")
+                .query(String.class)
+                .list();
+    }
+
     public List<Item> findByBatch(long batchId) {
         return jdbc.sql(SELECT + " WHERE batch_id = ? ORDER BY block_id, position")
                 .param(batchId)

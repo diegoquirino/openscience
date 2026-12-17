@@ -117,5 +117,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./admin/email-settings/email-settings.component').then((m) => m.EmailSettingsComponent),
   },
+  {
+    path: 'admin/system-order',
+    canActivate: [administratorOnly],
+    loadComponent: () =>
+      import('./admin/system-order/system-order.component').then((m) => m.SystemOrderComponent),
+  },
   { path: '**', component: NotFoundComponent },
 ];

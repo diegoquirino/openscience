@@ -128,6 +128,11 @@ public final class LinkRelations {
             "One invite e-mail template (inicial, lembrete or agradecimento); PUT replaces subject and body.",
             HttpMethod.GET,
             "/swagger-ui.html#/Administration");
+    public static final Relation SYSTEM_ORDER = new Relation(
+            "system-order",
+            "Ordered list of systems for next-task priority; PUT replaces the order (spec 051).",
+            HttpMethod.GET,
+            "/swagger-ui.html#/Administration");
     private static final Map<String, Relation> BY_NAME = new LinkedHashMap<>();
 
     static {
@@ -137,7 +142,7 @@ public final class LinkRelations {
             CONSENT_TEXT, CONSENT, SKILL, ORGANIZATION_SUGGESTIONS, SCREENING, SCREENING_EXAMPLE, EXPORTS,
             EXPORT_WIDE, EXPORT_LONG,
             EXPORT_COMPLETO, EXPORT_RATER1, EXPORT_RATER2, DASHBOARD, PARTICIPANTS, ANONYMIZE, EMAIL_SETTINGS,
-            EMAIL_TEMPLATE
+            EMAIL_TEMPLATE, SYSTEM_ORDER
         }) {
             BY_NAME.put(relation.name(), relation);
         }

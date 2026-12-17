@@ -33,12 +33,14 @@ describe('AdminComponent', () => {
       'Dashboard',
       'Anonymization of Participants',
       'E-mail send settings',
+      'System evaluation order',
     ]);
     expect(links[0].getAttribute('href')).toContain('/admin/import');
     expect(links[1].getAttribute('href')).toContain('/admin/export');
     expect(links[2].getAttribute('href')).toContain('/admin/dashboard');
     expect(links[3].getAttribute('href')).toContain('/admin/participants');
     expect(links[4].getAttribute('href')).toContain('/admin/email-settings');
-    expect(element.querySelectorAll('mat-icon.action-card-icon').length).toBe(5);
+    expect(links[5].getAttribute('href')).toContain('/admin/system-order');
+    expect(element.querySelectorAll('mat-icon.action-card-icon').length).toBe(6);
   });
 });

@@ -3,17 +3,21 @@ package io.github.diegoquirino.veredito.persistence;
 import io.github.diegoquirino.veredito.domain.access.PersonName;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.List;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import tools.jackson.databind.json.JsonMapper;
 
 /** The single {@code config} row: administrator, limits and study phase. */
 @Repository
 public class ConfigRepository {
 
     private final JdbcClient jdbc;
+    private final JsonMapper json;
 
-    public ConfigRepository(JdbcClient jdbc) {
+    public ConfigRepository(JdbcClient jdbc, JsonMapper json) {
         this.jdbc = jdbc;
+        this.json = json;
     }
 
     public record AdminProfile(String name, String email, String preferredLanguage) {}
@@ -88,5 +92,31 @@ public class ConfigRepository {
 
     public void updateAdminPreferredLanguage(String language) {
         jdbc.sql("UPDATE config SET admin_preferred_language = ? WHERE id = 1").param(language).update();
+    }
+
+    /** Administrator system evaluation order (spec 051); empty when unset. */
+    public List<String> systemEvalOrder() {
+        String raw = jdbc.sql("SELECT system_eval_order FROM config WHERE id = 1")
+                .query((rs, row) -> rs.getString("system_eval_order"))
+                .optional()
+                .orElse(null);
+        if (raw == null || raw.isBlank()) {
+            return List.of();
+        }
+        try {
+            List<String> order = json.readerForListOf(String.class).readValue(raw);
+            return order == null ? List.of() : List.copyOf(order);
+        } catch (RuntimeException ex) {
+            return List.of();
+        }
+    }
+
+    public void updateSystemEvalOrder(List<String> order, Instant now) {
+        String payload = json.writeValueAsString(order == null ? List.of() : order);
+        jdbc.sql("""
+                        UPDATE config SET system_eval_order = CAST(? AS JSON), updated_at = ?
+                        WHERE id = 1""")
+                .params(payload, Timestamp.from(now))
+                .update();
     }
 }

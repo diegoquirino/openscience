@@ -86,6 +86,28 @@ class QueueRulesTest {
             assertThat(NextTaskChooser.choose(queue(), Set.of(1L, 2L, 3L, 4L), Set.of(), NOW)).isEmpty();
         }
 
+        @Test
+        void prefersEarlierSystemInAdminOrderEvenWithLaterQueuePosition() {
+            List<NextTaskChooser.Candidate> candidates = List.of(
+                    free(1L, 1L, 1, 1, "minitest"),
+                    free(2L, 2L, 1, 2, "itrust"));
+            var chosen = NextTaskChooser.choose(
+                    candidates, Set.of(), Set.of(), NOW, List.of("itrust", "minitest"));
+            assertThat(chosen).isPresent();
+            assertThat(chosen.get().taskId()).isEqualTo(2L);
+            assertThat(chosen.get().systems()).containsExactly("itrust");
+        }
+
+        @Test
+        void emptySystemOrderKeepsQueuePositionOrder() {
+            List<NextTaskChooser.Candidate> candidates = List.of(
+                    free(1L, 1L, 1, 1, "minitest"),
+                    free(2L, 2L, 1, 2, "itrust"));
+            var chosen = NextTaskChooser.choose(candidates, Set.of(), Set.of(), NOW, List.of());
+            assertThat(chosen).isPresent();
+            assertThat(chosen.get().taskId()).isEqualTo(1L);
+        }
+
         private static List<NextTaskChooser.Candidate> queue() {
             return List.of(
                     free(1L, 1L, 1, 1, "minitest"),

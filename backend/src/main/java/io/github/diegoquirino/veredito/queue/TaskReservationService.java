@@ -74,9 +74,10 @@ public class TaskReservationService {
         int minutes = config.reservationMinutes();
         Set<Long> held = tasks.heldBlockIds(participantId);
         Set<String> heldSystems = tasks.heldSystems(participantId);
+        List<String> systemOrder = config.systemEvalOrder();
         List<NextTaskChooser.Candidate> candidates = tasks.lockCandidatesForUpdateSkipLocked(now);
         Optional<NextTaskChooser.Candidate> chosen =
-                NextTaskChooser.choose(candidates, held, heldSystems, now);
+                NextTaskChooser.choose(candidates, held, heldSystems, now, systemOrder);
         if (chosen.isEmpty()) {
             return new Result.NoTask(outcomeWhenNone());
         }
@@ -143,7 +144,9 @@ public class TaskReservationService {
     private QueueOutcome outcomeAfterComplete(long participantId, Instant now) {
         Set<Long> held = tasks.heldBlockIds(participantId);
         Set<String> heldSystems = tasks.heldSystems(participantId);
-        if (NextTaskChooser.choose(tasks.listCandidates(now), held, heldSystems, now).isPresent()) {
+        if (NextTaskChooser.choose(
+                        tasks.listCandidates(now), held, heldSystems, now, config.systemEvalOrder())
+                .isPresent()) {
             return QueueOutcome.MORE_AVAILABLE;
         }
         return outcomeWhenNone();

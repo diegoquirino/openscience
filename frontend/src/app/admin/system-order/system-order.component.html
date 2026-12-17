@@ -1,0 +1,74 @@
+<section class="system-order admin-page">
+  <p class="back">
+    <a routerLink="/admin" data-testid="system-order-back">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_back</mat-icon>
+      <span i18n="@@systemOrder.back">Back to administration</span>
+    </a>
+  </p>
+
+  <h1 class="page-title">
+    <mat-icon class="page-title-icon" fontSet="material-symbols-outlined" aria-hidden="true"
+      >reorder</mat-icon
+    >
+    <span i18n="@@systemOrder.title">System evaluation order</span>
+  </h1>
+  <p class="page-intro" i18n="@@systemOrder.intro">
+    Move smaller projects earlier when few participants join. The queue still gives about ten items per
+    system and keeps Av1/Av2 pairing; this order only chooses which system is offered first.
+  </p>
+
+  @if (loading()) {
+    <p class="status" i18n="@@systemOrder.loading">Loading systems...</p>
+  } @else if (systems.length === 0) {
+    <p class="status empty" data-testid="system-order-empty" i18n="@@systemOrder.empty">
+      No systems imported yet. Import batches first, then set the evaluation order here.
+    </p>
+  } @else {
+    <ol class="system-list page-panel" data-testid="system-order-list">
+      @for (system of systems; track system; let i = $index) {
+        <li class="system-row" [attr.data-testid]="'system-order-row-' + system">
+          <span class="rank">{{ i + 1 }}</span>
+          <span class="name">{{ system }}</span>
+          <span class="actions">
+            <button
+              type="button"
+              mat-icon-button
+              [disabled]="busy() || i === 0"
+              (click)="moveUp(i)"
+              [attr.data-testid]="'system-order-up-' + system"
+              i18n-aria-label="@@systemOrder.moveUp"
+              aria-label="Move up"
+            >
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_upward</mat-icon>
+            </button>
+            <button
+              type="button"
+              mat-icon-button
+              [disabled]="busy() || i === systems.length - 1"
+              (click)="moveDown(i)"
+              [attr.data-testid]="'system-order-down-' + system"
+              i18n-aria-label="@@systemOrder.moveDown"
+              aria-label="Move down"
+            >
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_downward</mat-icon>
+            </button>
+          </span>
+        </li>
+      }
+    </ol>
+
+    <div class="toolbar">
+      <button
+        type="button"
+        mat-flat-button
+        color="primary"
+        data-testid="system-order-save"
+        [disabled]="busy()"
+        (click)="save()"
+      >
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">save</mat-icon>
+        <span i18n="@@systemOrder.save">Save order</span>
+      </button>
+    </div>
+  }
+</section>
