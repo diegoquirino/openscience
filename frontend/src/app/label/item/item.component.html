@@ -147,7 +147,7 @@
           </fieldset>
         </mat-expansion-panel>
 
-        <mat-expansion-panel expanded data-testid="panel-tests">
+        <mat-expansion-panel data-testid="panel-tests">
           <mat-expansion-panel-header>
             <mat-panel-title>
               <mat-icon class="panel-title-icon" fontSet="material-symbols-outlined" aria-hidden="true"
@@ -155,6 +155,11 @@
               >
               <span i18n="@@label.item.panel.tests">Test suite</span>
             </mat-panel-title>
+            <mat-panel-description>
+              <span i18n="@@item.suite.regenerateNote"
+                >Simulation of the regenerate-all approach (rebuild everything from scratch).</span
+              >
+            </mat-panel-description>
           </mat-expansion-panel-header>
 
           @if (suiteLayout(); as suite) {

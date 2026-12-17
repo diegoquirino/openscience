@@ -553,15 +553,20 @@ describe('LabelItemComponent', () => {
     expect(navigate).toHaveBeenCalledWith(['/label/review']);
   });
 
-  it('renders six expandable panels open by default', async () => {
+  it('renders six expandable panels with Test suite collapsed by default', async () => {
     const fixture = create();
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const panels = root.querySelectorAll('mat-expansion-panel');
     expect(panels.length).toBe(6);
     expect(root.querySelector('[data-testid="panel-change"]')).not.toBeNull();
-    expect(root.querySelector('[data-testid="panel-tests"]')).not.toBeNull();
     expect(root.querySelector('[data-testid="panel-actions"]')).not.toBeNull();
+    const suite = root.querySelector('[data-testid="panel-tests"]');
+    expect(suite).not.toBeNull();
+    expect(suite?.classList.contains('mat-expanded')).toBe(false);
+    const subtitle = suite?.querySelector('mat-panel-description')?.textContent?.replace(/\s+/g, ' ').trim();
+    expect(subtitle).toContain('regenerate-all');
+    expect(subtitle).toContain('rebuild everything from scratch');
   });
 
   it('cancels the block after confirmation and goes to the done screen', async () => {
