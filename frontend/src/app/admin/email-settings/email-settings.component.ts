@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { problemMessage, problemOf, unexpectedErrorMessage } from '../../core/problem-messages';
@@ -29,6 +30,7 @@ import {
     MatIconModule,
     MatInputModule,
     MatRadioModule,
+    MatSlideToggleModule,
     RouterLink,
   ],
   templateUrl: './email-settings.component.html',

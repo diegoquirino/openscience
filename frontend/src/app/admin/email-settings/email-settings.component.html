@@ -109,17 +109,18 @@
         />
       </mat-form-field>
 
-      <label class="consent-official" data-testid="email-settings-consent-official">
-        <input type="checkbox" name="consentOfficial" [(ngModel)]="consentOfficial" />
-        <span i18n="@@emailSettings.consentOfficial"
-          >Consent form is official (turn off while the TCLE is still provisional)</span
-        >
-      </label>
-      <p class="hint" i18n="@@emailSettings.consentOfficialHint">
-        When off, participants see a provisional notice and any fixture/draft watermarks in the consent
-        text. Turning this on hides that notice and strips those known draft marks from the text shown
-        (the stored body is left unchanged).
-      </p>
+      <div class="consent-official" data-testid="email-settings-consent-official">
+        <mat-slide-toggle name="consentOfficial" [(ngModel)]="consentOfficial" color="primary">
+          <span i18n="@@emailSettings.consentOfficial"
+            >Consent form is official (turn off while the TCLE is still provisional)</span
+          >
+        </mat-slide-toggle>
+        <p class="hint" i18n="@@emailSettings.consentOfficialHint">
+          When off, participants see a provisional notice and any fixture/draft watermarks in the consent
+          text. Turning this on hides that notice and strips those known draft marks from the text shown
+          (the stored body is left unchanged).
+        </p>
+      </div>
 
       <h2 class="section-title">
         <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">schedule</mat-icon>
