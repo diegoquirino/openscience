@@ -102,14 +102,26 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 
+  /* Step / non-whole-flow edits: salmon before, blue after (specs 035 + 049). */
   &.edited.highlight-before {
-    border-left-color: var(--mat-sys-error);
-    background: color-mix(in srgb, var(--mat-sys-error) 18%, transparent);
+    border-left-color: #e07a5f;
+    background: color-mix(in srgb, #e8a598 55%, transparent);
   }
 
   &.edited.highlight-after {
     border-left-color: var(--mat-sys-tertiary);
     background: color-mix(in srgb, var(--mat-sys-tertiary) 22%, transparent);
+  }
+
+  /* Entire alt/exc flow removal (before) and creation (after). */
+  &.edited.highlight-flow-remove {
+    border-left-color: #e57373;
+    background: color-mix(in srgb, #ffcdd2 70%, transparent);
+  }
+
+  &.edited.highlight-flow-add {
+    border-left-color: #66bb6a;
+    background: color-mix(in srgb, #c8e6c9 70%, transparent);
   }
 }
 

@@ -105,6 +105,8 @@ describe('LabelItemComponent', () => {
         edited: line.classList.contains('edited'),
         highlightBefore: line.classList.contains('highlight-before'),
         highlightAfter: line.classList.contains('highlight-after'),
+        highlightFlowAdd: line.classList.contains('highlight-flow-add'),
+        highlightFlowRemove: line.classList.contains('highlight-flow-remove'),
       })),
       missing: column.querySelector('.missing-usecase')?.textContent?.trim() ?? null,
     }));
@@ -128,8 +130,22 @@ describe('LabelItemComponent', () => {
         side: 'origin',
         title: 'Before',
         lines: [
-          { text: 'step 1 "old"', edited: true, highlightBefore: true, highlightAfter: false },
-          { text: 'step 2', edited: false, highlightBefore: false, highlightAfter: false },
+          {
+            text: 'step 1 "old"',
+            edited: true,
+            highlightBefore: true,
+            highlightAfter: false,
+            highlightFlowAdd: false,
+            highlightFlowRemove: false,
+          },
+          {
+            text: 'step 2',
+            edited: false,
+            highlightBefore: false,
+            highlightAfter: false,
+            highlightFlowAdd: false,
+            highlightFlowRemove: false,
+          },
         ],
         missing: null,
       },
@@ -137,8 +153,22 @@ describe('LabelItemComponent', () => {
         side: 'target',
         title: 'After',
         lines: [
-          { text: 'step 1 "new"', edited: true, highlightBefore: false, highlightAfter: true },
-          { text: 'step 2', edited: false, highlightBefore: false, highlightAfter: false },
+          {
+            text: 'step 1 "new"',
+            edited: true,
+            highlightBefore: false,
+            highlightAfter: true,
+            highlightFlowAdd: false,
+            highlightFlowRemove: false,
+          },
+          {
+            text: 'step 2',
+            edited: false,
+            highlightBefore: false,
+            highlightAfter: false,
+            highlightFlowAdd: false,
+            highlightFlowRemove: false,
+          },
         ],
         missing: null,
       },
@@ -175,7 +205,16 @@ describe('LabelItemComponent', () => {
       {
         side: 'target',
         title: 'Added text',
-        lines: [{ text: 'exception 3 "New"', edited: true, highlightBefore: false, highlightAfter: true }],
+        lines: [
+          {
+            text: 'exception 3 "New"',
+            edited: true,
+            highlightBefore: false,
+            highlightAfter: true,
+            highlightFlowAdd: false,
+            highlightFlowRemove: false,
+          },
+        ],
         missing: null,
       },
     ]);
@@ -195,7 +234,16 @@ describe('LabelItemComponent', () => {
       {
         side: 'origin',
         title: 'Removed text',
-        lines: [{ text: 'exception 5 "Old"', edited: true, highlightBefore: true, highlightAfter: false }],
+        lines: [
+          {
+            text: 'exception 5 "Old"',
+            edited: true,
+            highlightBefore: true,
+            highlightAfter: false,
+            highlightFlowAdd: false,
+            highlightFlowRemove: false,
+          },
+        ],
         missing: null,
       },
       {
@@ -205,6 +253,37 @@ describe('LabelItemComponent', () => {
         missing: '(this use case does not exist in this version)',
       },
     ]);
+  });
+
+  it('uses light-green / light-red classes for entire alternative or exception flow create/remove', async () => {
+    const add = create({
+      item: {
+        kind: 'ADD',
+        field: 'exc_flow_steps_block',
+        origin: '',
+        target: 'exception 3 "New"',
+        originUsecase: 'usecase "X" {\n}',
+        targetUsecase: 'exception 3 "New" <- edited\n  step 1 system "alerts" <- edited',
+      },
+    });
+    await add.whenStable();
+    const addTarget = columns(add.nativeElement)[1].lines;
+    expect(addTarget.every((line) => line.highlightFlowAdd && !line.highlightAfter)).toBe(true);
+
+    TestBed.resetTestingModule();
+    const del = create({
+      item: {
+        kind: 'DEL',
+        field: 'alt_flow_steps_block',
+        origin: 'alternative 1 "Old"',
+        target: '',
+        originUsecase: 'alternative 1 "Old" <- edited\n  step 1 "gone" <- edited',
+        targetUsecase: 'usecase "X" {\n}',
+      },
+    });
+    await del.whenStable();
+    const delOrigin = columns(del.nativeElement)[0].lines;
+    expect(delOrigin.every((line) => line.highlightFlowRemove && !line.highlightBefore)).toBe(true);
   });
 
   it('shows META headings with the full use cases of each version', async () => {

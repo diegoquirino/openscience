@@ -6,16 +6,16 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Bump app to `0.48.0`
-- [ ] T002 Point `.specify/feature.json`; add 048 to ROADMAP
-- [ ] T003 Spec/plan/tasks for 048
+- [X] T001 Bump app to `0.48.0`
+- [X] T002 Point `.specify/feature.json`; add 048 to ROADMAP
+- [X] T003 Spec/plan/tasks for 048
 
 ## Phase 2: Backend
 
-- [ ] T004 `ConsentDraftMarkStripper` + unit tests
-- [ ] T005 Wire into `ConsentService`; API test official on/off
+- [X] T004 `ConsentDraftMarkStripper` + unit tests
+- [X] T005 Wire into `ConsentService`; API test official on/off
 
 ## Phase 3: Frontend / polish
 
-- [ ] T006 Admin official-flag hint + i18n
-- [ ] T007 Clean local staging; Complete; push; no cloud; no 1.0
+- [X] T006 Admin official-flag hint + i18n
+- [X] T007 Clean local staging; Complete; push; no cloud; no 1.0

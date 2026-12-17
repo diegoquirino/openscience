@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-17
 
-**Status**: Planned
+**Status**: Complete
 
 **Input**: When the administrator marks the consent form as **official** in e-mail send settings (`consentOfficial`), the participant (and reference) TCLE text MUST no longer show fixture/draft watermarks such as “FIXTURE / RASCUNHO DEV”, “NÃO APROVADO PELO CEP”, or the internal “Marcação interna: rascunho…” footer. The setting alone is enough; the researcher MUST NOT have to re-publish a new form body only to clear those marks. Version **0.48.0**.
 

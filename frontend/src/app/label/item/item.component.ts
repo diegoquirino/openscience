@@ -45,6 +45,7 @@ import {
 } from '../../core/labels/question-texts';
 import { ItemClock } from './item-clock';
 import { ItemProgressComponent } from './item-progress.component';
+import { editHighlightMode } from './edit-highlight';
 import { buildItemLayout, buildSuiteLayout } from './item-layout';
 import { SyncScrollDirective } from './sync-scroll.directive';
 import { UseCaseDialogComponent, UseCaseDialogData } from './usecase-dialog.component';
@@ -134,6 +135,11 @@ export class LabelItemComponent {
   protected readonly suiteLayout = computed(() => {
     const current = this.item();
     return current ? buildSuiteLayout(current) : null;
+  });
+  /** Spec 049: step vs whole alt/exc flow create/remove highlight palette. */
+  protected readonly highlightMode = computed(() => {
+    const current = this.item();
+    return current ? editHighlightMode(current.kind, current.field) : 'step';
   });
   protected readonly missingText = missingUsecaseLabel();
   protected readonly missingTestsText = missingTestsLabel();
@@ -252,6 +258,7 @@ export class LabelItemComponent {
       size: this.size(),
       clock: this.clock,
       kind,
+      highlightMode: editHighlightMode(current.kind, current.field),
     };
     const size = this.breakpoints.isMatched(NARROW_QUERY) ? FULL_SCREEN_DIALOG : WIDE_DIALOG;
     this.dialog.open(UseCaseDialogComponent, {

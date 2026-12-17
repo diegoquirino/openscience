@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { missingTestsLabel, missingUsecaseLabel } from '../../core/labels/item-labels';
+import { EditHighlightMode } from './edit-highlight';
 import { ItemClock } from './item-clock';
 import { ItemProgressComponent } from './item-progress.component';
 import { parseSuiteText, parseUseCase } from './usecase-text';
@@ -22,6 +23,8 @@ export interface UseCaseDialogData {
   clock: ItemClock;
   /** `usecase` (default) keeps CLARET highlighting; `suite` uses plain suite TXT (spec 041). */
   kind?: 'usecase' | 'suite';
+  /** Spec 049 palette; defaults to step when omitted. */
+  highlightMode?: EditHighlightMode;
 }
 
 /** The first highlighted line stays this fraction of the visible height below the top when it opens. */
@@ -45,6 +48,7 @@ const SCROLL_OFFSET_RATIO = 1 / 3;
 export class UseCaseDialogComponent {
   protected readonly data = inject<UseCaseDialogData>(MAT_DIALOG_DATA);
   protected readonly kind = this.data.kind ?? 'usecase';
+  protected readonly highlightMode: EditHighlightMode = this.data.highlightMode ?? 'step';
   protected readonly view =
     this.kind === 'suite' ? parseSuiteText(this.data.text) : parseUseCase(this.data.text);
   protected readonly missingText = this.kind === 'suite' ? missingTestsLabel() : missingUsecaseLabel();

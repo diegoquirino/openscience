@@ -78,8 +78,14 @@
                             <div
                               class="usecase-line"
                               [class.edited]="line.edited"
-                              [class.highlight-before]="line.edited && column.side === 'origin'"
-                              [class.highlight-after]="line.edited && column.side === 'target'"
+                              [class.highlight-before]="line.edited && column.side === 'origin' && highlightMode() === 'step'"
+                              [class.highlight-after]="line.edited && column.side === 'target' && highlightMode() === 'step'"
+                              [class.highlight-flow-remove]="
+                                line.edited && column.side === 'origin' && highlightMode() === 'flow-remove'
+                              "
+                              [class.highlight-flow-add]="
+                                line.edited && column.side === 'target' && highlightMode() === 'flow-add'
+                              "
                               [style.padding-left.ch]="line.indent"
                             >
                               @for (token of line.tokens; track $index) {
@@ -205,8 +211,14 @@
                             <div
                               class="usecase-line"
                               [class.edited]="line.edited"
-                              [class.highlight-before]="line.edited && column.side === 'origin'"
-                              [class.highlight-after]="line.edited && column.side === 'target'"
+                              [class.highlight-before]="line.edited && column.side === 'origin' && highlightMode() === 'step'"
+                              [class.highlight-after]="line.edited && column.side === 'target' && highlightMode() === 'step'"
+                              [class.highlight-flow-remove]="
+                                line.edited && column.side === 'origin' && highlightMode() === 'flow-remove'
+                              "
+                              [class.highlight-flow-add]="
+                                line.edited && column.side === 'target' && highlightMode() === 'flow-add'
+                              "
                               [style.padding-left.ch]="line.indent"
                             >
                               @for (token of line.tokens; track $index) {
