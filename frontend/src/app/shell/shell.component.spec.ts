@@ -118,6 +118,7 @@ describe('ShellComponent', () => {
       'Import',
       'Export',
       'Anonymization of Participants',
+      'E-mail send settings',
       'Profile',
       'Sign out',
     ]);

@@ -9,6 +9,8 @@ import io.github.diegoquirino.veredito.onboarding.OnboardingService.Onboarding;
 import io.github.diegoquirino.veredito.persistence.ConsentFormRepository;
 import io.github.diegoquirino.veredito.persistence.ConsentFormRepository.ConsentFormRow;
 import io.github.diegoquirino.veredito.persistence.ConsentFormRepository.ConsentTextRow;
+import io.github.diegoquirino.veredito.persistence.InviteSettingsRepository;
+import io.github.diegoquirino.veredito.persistence.InviteSettingsRepository.InviteSettings;
 import io.github.diegoquirino.veredito.persistence.ParticipantRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -25,24 +27,35 @@ public class ConsentService {
     private final ConsentFormRepository forms;
     private final ParticipantRepository participants;
     private final OnboardingService onboarding;
+    private final InviteSettingsRepository inviteSettings;
     private final Clock clock;
 
     public ConsentService(
-            ConsentFormRepository forms, ParticipantRepository participants, OnboardingService onboarding, Clock clock) {
+            ConsentFormRepository forms,
+            ParticipantRepository participants,
+            OnboardingService onboarding,
+            InviteSettingsRepository inviteSettings,
+            Clock clock) {
         this.forms = forms;
         this.participants = participants;
         this.onboarding = onboarding;
+        this.inviteSettings = inviteSettings;
         this.clock = clock;
     }
 
-    /** A consent text; {@code translation} is derived: the language differs from the reference language. */
+    /**
+     * A consent text; {@code translation} is derived: the language differs from the reference language.
+     * {@code provisional} follows the admin consent-official flag (spec 047).
+     */
     public record ConsentText(
             String version,
             String language,
             String referenceLanguage,
             boolean translation,
             String text,
-            Instant publishedAt) {}
+            Instant publishedAt,
+            boolean provisional,
+            String ethicsStatus) {}
 
     /** The last recorded decision; every field but {@code current} is null when nothing was recorded. */
     public record ConsentView(
@@ -66,13 +79,16 @@ public class ConsentService {
     public ConsentText text(String version, String language) {
         ConsentTextRow row = forms.findText(version, language, clock.instant())
                 .orElseThrow(() -> new ProblemException(ProblemType.NOT_FOUND));
+        InviteSettings settings = inviteSettings.load();
         return new ConsentText(
                 row.version(),
                 row.language(),
                 row.referenceLanguage(),
                 !row.language().equals(row.referenceLanguage()),
                 row.text(),
-                row.publishedAt());
+                row.publishedAt(),
+                !settings.consentOfficial(),
+                settings.ethicsStatus().code());
     }
 
     @Transactional(readOnly = true)

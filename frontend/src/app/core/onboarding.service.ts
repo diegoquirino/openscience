@@ -41,6 +41,9 @@ export interface ConsentForm {
   translation: boolean;
   text: string;
   publishedAt: string;
+  /** True when admin has not marked the TCLE as official (spec 047). */
+  provisional: boolean;
+  ethicsStatus: 'submitted' | 'approved' | string | null;
   links: Links;
 }
 
@@ -218,6 +221,8 @@ function toConsentForm(body: ConsentFormBody): ConsentForm {
     translation: body.translation,
     text: body.text,
     publishedAt: body.publishedAt,
+    provisional: !!body.provisional,
+    ethicsStatus: body.ethicsStatus ?? null,
     links: Links.of(body),
   };
 }

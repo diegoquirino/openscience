@@ -12,7 +12,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Administrator invite send settings and templates (spec 031). */
+/** Administrator invite send settings and templates (specs 031 and 047). */
 @Service
 public class InviteSettingsService {
 
@@ -38,7 +38,14 @@ public class InviteSettingsService {
             String platformUrl,
             Instant collectionStartAt,
             Instant collectionEndAt,
-            Instant reminderAt) {
+            Instant reminderAt,
+            String ethicsStatusCode,
+            String ethicsCommittee,
+            String ethicsEmail,
+            String ethicsEmailAlt,
+            String ethicsPhone,
+            String ethicsHours,
+            Boolean consentOfficial) {
         Map<String, String> errors = new LinkedHashMap<>();
         String url = platformUrl == null ? "" : platformUrl.trim();
         if (url.isEmpty()) {
@@ -58,11 +65,55 @@ public class InviteSettingsService {
                 && !collectionEndAt.isAfter(collectionStartAt)) {
             errors.put("collectionEndAt", "range");
         }
+        EthicsStatus ethicsStatus = EthicsStatus.fromCode(ethicsStatusCode)
+                .orElseGet(() -> {
+                    errors.put("ethicsStatus", "option");
+                    return EthicsStatus.SUBMITTED;
+                });
+        String committee = blankToNull(ethicsCommittee);
+        if (committee == null) {
+            errors.put("ethicsCommittee", "required");
+        } else if (committee.length() > 200) {
+            errors.put("ethicsCommittee", "size");
+        }
+        String email = blankToNull(ethicsEmail);
+        if (email == null) {
+            errors.put("ethicsEmail", "required");
+        } else if (email.length() > 254) {
+            errors.put("ethicsEmail", "size");
+        }
+        String emailAlt = blankToNull(ethicsEmailAlt);
+        if (emailAlt != null && emailAlt.length() > 254) {
+            errors.put("ethicsEmailAlt", "size");
+        }
+        String phone = blankToNull(ethicsPhone);
+        if (phone == null) {
+            errors.put("ethicsPhone", "required");
+        } else if (phone.length() > 64) {
+            errors.put("ethicsPhone", "size");
+        }
+        String hours = blankToNull(ethicsHours);
+        if (hours == null) {
+            errors.put("ethicsHours", "required");
+        } else if (hours.length() > 200) {
+            errors.put("ethicsHours", "size");
+        }
         if (!errors.isEmpty()) {
             throw ProblemException.invalidFields(errors);
         }
-        InviteSettings next =
-                new InviteSettings(caaeValue, url, collectionStartAt, collectionEndAt, reminderAt);
+        InviteSettings next = new InviteSettings(
+                caaeValue,
+                url,
+                collectionStartAt,
+                collectionEndAt,
+                reminderAt,
+                ethicsStatus,
+                committee,
+                email,
+                emailAlt,
+                phone,
+                hours,
+                Boolean.TRUE.equals(consentOfficial));
         settings.save(next, clock.instant());
         return settings.load();
     }
@@ -90,5 +141,13 @@ public class InviteSettingsService {
         }
         templates.update(kind, subjectValue, bodyValue, clock.instant());
         return templates.require(kind);
+    }
+
+    private static String blankToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 }

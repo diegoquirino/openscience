@@ -10,7 +10,7 @@ describe('ConsentComponent', () => {
   const consentForm = vi.fn();
   const recordConsent = vi.fn();
 
-  function form(translation: boolean, version = 'v1'): ConsentForm {
+  function form(translation: boolean, version = 'v1', provisional = false): ConsentForm {
     return {
       version,
       language: translation ? 'en-US' : 'pt-BR',
@@ -18,6 +18,8 @@ describe('ConsentComponent', () => {
       translation,
       text: 'TEXT\n\nSecond paragraph',
       publishedAt: '2026-11-20T12:00:00Z',
+      provisional,
+      ethicsStatus: provisional ? 'submitted' : 'approved',
       links: new Links(),
     };
   }
@@ -54,6 +56,18 @@ describe('ConsentComponent', () => {
   it('does not show the translation note in the reference language', () => {
     consentForm.mockReturnValue(of(form(false)));
     expect(create().root.querySelector('.translation')).toBeNull();
+  });
+
+  it('shows a provisional notice when the form is still provisional', () => {
+    consentForm.mockReturnValue(of(form(false, 'v1', true)));
+    const notice = create().root.querySelector('[data-testid=consent-provisional]');
+    expect(notice).not.toBeNull();
+    expect(notice!.getAttribute('role')).toBe('status');
+  });
+
+  it('hides the provisional notice when the form is official', () => {
+    consentForm.mockReturnValue(of(form(false, 'v1', false)));
+    expect(create().root.querySelector('[data-testid=consent-provisional]')).toBeNull();
   });
 
   it('shows the text in a labelled scrollable region', () => {

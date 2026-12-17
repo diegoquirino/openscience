@@ -27,35 +27,82 @@ class InviteEmailSettingsTest extends ApiTestBase {
         as(admin).get(href).then().statusCode(200).body("platformUrl", equalTo("https://diegoquirino.cloud"));
 
         as(admin).contentType("application/json")
-                .body(Map.of(
-                        "caae", "CAAE 99999999.9.0001.5188",
-                        "platformUrl", "https://example.test/veredito",
-                        "collectionStartAt", "2026-12-22T12:30:00Z",
-                        "collectionEndAt", "2027-01-10T23:45:00Z",
-                        "reminderAt", "2026-12-29T18:15:00Z"))
+                .body(settingsBody(
+                        "CAAE 99999999.9.0001.5188",
+                        "https://example.test/veredito",
+                        "2026-12-22T12:30:00Z",
+                        "2027-01-10T23:45:00Z",
+                        "2026-12-29T18:15:00Z",
+                        "approved",
+                        "Comitê de Ética em Pesquisa do HUAC/UFCG",
+                        "cep@huac.ufcg.edu.br",
+                        "huaccep@gmail.com",
+                        "(83) 2101-5545",
+                        "de segunda a sexta, 8h–12h e 14h–17h",
+                        true))
                 .put(href)
                 .then().statusCode(200)
                 .body("caae", equalTo("CAAE 99999999.9.0001.5188"))
                 .body("platformUrl", equalTo("https://example.test/veredito"))
                 .body("collectionStartAt", equalTo("2026-12-22T12:30:00Z"))
                 .body("collectionEndAt", equalTo("2027-01-10T23:45:00Z"))
-                .body("reminderAt", equalTo("2026-12-29T18:15:00Z"));
+                .body("reminderAt", equalTo("2026-12-29T18:15:00Z"))
+                .body("ethicsStatus", equalTo("approved"))
+                .body("consentOfficial", equalTo(true));
 
         as(admin).get(href)
                 .then().statusCode(200)
                 .body("collectionStartAt", equalTo("2026-12-22T12:30:00Z"))
                 .body("reminderAt", equalTo("2026-12-29T18:15:00Z"))
-                .body("collectionEndAt", equalTo("2027-01-10T23:45:00Z"));
+                .body("collectionEndAt", equalTo("2027-01-10T23:45:00Z"))
+                .body("ethicsStatus", equalTo("approved"))
+                .body("consentOfficial", equalTo(true));
 
         as(admin).contentType("application/json")
-                .body(Map.of(
-                        "caae", "x",
-                        "platformUrl", "https://ok.example",
-                        "collectionStartAt", "2027-01-10T00:00:00Z",
-                        "collectionEndAt", "2027-01-09T00:00:00Z",
-                        "reminderAt", "2027-01-05T00:00:00Z"))
+                .body(settingsBody(
+                        "x",
+                        "https://ok.example",
+                        "2027-01-10T00:00:00Z",
+                        "2027-01-09T00:00:00Z",
+                        "2027-01-05T00:00:00Z",
+                        "submitted",
+                        "CEP",
+                        "cep@example.com",
+                        null,
+                        "1",
+                        "8h",
+                        false))
                 .put(href)
                 .then().statusCode(400);
+    }
+
+    private static Map<String, Object> settingsBody(
+            String caae,
+            String platformUrl,
+            String collectionStartAt,
+            String collectionEndAt,
+            String reminderAt,
+            String ethicsStatus,
+            String ethicsCommittee,
+            String ethicsEmail,
+            String ethicsEmailAlt,
+            String ethicsPhone,
+            String ethicsHours,
+            boolean consentOfficial) {
+        Map<String, Object> body = new java.util.LinkedHashMap<>();
+        body.put("caae", caae);
+        body.put("platformUrl", platformUrl);
+        body.put("collectionStartAt", collectionStartAt);
+        body.put("collectionEndAt", collectionEndAt);
+        body.put("reminderAt", reminderAt);
+        body.put("ethicsStatus", ethicsStatus);
+        body.put("ethicsCommittee", ethicsCommittee);
+        body.put("ethicsEmail", ethicsEmail);
+        body.put("ethicsEmailAlt", ethicsEmailAlt);
+        body.put("ethicsPhone", ethicsPhone);
+        body.put("ethicsHours", ethicsHours);
+        body.put("consentOfficial", consentOfficial);
+        return body;
     }
 
     @Test

@@ -30,6 +30,13 @@ type AcknowledgmentChoice = 'named' | 'anonymous';
             The consent form changed. Read the new version before you decide.
           </p>
         }
+        @if (current.provisional) {
+          <p class="provisional" role="status" data-testid="consent-provisional" i18n="@@consent.provisional">
+            This consent form is still provisional. The study is under review by the research ethics
+            committee. The official version will replace this notice when the administrator marks it as
+            official.
+          </p>
+        }
         @if (current.translation) {
           <p class="translation" role="note">
             <span i18n="@@consent.translationNote"
@@ -117,8 +124,14 @@ type AcknowledgmentChoice = 'named' | 'anonymous';
       font-weight: 600;
     }
     .translation,
-    .notice {
+    .notice,
+    .provisional {
       margin: 0;
+    }
+    .provisional {
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--mat-sys-outline, #79747e);
+      background: var(--mat-sys-surface-container-low, #f7f2fa);
     }
     .reference {
       margin-left: 0.5rem;

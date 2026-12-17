@@ -5,6 +5,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { problemMessage, problemOf, unexpectedErrorMessage } from '../../core/problem-messages';
@@ -13,10 +14,11 @@ import {
   EmailSettings,
   EmailSettingsService,
   EmailTemplate,
+  EthicsStatus,
   InviteTemplateKind,
 } from './email-settings.service';
 
-/** Admin date-and-time send settings + editable invite templates (specs 031–032). */
+/** Admin date-and-time send settings + ethics/TCLE flags + editable invite templates (specs 031–032, 047). */
 @Component({
   selector: 'app-email-settings',
   imports: [
@@ -26,6 +28,7 @@ import {
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
+    MatRadioModule,
     RouterLink,
   ],
   templateUrl: './email-settings.component.html',
@@ -48,6 +51,14 @@ export class EmailSettingsComponent implements OnInit {
   protected collectionEndTime = '';
   protected reminderDate: Date | null = null;
   protected reminderTime = '';
+
+  protected ethicsStatus: EthicsStatus = 'submitted';
+  protected ethicsCommittee = '';
+  protected ethicsEmail = '';
+  protected ethicsEmailAlt = '';
+  protected ethicsPhone = '';
+  protected ethicsHours = '';
+  protected consentOfficial = false;
 
   protected readonly kinds: InviteTemplateKind[] = ['inicial', 'lembrete', 'agradecimento'];
   protected templates: Record<InviteTemplateKind, EmailTemplate | null> = {
@@ -106,6 +117,13 @@ export class EmailSettingsComponent implements OnInit {
         ),
         collectionEndAt: EmailSettingsService.fromLocalParts(this.collectionEndDate, this.collectionEndTime),
         reminderAt: EmailSettingsService.fromLocalParts(this.reminderDate, this.reminderTime),
+        ethicsStatus: this.ethicsStatus,
+        ethicsCommittee: this.ethicsCommittee.trim(),
+        ethicsEmail: this.ethicsEmail.trim(),
+        ethicsEmailAlt: this.ethicsEmailAlt.trim() || null,
+        ethicsPhone: this.ethicsPhone.trim(),
+        ethicsHours: this.ethicsHours.trim(),
+        consentOfficial: this.consentOfficial,
       })
       .subscribe({
         next: (saved) => {
@@ -178,6 +196,13 @@ export class EmailSettingsComponent implements OnInit {
     const reminder = EmailSettingsService.toLocalParts(settings.reminderAt);
     this.reminderDate = reminder.date;
     this.reminderTime = reminder.time;
+    this.ethicsStatus = settings.ethicsStatus === 'approved' ? 'approved' : 'submitted';
+    this.ethicsCommittee = settings.ethicsCommittee ?? '';
+    this.ethicsEmail = settings.ethicsEmail ?? '';
+    this.ethicsEmailAlt = settings.ethicsEmailAlt ?? '';
+    this.ethicsPhone = settings.ethicsPhone ?? '';
+    this.ethicsHours = settings.ethicsHours ?? '';
+    this.consentOfficial = !!settings.consentOfficial;
   }
 
   private fail(error: unknown): void {

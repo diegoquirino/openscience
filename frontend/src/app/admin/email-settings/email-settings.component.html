@@ -7,14 +7,119 @@
     <span i18n="@@emailSettings.title">E-mail send settings</span>
   </h1>
   <p class="page-intro intro" i18n="@@emailSettings.intro">
-    Configure CAAE, platform URL and the collection and reminder moments as date and time. Templates
-    support the placeholders nome, caae, url, coleta_inicio and coleta_fim (double curly braces).
+    Configure CAAE, platform URL, ethics committee status and contacts, the official consent flag, and
+    the collection and reminder moments as date and time. Templates support the placeholders nome, caae,
+    url, coleta_inicio, coleta_fim, ethics_status_phrase, ethics_committee, ethics_email, ethics_email_alt,
+    ethics_phone, ethics_hours and tcle_status (double curly braces).
   </p>
 
   @if (loading()) {
     <p class="status" i18n="@@emailSettings.loading">Loading settings...</p>
   } @else {
     <form class="page-panel settings-form" (ngSubmit)="saveSettings()" data-testid="email-settings-form">
+      <h2 class="section-title">
+        <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">link</mat-icon>
+        <span i18n="@@emailSettings.identityHeading">Study identity</span>
+      </h2>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.caae">CAAE</mat-label>
+        <input matInput name="caae" [(ngModel)]="caae" data-testid="email-settings-caae" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.platformUrl">Platform URL</mat-label>
+        <input
+          matInput
+          name="platformUrl"
+          [(ngModel)]="platformUrl"
+          required
+          data-testid="email-settings-platform-url"
+        />
+      </mat-form-field>
+
+      <h2 class="section-title">
+        <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">balance</mat-icon>
+        <span i18n="@@emailSettings.ethicsHeading">Research ethics committee</span>
+      </h2>
+
+      <fieldset class="ethics-status" data-testid="email-settings-ethics-status">
+        <legend i18n="@@emailSettings.ethicsStatus">Ethics review status</legend>
+        <mat-radio-group [(ngModel)]="ethicsStatus" name="ethicsStatus" class="ethics-radios">
+          <mat-radio-button value="submitted" i18n="@@emailSettings.ethicsStatus.submitted"
+            >Submitted to the committee</mat-radio-button
+          >
+          <mat-radio-button value="approved" i18n="@@emailSettings.ethicsStatus.approved"
+            >Approved by the committee</mat-radio-button
+          >
+        </mat-radio-group>
+      </fieldset>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.ethicsCommittee">Committee name</mat-label>
+        <input
+          matInput
+          name="ethicsCommittee"
+          [(ngModel)]="ethicsCommittee"
+          required
+          data-testid="email-settings-ethics-committee"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.ethicsEmail">Committee e-mail</mat-label>
+        <input
+          matInput
+          name="ethicsEmail"
+          [(ngModel)]="ethicsEmail"
+          required
+          data-testid="email-settings-ethics-email"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.ethicsEmailAlt">Alternate e-mail (optional)</mat-label>
+        <input
+          matInput
+          name="ethicsEmailAlt"
+          [(ngModel)]="ethicsEmailAlt"
+          data-testid="email-settings-ethics-email-alt"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.ethicsPhone">Committee phone</mat-label>
+        <input
+          matInput
+          name="ethicsPhone"
+          [(ngModel)]="ethicsPhone"
+          required
+          data-testid="email-settings-ethics-phone"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label i18n="@@emailSettings.ethicsHours">Office hours</mat-label>
+        <input
+          matInput
+          name="ethicsHours"
+          [(ngModel)]="ethicsHours"
+          required
+          data-testid="email-settings-ethics-hours"
+        />
+      </mat-form-field>
+
+      <label class="consent-official" data-testid="email-settings-consent-official">
+        <input type="checkbox" name="consentOfficial" [(ngModel)]="consentOfficial" />
+        <span i18n="@@emailSettings.consentOfficial"
+          >Consent form is official (turn off while the TCLE is still provisional)</span
+        >
+      </label>
+      <p class="hint" i18n="@@emailSettings.consentOfficialHint">
+        When off, participants see a provisional notice on the consent screen. Turning this on does not
+        change the published TCLE text by itself.
+      </p>
+
       <h2 class="section-title">
         <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">schedule</mat-icon>
         <span i18n="@@emailSettings.momentsHeading">Send moments</span>

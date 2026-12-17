@@ -14,6 +14,8 @@ public class ConsentFormModel extends RepresentationModel<ConsentFormModel> {
     private final boolean translation;
     private final String text;
     private final Instant publishedAt;
+    private final boolean provisional;
+    private final String ethicsStatus;
 
     public ConsentFormModel(ConsentText consent) {
         this.version = consent.version();
@@ -22,6 +24,8 @@ public class ConsentFormModel extends RepresentationModel<ConsentFormModel> {
         this.translation = consent.translation();
         this.text = consent.text();
         this.publishedAt = consent.publishedAt();
+        this.provisional = consent.provisional();
+        this.ethicsStatus = consent.ethicsStatus();
     }
 
     @Schema(description = "Version of the consent form.", example = "v1")
@@ -52,5 +56,15 @@ public class ConsentFormModel extends RepresentationModel<ConsentFormModel> {
     @Schema(description = "When the version was published (ISO 8601, UTC).", example = "2026-11-20T12:00:00Z")
     public Instant getPublishedAt() {
         return publishedAt;
+    }
+
+    @Schema(description = "True when the administrator has not marked the consent form as official (spec 047).")
+    public boolean isProvisional() {
+        return provisional;
+    }
+
+    @Schema(description = "Research ethics status from settings: submitted or approved.", example = "submitted")
+    public String getEthicsStatus() {
+        return ethicsStatus;
     }
 }

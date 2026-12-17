@@ -6,12 +6,21 @@ import { HalResource, Links } from '../../core/hal';
 
 export type InviteTemplateKind = 'inicial' | 'lembrete' | 'agradecimento';
 
+export type EthicsStatus = 'submitted' | 'approved';
+
 export interface EmailSettings extends HalResource {
   caae: string | null;
   platformUrl: string;
   collectionStartAt: string | null;
   collectionEndAt: string | null;
   reminderAt: string | null;
+  ethicsStatus: EthicsStatus;
+  ethicsCommittee: string;
+  ethicsEmail: string;
+  ethicsEmailAlt: string | null;
+  ethicsPhone: string;
+  ethicsHours: string;
+  consentOfficial: boolean;
 }
 
 export interface EmailTemplate extends HalResource {
@@ -27,6 +36,13 @@ export interface EmailSettingsPayload {
   collectionStartAt: string | null;
   collectionEndAt: string | null;
   reminderAt: string | null;
+  ethicsStatus: EthicsStatus;
+  ethicsCommittee: string;
+  ethicsEmail: string;
+  ethicsEmailAlt: string | null;
+  ethicsPhone: string;
+  ethicsHours: string;
+  consentOfficial: boolean;
 }
 
 /** Date (calendar) + clock time in the browser local zone, for Material datepicker + time input. */
@@ -35,7 +51,7 @@ export interface LocalDateTimeParts {
   time: string;
 }
 
-/** Follows `vd:email-settings` / `vd:email-template` (specs 031–032). */
+/** Follows `vd:email-settings` / `vd:email-template` (specs 031–032, 047). */
 @Injectable({ providedIn: 'root' })
 export class EmailSettingsService {
   private readonly http = inject(HttpClient);

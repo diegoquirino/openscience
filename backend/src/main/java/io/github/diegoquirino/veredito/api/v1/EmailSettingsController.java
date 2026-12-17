@@ -90,14 +90,22 @@ public class EmailSettingsController {
             content = @Content(mediaType = PROBLEM_JSON, schema = @Schema(implementation = ProblemDetailsSchema.class)))
     public EmailSettingsModel putSettings(@RequestBody EmailSettingsRequest body) {
         EmailSettingsRequest request = body == null
-                ? new EmailSettingsRequest(null, null, null, null, null)
+                ? new EmailSettingsRequest(
+                        null, null, null, null, null, null, null, null, null, null, null, null)
                 : body;
         return settingsModel(invite.saveSettings(
                 request.caae(),
                 request.platformUrl(),
                 request.collectionStartAt(),
                 request.collectionEndAt(),
-                request.reminderAt()));
+                request.reminderAt(),
+                request.ethicsStatus(),
+                request.ethicsCommittee(),
+                request.ethicsEmail(),
+                request.ethicsEmailAlt(),
+                request.ethicsPhone(),
+                request.ethicsHours(),
+                request.consentOfficial()));
     }
 
     @GetMapping(path = "/email-templates/{kind}", version = "v1")
