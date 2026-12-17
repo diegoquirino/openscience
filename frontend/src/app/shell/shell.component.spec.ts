@@ -119,6 +119,9 @@ describe('ShellComponent', () => {
       'Export',
       'Anonymization of Participants',
       'E-mail send settings',
+      'System evaluation order',
+      'Items per rater',
+      'Label preview',
       'Profile',
       'Sign out',
     ]);

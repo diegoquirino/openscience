@@ -98,8 +98,9 @@ class ExportRulesTest {
             List<String> wide = ExportRows.wide(ITEM, role("R-0001", "ok"), null);
             assertThat(wide.subList(17, 27)).containsOnly("");
             List<String> completo = ExportRows.completo(ITEM, null, role("R-0002", "ok"));
-            assertThat(completo.subList(11, 16)).containsOnly("");
-            assertThat(completo.get(16)).isEqualTo("R-0002");
+            // After origin_tests/target_tests (spec 040): rater_1 cells are indices 13--17.
+            assertThat(completo.subList(13, 18)).containsOnly("");
+            assertThat(completo.get(18)).isEqualTo("R-0002");
             assertThat(ExportRows.rater(ITEM, null).subList(6, 9)).containsOnly("");
         }
 

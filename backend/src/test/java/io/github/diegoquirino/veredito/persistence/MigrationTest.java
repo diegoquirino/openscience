@@ -31,7 +31,8 @@ class MigrationTest {
 
     private static final List<String> TABLES = List.of(
             "access_code", "access_session", "block", "config", "consent_form", "consent_form_text",
-            "import_batch", "import_preview", "item", "participant", "response", "task", "withdrawal_log");
+            "email_template", "import_batch", "import_preview", "item", "participant", "response", "task",
+            "withdrawal_log");
 
     @Autowired
     JdbcClient jdbc;
@@ -55,7 +56,8 @@ class MigrationTest {
                         SELECT version FROM flyway_schema_history
                         WHERE success = 1 AND version IS NOT NULL ORDER BY installed_rank""")
                 .query(String.class).list();
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "7", "8");
+        assertThat(versions).containsExactly(
+                "1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "13", "14", "15", "16");
     }
 
     @Test
