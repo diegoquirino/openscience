@@ -29,7 +29,7 @@ const OPERATION_EXPLANATIONS: Record<MaintenanceOperation, () => string> = {
   KEEP: () =>
     $localize`:operation explanation KEEP@@item.operation.KEEP:The edit does not affect exercised behavior, or it only rewords the text; verification remains possible as it is.`,
   UPDATE: () =>
-    $localize`:operation explanation UPDATE@@item.operation.UPDATE:The behavior still exists, but a step, data item, condition or expected result changed, or the expected result needs to mention a new detail.`,
+    $localize`:operation explanation UPDATE@@item.operation.UPDATE:The behavior still exists, but a step, data item, condition or expected result changed, or the expected result needs to mention a new detail and/or remove an old detail.`,
   REMOVE: () =>
     $localize`:operation explanation REMOVE@@item.operation.REMOVE:The verified behavior no longer exists (it was deleted, not moved or merged with another).`,
   CREATE: () =>

@@ -130,7 +130,7 @@ export const OPERATION_EXPLANATIONS: Record<Locale, Record<Operation, string>> =
   'pt-BR': {
     KEEP: 'A edição não afeta comportamento exercitado, ou só reescreve o texto; a verificação continua possível como está.',
     UPDATE:
-      'O comportamento continua existindo, mas um passo, dado, condição ou resultado esperado mudou, ou o resultado esperado precisa citar um detalhe novo.',
+      'O comportamento continua existindo, mas um passo, dado, condição ou resultado esperado mudou, ou o resultado esperado precisa citar um detalhe novo e/ou remover um detalhe antigo.',
     REMOVE: 'O comportamento verificado deixou de existir (foi apagado, não movido nem unido a outro).',
     CREATE: 'Há comportamento novo que nada do que já existe cobre.',
     MERGE: 'Comportamentos distintos foram unidos num único.',
@@ -141,7 +141,7 @@ export const OPERATION_EXPLANATIONS: Record<Locale, Record<Operation, string>> =
   'en-US': {
     KEEP: 'The edit does not affect exercised behavior, or it only rewords the text; verification remains possible as it is.',
     UPDATE:
-      'The behavior still exists, but a step, data item, condition or expected result changed, or the expected result needs to mention a new detail.',
+      'The behavior still exists, but a step, data item, condition or expected result changed, or the expected result needs to mention a new detail and/or remove an old detail.',
     REMOVE: 'The verified behavior no longer exists (it was deleted, not moved or merged with another).',
     CREATE: 'There is new behavior that nothing existing covers.',
     MERGE: 'Separate behaviors were merged into a single one.',
@@ -152,7 +152,7 @@ export const OPERATION_EXPLANATIONS: Record<Locale, Record<Operation, string>> =
   'es-ES': {
     KEEP: 'La edición no afecta el comportamiento ejercitado, o solo reescribe el texto; la verificación sigue siendo posible tal como está.',
     UPDATE:
-      'El comportamiento sigue existiendo, pero cambió un paso, un dato, una condición o el resultado esperado, o el resultado esperado debe mencionar un detalle nuevo.',
+      'El comportamiento sigue existiendo, pero cambió un paso, un dato, una condición o el resultado esperado, o el resultado esperado debe mencionar un detalle nuevo y/o eliminar un detalle antiguo.',
     REMOVE: 'El comportamiento verificado dejó de existir (se borró; no se movió ni se unió a otro).',
     CREATE: 'Hay comportamiento nuevo que nada de lo existente cubre.',
     MERGE: 'Comportamientos distintos se unieron en uno solo.',

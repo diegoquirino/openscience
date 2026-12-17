@@ -502,7 +502,7 @@ Before signing in, the volunteer chooses the language of the screens: Português
 | Opção | Código | Quando escolher |
 |---|---|---|
 | Manter | `KEEP` | O caso de teste não exercita comportamento alterado, ou a edição só reescreve o texto; ele continua executável e verificável como está. |
-| Atualizar | `UPDATE` | O cenário continua existindo, mas um passo, dado, condição ou resultado esperado mudou, ou o resultado esperado precisa citar um detalhe novo. |
+| Atualizar | `UPDATE` | O cenário continua existindo, mas um passo, dado, condição ou resultado esperado mudou, ou o resultado esperado precisa citar um detalhe novo e/ou remover um detalhe antigo. |
 | Remover | `REMOVE` | O comportamento que o caso de teste verifica deixou de existir (foi apagado, não movido nem unido a outro). |
 | Criar | `CREATE` | Há comportamento novo que nenhum caso de teste existente cobre. |
 | Unir | `MERGE` | O comportamento foi unido ao de outro caso de teste num único cenário. |
@@ -517,7 +517,7 @@ Before signing in, the volunteer chooses the language of the screens: Português
 | Option | Code | When to choose |
 |---|---|---|
 | Keep | `KEEP` | The test case does not exercise changed behavior, or the edit only rewords the text; it remains executable and verifiable as it is. |
-| Update | `UPDATE` | The scenario still exists, but a step, data item, condition or expected result changed, or the expected result needs to mention a new detail. |
+| Update | `UPDATE` | The scenario still exists, but a step, data item, condition or expected result changed, or the expected result needs to mention a new detail and/or remove an old detail. |
 | Remove | `REMOVE` | The behavior the test case verifies no longer exists (it was deleted, not moved or merged with another). |
 | Create | `CREATE` | There is new behavior that no existing test case covers. |
 | Merge | `MERGE` | The behavior was merged with that of another test case into a single scenario. |
@@ -532,7 +532,7 @@ Before signing in, the volunteer chooses the language of the screens: Português
 | Opción | Código | Cuándo elegirla |
 |---|---|---|
 | Mantener | `KEEP` | El caso de prueba no ejercita comportamiento modificado, o la edición solo reescribe el texto; sigue siendo ejecutable y verificable tal como está. |
-| Actualizar | `UPDATE` | El escenario sigue existiendo, pero cambió un paso, un dato, una condición o el resultado esperado, o el resultado esperado debe mencionar un detalle nuevo. |
+| Actualizar | `UPDATE` | El escenario sigue existiendo, pero cambió un paso, un dato, una condición o el resultado esperado, o el resultado esperado debe mencionar un detalle nuevo y/o eliminar un detalle antiguo. |
 | Eliminar | `REMOVE` | El comportamiento que verifica el caso de prueba dejó de existir (se borró; no se movió ni se unió a otro). |
 | Crear | `CREATE` | Hay comportamiento nuevo que ningún caso de prueba existente cubre. |
 | Unir | `MERGE` | El comportamiento se unió al de otro caso de prueba en un único escenario. |
