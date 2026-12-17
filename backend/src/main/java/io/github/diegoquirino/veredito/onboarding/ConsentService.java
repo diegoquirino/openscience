@@ -46,6 +46,7 @@ public class ConsentService {
     /**
      * A consent text; {@code translation} is derived: the language differs from the reference language.
      * {@code provisional} follows the admin consent-official flag (spec 047).
+     * When official, known draft watermarks are stripped from {@code text} (spec 048).
      */
     public record ConsentText(
             String version,
@@ -80,14 +81,15 @@ public class ConsentService {
         ConsentTextRow row = forms.findText(version, language, clock.instant())
                 .orElseThrow(() -> new ProblemException(ProblemType.NOT_FOUND));
         InviteSettings settings = inviteSettings.load();
+        boolean official = settings.consentOfficial();
         return new ConsentText(
                 row.version(),
                 row.language(),
                 row.referenceLanguage(),
                 !row.language().equals(row.referenceLanguage()),
-                row.text(),
+                ConsentDraftMarkStripper.apply(row.text(), official),
                 row.publishedAt(),
-                !settings.consentOfficial(),
+                !official,
                 settings.ethicsStatus().code());
     }
 

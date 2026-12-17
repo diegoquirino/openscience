@@ -91,6 +91,57 @@ class ConsentFormTest extends ApiTestBase {
     }
 
     @Test
+    void officialFlagStripsDraftMarksFromConsentTextWithoutChangingStoredBody() {
+        String participant = participantSession();
+        consentForm(participant, "pt-BR")
+                .then().statusCode(200)
+                .body("provisional", equalTo(true))
+                .body("text", containsString("FIXTURE"))
+                .body("text", containsString("NÃO APROVADO PELO CEP"))
+                .body("text", containsString("Marcação interna"));
+
+        String admin = administratorSession();
+        String settingsHref = href(as(admin).get("/api/v1"), "email-settings");
+        Map<String, Object> settings = new java.util.LinkedHashMap<>();
+        settings.put("caae", "CAAE 1");
+        settings.put("platformUrl", "https://diegoquirino.cloud");
+        settings.put("collectionStartAt", null);
+        settings.put("collectionEndAt", null);
+        settings.put("reminderAt", null);
+        settings.put("ethicsStatus", "approved");
+        settings.put("ethicsCommittee", "Comitê de Ética em Pesquisa do HUAC/UFCG");
+        settings.put("ethicsEmail", "cep@huac.ufcg.edu.br");
+        settings.put("ethicsEmailAlt", "huaccep@gmail.com");
+        settings.put("ethicsPhone", "(83) 2101-5545");
+        settings.put("ethicsHours", "de segunda a sexta, 8h–12h e 14h–17h");
+        settings.put("consentOfficial", true);
+        as(admin).contentType("application/json").body(settings).put(settingsHref).then().statusCode(200);
+
+        consentForm(participant, "pt-BR")
+                .then().statusCode(200)
+                .body("provisional", equalTo(false))
+                .body("text", not(containsString("FIXTURE")))
+                .body("text", not(containsString("NÃO APROVADO PELO CEP")))
+                .body("text", not(containsString("Marcação interna")))
+                .body("text", containsString("TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO"));
+
+        String stored = jdbc.sql("""
+                        SELECT t.text FROM consent_form_text t
+                        JOIN consent_form f ON f.id = t.consent_form_id
+                        WHERE f.version = 'fixture-1' AND t.language = 'pt-BR'""")
+                .query(String.class)
+                .single();
+        assertThat(stored).contains("FIXTURE").contains("Marcação interna");
+
+        settings.put("consentOfficial", false);
+        as(admin).contentType("application/json").body(settings).put(settingsHref).then().statusCode(200);
+        consentForm(participant, "pt-BR")
+                .then().statusCode(200)
+                .body("provisional", equalTo(true))
+                .body("text", containsString("FIXTURE"));
+    }
+
+    @Test
     void aTextThatDoesNotExistIsNotFound() {
         String token = participantSession();
         as(token).get("/api/v1/consent-forms/nope/texts/pt-BR").then().statusCode(404)
