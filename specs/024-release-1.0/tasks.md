@@ -20,4 +20,4 @@
 
 ## Deferred (not in this slice)
 
-- [ ] T006 **Only on explicit command**: bump to `1.0.0`, tag `deploy/1.0.0-*`, production deploy
+- [x] T006 **Only on explicit command**: bump to `1.0.0`, tag `deploy/1.0.0-*`, production deploy

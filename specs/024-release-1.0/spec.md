@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-21
 
-**Status**: Complete at **0.24.0** (footer + gate; product **1.0.0** not released)
+**Status**: Complete. Footer shipped at **0.24.0**; product **1.0.0** released after the explicit promote+deploy command.
 
 **Input**: Keep the shell footer (spec 003 FR-003) and present the deployed version in a discreet MIT/copyleft style together with the license name. Prepare the path to product **1.0.0**, but **do not** treat 1.0 as released until the researcher explicitly commands **promover a 1.0 e deploy** on the last automatically tested stable build — after the CEP/LGPD consent text has been read and approved for production.
 
