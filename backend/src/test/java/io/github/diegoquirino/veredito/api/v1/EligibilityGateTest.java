@@ -57,7 +57,7 @@ class EligibilityGateTest extends ApiTestBase {
         long id = participantIdOf(token);
         acceptCurrentConsent(id, "en-US");
         assertRefusedEverywhere(token, "profile");
-        seedSkill(id, "tech_lead", null);
+        seedProfile(id, "Eligible", "tech_lead", null);
         assertRefusedEverywhere(token, "screening");
         assertThat(gate.isEligible(id)).isFalse();
     }
@@ -67,7 +67,7 @@ class EligibilityGateTest extends ApiTestBase {
         String token = participantSession();
         long id = participantIdOf(token);
         acceptCurrentConsent(id, "pt-BR");
-        seedSkill(id, "developer", null);
+        seedProfile(id, "Ineligible", "developer", null);
         seedScreening(id, ScreeningAnswer.NO);
         assertRefusedEverywhere(token, "ineligible");
         assertThat(gate.isEligible(id)).isFalse();

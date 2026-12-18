@@ -50,10 +50,10 @@ class ConsentFormTest extends ApiTestBase {
         return as(token).get(href(as(token).get("/api/v1"), "onboarding")).path("step");
     }
 
-    /** Participant with name and skill already set, so consent is the pending step (spec 013). */
+    /** Participant with profile complete, so consent is the pending step (specs 013 and 025). */
     private String atConsentStep() {
         String token = participantSession();
-        seedSkill(participantIdOf(token), "developer", null);
+        seedProfile(participantIdOf(token), "Ana", "developer", null);
         return token;
     }
 
@@ -304,6 +304,7 @@ class ConsentFormTest extends ApiTestBase {
     void withoutACurrentFormTheStudyIsNotOpen(CapturedOutput output) {
         jdbc.sql("UPDATE consent_form SET published_at = NULL").update();
         String token = participantSession();
+        seedProfile(participantIdOf(token), "Ana", "developer", null);
 
         as(token).get(href(as(token).get("/api/v1"), "onboarding"))
                 .then().statusCode(200)

@@ -5,6 +5,7 @@ import io.github.diegoquirino.veredito.api.ProblemType;
 import io.github.diegoquirino.veredito.domain.onboarding.OnboardingRules;
 import io.github.diegoquirino.veredito.domain.onboarding.OnboardingState;
 import io.github.diegoquirino.veredito.domain.onboarding.OnboardingStep;
+import io.github.diegoquirino.veredito.persistence.ConfigRepository;
 import io.github.diegoquirino.veredito.persistence.ConsentFormRepository;
 import io.github.diegoquirino.veredito.persistence.ConsentFormRepository.ConsentFormRow;
 import io.github.diegoquirino.veredito.persistence.ParticipantRepository;
@@ -19,11 +20,17 @@ public class OnboardingService {
 
     private final ParticipantRepository participants;
     private final ConsentFormRepository forms;
+    private final ConfigRepository config;
     private final Clock clock;
 
-    public OnboardingService(ParticipantRepository participants, ConsentFormRepository forms, Clock clock) {
+    public OnboardingService(
+            ParticipantRepository participants,
+            ConsentFormRepository forms,
+            ConfigRepository config,
+            Clock clock) {
         this.participants = participants;
         this.forms = forms;
+        this.config = config;
         this.clock = clock;
     }
 
@@ -47,11 +54,12 @@ public class OnboardingService {
     /** Same, for a state already read (and locked) by the caller in its own transaction. */
     public Onboarding of(OnboardingState state, ConsentFormRow currentForm, String name) {
         Long currentId = currentForm == null ? null : currentForm.id();
+        boolean studyOpen = config.studyOpen();
         return new Onboarding(
                 state,
                 currentForm,
-                OnboardingRules.stepOf(state, currentId, name),
-                OnboardingRules.isEligible(state, currentId, name));
+                OnboardingRules.stepOf(state, currentId, name, studyOpen),
+                OnboardingRules.isEligible(state, currentId, name, studyOpen));
     }
 
     public Optional<ConsentFormRow> currentForm() {

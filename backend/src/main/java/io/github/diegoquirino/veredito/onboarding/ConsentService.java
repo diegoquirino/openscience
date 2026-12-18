@@ -137,7 +137,7 @@ public class ConsentService {
         if (before.step() == OnboardingStep.INELIGIBLE || before.step() == OnboardingStep.PROFILE) {
             throw notPending(before.step());
         }
-        if (current == null) {
+        if (before.step() == OnboardingStep.NOT_OPEN || current == null) {
             throw new ProblemException(ProblemType.STUDY_NOT_OPEN);
         }
         if (!current.version().equals(version)) {

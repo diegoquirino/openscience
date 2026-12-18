@@ -61,7 +61,8 @@ public class BlockSizeController {
     }
 
     @PutMapping(path = "/block-size", version = "v1", consumes = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Set items per rater (5, 10, 15, 20, 25 or 30); existing blocks are unchanged")
+    @Operation(
+            summary = "Set items per rater (5, 10, 15, 20, 25 or 30); optionally recalculate unlabeled items")
     @ApiResponse(
             responseCode = "200",
             content = @Content(
@@ -77,11 +78,17 @@ public class BlockSizeController {
             responseCode = "403",
             content = @Content(mediaType = PROBLEM_JSON, schema = @Schema(implementation = ProblemDetailsSchema.class)))
     public BlockSizeModel put(@RequestBody BlockSizeRequest body) {
-        return model(blockSize.save(body == null ? null : body.blockSize()));
+        boolean recalculate = body != null && Boolean.TRUE.equals(body.recalculateUnlabeled());
+        var saved = blockSize.save(body == null ? null : body.blockSize(), recalculate);
+        return model(saved.blockSize(), saved.recalculatedItemCount(), saved.createdBlockCount());
     }
 
     private BlockSizeModel model(int size) {
-        BlockSizeModel model = new BlockSizeModel(size);
+        return model(size, null, null);
+    }
+
+    private BlockSizeModel model(int size, Integer recalculatedItemCount, Integer createdBlockCount) {
+        BlockSizeModel model = new BlockSizeModel(size, recalculatedItemCount, createdBlockCount);
         model.add(Affordances.of(Link.of(BLOCK_SIZE))
                 .afford(HttpMethod.PUT)
                 .withInput(BlockSizeRequest.class)

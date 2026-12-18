@@ -35,7 +35,8 @@ class EntryPointTest extends ApiTestBase {
     @ParameterizedTest
     @ValueSource(strings = {
         "vd:me", "vd:batches", "vd:exports", "vd:dashboard", "vd:participants", "vd:email-settings",
-        "vd:system-order", "vd:block-size", "vd:label-preview", "vd:onboarding", "vd:consent-form", "vd:next-task"
+        "vd:system-order", "vd:block-size", "vd:study-open", "vd:label-preview", "vd:onboarding", "vd:consent-form",
+        "vd:next-task"
     })
     void noAdministrativeOrParticipantLinkForAVisitor(String rel) {
         entryPoint().then().body("_links", not(hasKey(rel)));
@@ -91,13 +92,15 @@ class EntryPointTest extends ApiTestBase {
                 .body("_links.keySet()", containsInAnyOrder(
                         "self", "curies", "vd:session", "vd:me", "vd:sign-out",
                         "vd:batches", "vd:request-preview", "vd:exports", "vd:dashboard", "vd:participants",
-                        "vd:email-settings", "vd:system-order", "vd:block-size", "vd:label-preview", "vd:study-phase"))
+                        "vd:email-settings", "vd:system-order", "vd:block-size", "vd:study-open", "vd:label-preview",
+                        "vd:study-phase"))
                 .body("_links.'vd:me'.href", equalTo("/api/v1/administrator/me"))
                 .body("_links.'vd:dashboard'.href", equalTo("/api/v1/dashboard"))
                 .body("_links.'vd:participants'.href", equalTo("/api/v1/participants"))
                 .body("_links.'vd:email-settings'.href", equalTo("/api/v1/administrator/email-settings"))
                 .body("_links.'vd:system-order'.href", equalTo("/api/v1/administrator/system-order"))
                 .body("_links.'vd:block-size'.href", equalTo("/api/v1/administrator/block-size"))
+                .body("_links.'vd:study-open'.href", equalTo("/api/v1/administrator/study-open"))
                 .body("_links.'vd:label-preview'.href", equalTo("/api/v1/administrator/label-preview"))
                 .body("_links.'vd:batches'.href", equalTo("/api/v1/batches"))
                 .body("_links.'vd:request-preview'.href", equalTo("/api/v1/batches/previews"))
@@ -118,7 +121,7 @@ class EntryPointTest extends ApiTestBase {
             "sign-in", "session", "sign-out", "me", "batches", "request-preview", "study-phase", "confirm",
             "next-task", "reserve", "save-response", "submit", "items", "review", "onboarding", "consent-form",
             "consent-text", "consent", "skill", "screening", "screening-example", "exports", "export-wide", "export-long",
-            "email-settings", "email-template", "system-order", "block-size", "label-preview",
+            "email-settings", "email-template", "system-order", "block-size", "study-open", "label-preview",
     })
     void curieDocumentsTheAccessRelations(String rel) {
         request().get("/api/v1/rels/" + rel)

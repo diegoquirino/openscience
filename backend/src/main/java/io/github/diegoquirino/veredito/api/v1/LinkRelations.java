@@ -138,6 +138,11 @@ public final class LinkRelations {
             "Items per rater for future imports (5, 10, 15, 20, 25 or 30); PUT replaces the value (spec 054).",
             HttpMethod.GET,
             "/swagger-ui.html#/Administration");
+    public static final Relation STUDY_OPEN = new Relation(
+            "study-open",
+            "Whether the study is open for TCLE and labeling; PUT sets the flag (spec 058).",
+            HttpMethod.GET,
+            "/swagger-ui.html#/Administration");
     public static final Relation LABEL_PREVIEW = new Relation(
             "label-preview",
             "Per-system lean preview of rater 1 and rater 2 final classifications (spec 056).",
@@ -152,7 +157,7 @@ public final class LinkRelations {
             CONSENT_TEXT, CONSENT, SKILL, ORGANIZATION_SUGGESTIONS, SCREENING, SCREENING_EXAMPLE, EXPORTS,
             EXPORT_WIDE, EXPORT_LONG,
             EXPORT_COMPLETO, EXPORT_RATER1, EXPORT_RATER2, DASHBOARD, PARTICIPANTS, ANONYMIZE, EMAIL_SETTINGS,
-            EMAIL_TEMPLATE, SYSTEM_ORDER, BLOCK_SIZE, LABEL_PREVIEW
+            EMAIL_TEMPLATE, SYSTEM_ORDER, BLOCK_SIZE, STUDY_OPEN, LABEL_PREVIEW
         }) {
             BY_NAME.put(relation.name(), relation);
         }

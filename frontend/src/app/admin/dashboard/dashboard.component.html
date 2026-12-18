@@ -39,6 +39,26 @@
     </a>
   </nav>
 
+  <section class="page-panel study-open-panel" data-testid="dashboard-study-open">
+    <h2 class="section-title">
+      <mat-icon class="section-title-icon" fontSet="material-symbols-outlined" aria-hidden="true">lock_open</mat-icon>
+      <span i18n="@@dashboard.studyOpen.title">Study open</span>
+    </h2>
+    <p class="hint" i18n="@@dashboard.studyOpen.hint">
+      When off, participants can still complete their profile. Consent (TCLE) and labeling stay closed until you open
+      the study.
+    </p>
+    <mat-slide-toggle
+      color="primary"
+      [(ngModel)]="studyOpen"
+      [disabled]="studyOpenBusy() || !studyOpenResource()"
+      (change)="onStudyOpenChange($event.checked)"
+      data-testid="dashboard-study-open-toggle"
+    >
+      <span i18n="@@dashboard.studyOpen.toggle">Open the study for consent and labeling</span>
+    </mat-slide-toggle>
+  </section>
+
   <div class="toolbar">
     <button
       type="button"

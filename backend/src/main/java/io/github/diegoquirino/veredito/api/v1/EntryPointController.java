@@ -7,6 +7,7 @@ import static io.github.diegoquirino.veredito.api.ApiDocs.UNSUPPORTED_VERSION_EX
 
 import io.github.diegoquirino.veredito.access.VereditoPrincipal;
 import io.github.diegoquirino.veredito.api.ProblemDetailsSchema;
+import io.github.diegoquirino.veredito.config.StudyOpenService;
 import io.github.diegoquirino.veredito.config.SystemVersion;
 import io.github.diegoquirino.veredito.config.VereditoProperties;
 import io.github.diegoquirino.veredito.config.VereditoProperties.Environment;
@@ -41,6 +42,7 @@ public class EntryPointController {
     static final String EMAIL_SETTINGS = "/api/v1/administrator/email-settings";
     static final String SYSTEM_ORDER = "/api/v1/administrator/system-order";
     static final String BLOCK_SIZE = "/api/v1/administrator/block-size";
+    static final String STUDY_OPEN = "/api/v1/administrator/study-open";
     static final String LABEL_PREVIEW = "/api/v1/administrator/label-preview";
     static final String EXPORTS = "/api/v1/exports";
     static final String DASHBOARD = "/api/v1/dashboard";
@@ -59,18 +61,21 @@ public class EntryPointController {
     private final DatabaseStatus databaseStatus;
     private final EligibilityGate eligibilityGate;
     private final OnboardingService onboarding;
+    private final StudyOpenService studyOpen;
 
     public EntryPointController(
             SystemVersion systemVersion,
             VereditoProperties properties,
             DatabaseStatus databaseStatus,
             EligibilityGate eligibilityGate,
-            OnboardingService onboarding) {
+            OnboardingService onboarding,
+            StudyOpenService studyOpen) {
         this.systemVersion = systemVersion;
         this.properties = properties;
         this.databaseStatus = databaseStatus;
         this.eligibilityGate = eligibilityGate;
         this.onboarding = onboarding;
+        this.studyOpen = studyOpen;
     }
 
     @GetMapping(version = "v1")
@@ -87,7 +92,8 @@ public class EntryPointController {
                       eligible (current consent form accepted, skill answered, screening yes);
                     - administrator: self, curies, vd:session, vd:me (administrator profile), vd:sign-out, \
                       vd:batches, vd:request-preview, vd:exports, vd:dashboard, vd:participants, \
-                      vd:email-settings, vd:system-order, vd:block-size, vd:label-preview, vd:study-phase;
+                      vd:email-settings, vd:system-order, vd:block-size, vd:study-open, vd:label-preview, \
+                      vd:study-phase;
                     - database unavailable: self only, and available is false.
 
                     An invalid cookie never makes this operation answer 401. No administrative link is \
@@ -171,13 +177,14 @@ public class EntryPointController {
             model.add(Link.of(EMAIL_SETTINGS, LinkRelations.EMAIL_SETTINGS.curied()));
             model.add(Link.of(SYSTEM_ORDER, LinkRelations.SYSTEM_ORDER.curied()));
             model.add(Link.of(BLOCK_SIZE, LinkRelations.BLOCK_SIZE.curied()));
+            model.add(Link.of(STUDY_OPEN, LinkRelations.STUDY_OPEN.curied()));
             model.add(Link.of(LABEL_PREVIEW, LinkRelations.LABEL_PREVIEW.curied()));
             if (properties.environment() != Environment.STAGING) {
                 model.add(Link.of(STUDY_PHASE, LinkRelations.STUDY_PHASE.curied()));
             }
         } else if (caller.participantId() != null) {
             model.add(Link.of(ONBOARDING, LinkRelations.ONBOARDING.curied()));
-            if (onboarding.currentForm().isPresent()) {
+            if (studyOpen.current() && onboarding.currentForm().isPresent()) {
                 model.add(Link.of(CONSENT_FORM_CURRENT, LinkRelations.CONSENT_FORM.curied()));
             }
             if (eligibilityGate.isEligible(caller.participantId())) {

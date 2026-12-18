@@ -7,10 +7,13 @@ import { HalResource, Links } from '../../core/hal';
 export interface BlockSizeResource extends HalResource {
   blockSize: number;
   allowed: number[];
+  recalculatedItemCount?: number | null;
+  createdBlockCount?: number | null;
 }
 
 export interface BlockSizePayload {
   blockSize: number;
+  recalculateUnlabeled?: boolean;
 }
 
 /** Follows `vd:block-size` (spec 054). */

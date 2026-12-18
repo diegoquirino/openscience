@@ -48,6 +48,21 @@ public class ConfigRepository {
                 .update();
     }
 
+    /** Whether TCLE and labeling are open to profiled participants (spec 058). */
+    public boolean studyOpen() {
+        return Boolean.TRUE.equals(jdbc.sql("SELECT study_open FROM config WHERE id = 1")
+                .query(Boolean.class)
+                .single());
+    }
+
+    public void updateStudyOpen(boolean studyOpen, Instant now) {
+        jdbc.sql("""
+                        UPDATE config SET study_open = ?, updated_at = ?
+                        WHERE id = 1""")
+                .params(studyOpen, Timestamp.from(now))
+                .update();
+    }
+
     public int reservationMinutes() {
         return jdbc.sql("SELECT reservation_minutes FROM config WHERE id = 1")
                 .query(Integer.class)

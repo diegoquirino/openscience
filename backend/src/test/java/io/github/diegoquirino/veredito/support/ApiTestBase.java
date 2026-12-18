@@ -97,6 +97,8 @@ public abstract class ApiTestBase {
         clock.reset();
         mailSender.failing(false);
         resetConsentForms();
+        // Spec 058 defaults study_open to false; API tests open it so consent/labeling flows stay reachable.
+        jdbc.sql("UPDATE config SET study_open = TRUE WHERE id = 1").update();
         api = new RequestSpecBuilder()
                 .setPort(port)
                 .setAccept(HAL_FORMS)

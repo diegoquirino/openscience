@@ -11,8 +11,8 @@
     <span i18n="@@blockSize.title">Items per rater</span>
   </h1>
   <p class="page-intro" i18n="@@blockSize.intro">
-    Maximum number of items in each labeling block for future imports. Existing blocks are not resized. Choose 5, 10,
-    15, 20, 25 or 30.
+    Maximum number of items in each labeling block. Future imports use this size. When you save, you can also rebuild
+    blocks for items that still have no classification. Choose 5, 10, 15, 20, 25 or 30.
   </p>
 
   @if (loading()) {
@@ -30,6 +30,21 @@
           <mat-radio-button [value]="size" [attr.data-testid]="'block-size-' + size">{{ size }}</mat-radio-button>
         }
       </mat-radio-group>
+      <label class="recalculate">
+        <input
+          type="checkbox"
+          name="recalculateUnlabeled"
+          [(ngModel)]="recalculateUnlabeled"
+          data-testid="block-size-recalculate"
+        />
+        <span i18n="@@blockSize.recalculate"
+          >Recalculate blocks for items that still have no classification</span
+        >
+      </label>
+      <p class="hint" i18n="@@blockSize.recalculateHint">
+        Items with at least one draft or final label stay in their current block. Empty blocks from that move are
+        removed.
+      </p>
       <div class="actions">
         <button type="submit" mat-flat-button color="primary" [disabled]="busy()" data-testid="block-size-save">
           <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">save</mat-icon>

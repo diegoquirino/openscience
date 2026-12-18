@@ -57,7 +57,7 @@ class MigrationTest {
                         WHERE success = 1 AND version IS NOT NULL ORDER BY installed_rank""")
                 .query(String.class).list();
         assertThat(versions).containsExactly(
-                "1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "13", "14", "15", "16");
+                "1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "13", "14", "15", "16", "17");
     }
 
     @Test
@@ -133,7 +133,8 @@ class MigrationTest {
                 .containsEntry("reservation_minutes", 20)
                 .containsEntry("block_size", 10)
                 .containsEntry("daily_email_limit", 450)
-                .containsEntry("study_phase", "pilot");
+                .containsEntry("study_phase", "pilot")
+                .containsEntry("study_open", false);
         assertThat(config.get("admin_preferred_language")).isNull();
         assertThat(config.get("study_phase_changed_at")).isNull();
         assertThat(count("SELECT COUNT(*) FROM config")).isEqualTo(1);
