@@ -128,6 +128,22 @@ export class LabelService {
   }
 
   /**
+   * Saves `body` as the draft of `position` when the item offers `vd:save-response`.
+   * Used when the rater leaves an item or reaches confirmation (spec 061).
+   */
+  saveDraftAt(taskId: number, position: number, body: SaveResponseBody): Observable<TaskBody> {
+    return this.getItem(taskId, position).pipe(
+      switchMap((item) => {
+        const href = Links.of(item).href('save-response');
+        if (!href) {
+          throw new Error('vd:save-response missing');
+        }
+        return this.saveResponse(href, body);
+      }),
+    );
+  }
+
+  /**
    * The next position without a draft, looking after `after` first and wrapping around; `null`
    * when every item has one (the task then goes to review). Use `after = 0` to start at the top.
    */

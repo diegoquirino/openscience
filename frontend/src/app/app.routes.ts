@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { administratorOnly, participantOnly, signedInOnly, visitorOnly } from './core/guards';
 import { onboardingStep, participationOnly } from './core/onboarding-guards';
+import { persistItemBeforeLeave } from './label/item/item-leave.guard';
 import { HomeComponent } from './home/home.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 
@@ -68,6 +69,7 @@ export const routes: Routes = [
   {
     path: 'label/items/:position',
     canActivate: [participantOnly, participationOnly],
+    canDeactivate: [persistItemBeforeLeave],
     loadComponent: () => import('./label/item/item.component').then((m) => m.LabelItemComponent),
   },
   {

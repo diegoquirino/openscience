@@ -4,8 +4,16 @@ import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { switchMap } from 'rxjs';
-import { changeImpactLabel, maintenanceOperationLabel } from '../../core/labels/response-labels';
+import { Observable, concatMap, defaultIfEmpty, from, last, map, of, switchMap, tap } from 'rxjs';
+import { LanguageService } from '../../core/language.service';
+import {
+  changeImpactLabel,
+  isChangeImpact,
+  isMaintenanceOperation,
+  maintenanceOperationLabel,
+} from '../../core/labels/response-labels';
+import { isAllowedPair } from '../../core/labels/impact-operation-pairs';
+import { unsavedKey } from '../unsaved-key';
 import { problemMessage, problemOf, problemSlug, unexpectedErrorMessage } from '../../core/problem-messages';
 import { ToastService } from '../../core/toast.service';
 import { ItemBody, LabelService, NoActiveTaskError, TaskBody } from '../label.service';
@@ -162,6 +170,7 @@ import { ItemBody, LabelService, NoActiveTaskError, TaskBody } from '../label.se
 })
 export class LabelReviewComponent implements OnInit {
   private readonly labels = inject(LabelService);
+  private readonly language = inject(LanguageService);
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
 
@@ -186,7 +195,10 @@ export class LabelReviewComponent implements OnInit {
     this.task.set(null);
     this.labels
       .currentTask()
-      .pipe(switchMap((current) => this.labels.loadDraftsForReview(current.id)))
+      .pipe(
+        switchMap((current) => this.persistUnsavedAnswers(current)),
+        switchMap((current) => this.labels.loadDraftsForReview(current.id)),
+      )
       .subscribe({
         next: ({ task, items }) => {
           this.task.set(task);
@@ -221,6 +233,47 @@ export class LabelReviewComponent implements OnInit {
         this.toast.error(problemMessage(problem) ?? unexpectedErrorMessage());
       },
     });
+  }
+
+  /**
+   * Spec 061: reaching confirmation stores every complete unsaved answer as a draft.
+   * Submit stays the later action that makes the block final.
+   */
+  private persistUnsavedAnswers(task: TaskBody): Observable<TaskBody> {
+    const positions = Array.from({ length: Math.max(0, task.size) }, (_, i) => i + 1);
+    return from(positions).pipe(
+      concatMap((position) => {
+        const key = unsavedKey(task.id, position);
+        const unsaved = this.language.peekUnsaved(key);
+        if (!unsaved) {
+          return of(task);
+        }
+        const impact = unsaved['impact'];
+        const operation = unsaved['operation'];
+        const comment = unsaved['comment'] ?? '';
+        if (
+          !isChangeImpact(impact) ||
+          !isMaintenanceOperation(operation) ||
+          !isAllowedPair(impact, operation) ||
+          comment.length > 1000
+        ) {
+          return of(task);
+        }
+        return this.labels
+          .saveDraftAt(task.id, position, {
+            changeImpact: impact,
+            maintenanceOperation: operation,
+            comment: comment.length > 0 ? comment : null,
+          })
+          .pipe(
+            tap(() => this.language.clearUnsaved(key)),
+            map(() => task),
+          );
+      }),
+      last(),
+      defaultIfEmpty(task),
+      map(() => task),
+    );
   }
 
   private failLoading(error: unknown): void {

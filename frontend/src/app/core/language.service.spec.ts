@@ -98,6 +98,7 @@ describe('LanguageService', () => {
     const language = TestBed.inject(LanguageService);
     await harness.navigateByUrl('/participate');
     language.switchTo('es-ES').subscribe();
+    expect(language.peekUnsaved('/participate')).toEqual({ name: 'Ana', email: 'ana@example.com' });
     expect(language.takeUnsaved('/participate')).toEqual({ name: 'Ana', email: 'ana@example.com' });
     expect(language.takeUnsaved('/participate')).toBeUndefined();
   });

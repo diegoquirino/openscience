@@ -5,7 +5,9 @@ import { provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { PROBLEM_TYPE_PREFIX } from '../../core/problem-messages';
 import { ToastService } from '../../core/toast.service';
+import { LanguageService } from '../../core/language.service';
 import { ItemBody, LabelService, TaskBody } from '../label.service';
+import { unsavedKey } from '../unsaved-key';
 import { LabelReviewComponent } from './review.component';
 
 const task: TaskBody = {
@@ -44,6 +46,9 @@ const answered = (position: number, comment: string | null) =>
 
 describe('LabelReviewComponent', () => {
   const submit = vi.fn();
+  const peekUnsaved = vi.fn();
+  const clearUnsaved = vi.fn();
+  const saveDraftAt = vi.fn();
 
   function create(items: ItemBody[]) {
     TestBed.configureTestingModule({
@@ -59,8 +64,13 @@ describe('LabelReviewComponent', () => {
             task: signal(task),
             currentTask: () => of(task),
             loadDraftsForReview: () => of({ task, items }),
+            saveDraftAt,
             submit,
           },
+        },
+        {
+          provide: LanguageService,
+          useValue: { peekUnsaved, clearUnsaved },
         },
       ],
     });
@@ -69,7 +79,11 @@ describe('LabelReviewComponent', () => {
     return fixture;
   }
 
-  beforeEach(() => vi.resetAllMocks());
+  beforeEach(() => {
+    vi.resetAllMocks();
+    peekUnsaved.mockReturnValue(undefined);
+    saveDraftAt.mockReturnValue(of(task));
+  });
 
   it('lists every item with impact, operation, comment and an edit link', async () => {
     const fixture = create([answered(1, 'because'), answered(2, null)]);
@@ -127,6 +141,22 @@ describe('LabelReviewComponent', () => {
     fixture.componentInstance['submit']();
 
     expect(navigate).toHaveBeenCalledWith(['/label/items', 2]);
+  });
+
+  it('persists a complete unsaved answer when confirmation opens (spec 061)', async () => {
+    peekUnsaved.mockImplementation((key: string) =>
+      key === unsavedKey(41, 2) ? { impact: 'HIGH', operation: 'UPDATE', comment: 'edited' } : undefined,
+    );
+    const fixture = create([answered(1, null), answered(2, 'old')]);
+    await fixture.whenStable();
+
+    expect(saveDraftAt).toHaveBeenCalledWith(41, 2, {
+      changeImpact: 'HIGH',
+      maintenanceOperation: 'UPDATE',
+      comment: 'edited',
+    });
+    expect(clearUnsaved).toHaveBeenCalledWith(unsavedKey(41, 2));
+    expect(fixture.componentInstance['items']().length).toBe(2);
   });
 
   it('shows the message of a reservation that ran out', async () => {

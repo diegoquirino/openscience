@@ -84,7 +84,7 @@ describe('LabelItemComponent', () => {
             cancel,
           },
         },
-        { provide: LanguageService, useValue: { takeUnsaved, clearUnsaved, keepOnSwitch } },
+        { provide: LanguageService, useValue: { takeUnsaved, clearUnsaved, keepOnSwitch, saveUnsaved: vi.fn(), peekUnsaved: vi.fn() } },
         { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ position: '2' })) } },
       ],
     });
@@ -623,6 +623,26 @@ describe('LabelItemComponent', () => {
     expect(clearUnsaved).not.toHaveBeenCalled();
   });
 
+  it('saves a complete answer when leaving the item (spec 061)', async () => {
+    saveResponse.mockReturnValue(of({ ...task, answeredCount: 1 }));
+    const fixture = create({
+      draft: { changeImpact: 'LOW', maintenanceOperation: 'KEEP', comment: null, language: 'pt-BR' },
+    });
+    await fixture.whenStable();
+
+    let allowed: boolean | undefined;
+    fixture.componentInstance.persistBeforeLeave().subscribe((value) => {
+      allowed = value;
+    });
+
+    expect(saveResponse).toHaveBeenCalledWith('/api/v1/tasks/41/responses/9002', {
+      changeImpact: 'LOW',
+      maintenanceOperation: 'KEEP',
+      comment: null,
+    });
+    expect(allowed).toBe(true);
+  });
+
   it('goes to the review when no item is pending', async () => {
     saveResponse.mockReturnValue(of({ ...task, answeredCount: 3 }));
     nextPending.mockReturnValue(of(null));
@@ -637,14 +657,17 @@ describe('LabelItemComponent', () => {
     expect(navigate).toHaveBeenCalledWith(['/label/review']);
   });
 
-  it('renders six expandable panels with Test suite collapsed by default', async () => {
+  it('renders five expandable panels with Test suite collapsed by default and floating actions', async () => {
     const fixture = create();
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const panels = root.querySelectorAll('mat-expansion-panel');
-    expect(panels.length).toBe(6);
+    expect(panels.length).toBe(5);
     expect(root.querySelector('[data-testid="panel-change"]')).not.toBeNull();
-    expect(root.querySelector('[data-testid="panel-actions"]')).not.toBeNull();
+    const actions = root.querySelector('[data-testid="panel-actions"]');
+    expect(actions).not.toBeNull();
+    expect(actions?.classList.contains('actions-float')).toBe(true);
+    expect(actions?.querySelector('button[type=submit]')).not.toBeNull();
     const suite = root.querySelector('[data-testid="panel-tests"]');
     expect(suite).not.toBeNull();
     expect(suite?.classList.contains('mat-expanded')).toBe(false);

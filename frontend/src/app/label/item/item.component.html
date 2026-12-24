@@ -318,51 +318,43 @@
           </mat-form-field>
         </mat-expansion-panel>
 
-        <mat-expansion-panel expanded data-testid="panel-actions">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
-              <mat-icon class="panel-title-icon" fontSet="material-symbols-outlined" aria-hidden="true"
-                >play_arrow</mat-icon
-              >
-              <span i18n="@@label.item.panel.actions">Actions</span>
-            </mat-panel-title>
-          </mat-expansion-panel-header>
+      </mat-accordion>
 
-          @if (blockLost()) {
-            <a mat-stroked-button class="new-block" routerLink="/label">
-              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">refresh</mat-icon>
-              <span i18n="@@label.retry">Try again</span>
+      <div class="actions-float" data-testid="panel-actions">
+        @if (blockLost()) {
+          <a mat-stroked-button class="new-block" routerLink="/label">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">refresh</mat-icon>
+            <span i18n="@@label.retry">Try again</span>
+          </a>
+        }
+
+        <div class="actions">
+          @if (previousPosition(); as previous) {
+            <a mat-stroked-button [routerLink]="['/label/items', previous]">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_back</mat-icon>
+              <span i18n="@@label.item.back">Back</span>
             </a>
           }
-
-          <div class="actions">
-            @if (previousPosition(); as previous) {
-              <a mat-stroked-button [routerLink]="['/label/items', previous]">
-                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_back</mat-icon>
-                <span i18n="@@label.item.back">Back</span>
-              </a>
-            }
-            <button mat-flat-button type="submit" [disabled]="!canContinue()">
-              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_forward</mat-icon>
-              <span i18n="@@label.item.continue">Continue</span>
-            </button>
-            <button
-              mat-stroked-button
-              type="button"
-              class="cancel-block"
-              data-testid="cancel-block"
-              [disabled]="cancelling()"
-              (click)="cancelBlock()"
-            >
-              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cancel</mat-icon>
-              <span i18n="@@label.item.cancel">Cancel</span>
-            </button>
-            @if (saving() || cancelling()) {
-              <mat-spinner diameter="24"></mat-spinner>
-            }
-          </div>
-        </mat-expansion-panel>
-      </mat-accordion>
+          <button mat-flat-button type="submit" [disabled]="!canContinue()">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_forward</mat-icon>
+            <span i18n="@@label.item.continue">Continue</span>
+          </button>
+          <button
+            mat-stroked-button
+            type="button"
+            class="cancel-block"
+            data-testid="cancel-block"
+            [disabled]="cancelling()"
+            (click)="cancelBlock()"
+          >
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">cancel</mat-icon>
+            <span i18n="@@label.item.cancel">Cancel</span>
+          </button>
+          @if (saving() || cancelling()) {
+            <mat-spinner diameter="24"></mat-spinner>
+          }
+        </div>
+      </div>
     </form>
   } @else {
     <button mat-flat-button type="button" (click)="retry()">

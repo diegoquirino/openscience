@@ -96,11 +96,22 @@ export class LanguageService {
     sessionStorage.setItem(UNSAVED_PREFIX + route, JSON.stringify(values));
   }
 
+  /** The unsaved values of `route`, left in storage. */
+  peekUnsaved(route: string): UnsavedValues | undefined {
+    return this.readUnsaved(route, false);
+  }
+
   /** The unsaved values of `route`, removed from storage as they are read. */
   takeUnsaved(route: string): UnsavedValues | undefined {
+    return this.readUnsaved(route, true);
+  }
+
+  private readUnsaved(route: string, consume: boolean): UnsavedValues | undefined {
     const key = UNSAVED_PREFIX + route;
     const raw = sessionStorage.getItem(key);
-    sessionStorage.removeItem(key);
+    if (consume) {
+      sessionStorage.removeItem(key);
+    }
     if (!raw) {
       return undefined;
     }

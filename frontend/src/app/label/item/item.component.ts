@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatRadioModule } from '@angular/material/radio';
-import { Subscription, map, switchMap } from 'rxjs';
+import { Observable, Subscription, catchError, map, of, switchMap, tap } from 'rxjs';
 import { LanguageService } from '../../core/language.service';
 import {
   CHANGE_IMPACTS,
@@ -44,6 +44,7 @@ import {
   operationStatement,
   precedenceIntro,
 } from '../../core/labels/question-texts';
+import { unsavedKey } from '../unsaved-key';
 import { ItemClock } from './item-clock';
 import { ItemProgressComponent } from './item-progress.component';
 import { editHighlightMode } from './edit-highlight';
@@ -70,10 +71,7 @@ const FULL_SCREEN_DIALOG: MatDialogConfig = {
   panelClass: 'usecase-dialog-full',
 };
 
-/** Key of the unsaved choices of one item (FR-016, FR-078): task and position. */
-export function unsavedKey(taskId: number, position: number): string {
-  return `label-item:${taskId}:${position}`;
-}
+export { unsavedKey };
 
 /** Rich item screen of spec 008 (the simple screen of spec 007 stored the same codes and fields). */
 @Component({
@@ -104,6 +102,8 @@ export class LabelItemComponent {
   private readonly dialog = inject(MatDialog);
   private readonly breakpoints = inject(BreakpointObserver);
   private loading: Subscription | undefined;
+  private skipPersistOnLeave = false;
+  private persistedOnLeave = false;
 
   protected readonly commentMax = COMMENT_MAX_LENGTH;
   protected readonly impacts = CHANGE_IMPACTS;
@@ -155,13 +155,30 @@ export class LabelItemComponent {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.loading?.unsubscribe());
+    inject(DestroyRef).onDestroy(() => {
+      this.loading?.unsubscribe();
+      this.stashUnsavedIfNeeded();
+    });
     this.route.paramMap
       .pipe(
         map((params) => Number(params.get('position'))),
         takeUntilDestroyed(),
       )
-      .subscribe((position) => this.load(position));
+      .subscribe((position) => this.leaveThenLoad(position));
+  }
+
+  /** Saves a complete answer of the item on screen before another item is shown (spec 061). */
+  private leaveThenLoad(position: number): void {
+    const current = this.item();
+    if (current && current.position !== position && Number.isInteger(position) && position >= 1) {
+      this.persistBeforeLeave().subscribe((ok) => {
+        if (ok) {
+          this.load(position);
+        }
+      });
+      return;
+    }
+    this.load(position);
   }
 
   protected load(position: number): void {
@@ -293,6 +310,7 @@ export class LabelItemComponent {
       return;
     }
     this.cancelling.set(true);
+    this.skipPersistOnLeave = true;
     this.labels.cancel(task).subscribe({
       next: () => {
         this.cancelling.set(false);
@@ -303,6 +321,7 @@ export class LabelItemComponent {
       },
       error: (error: unknown) => {
         this.cancelling.set(false);
+        this.skipPersistOnLeave = false;
         this.toast.error(this.messageOf(error));
       },
     });
@@ -338,6 +357,7 @@ export class LabelItemComponent {
       .subscribe({
         next: (next) => {
           this.saving.set(false);
+          this.persistedOnLeave = true;
           void this.router.navigate(next === null ? ['/label/review'] : ['/label/items', next]);
         },
         error: (error: unknown) => {
@@ -352,7 +372,79 @@ export class LabelItemComponent {
       });
   }
 
+  /**
+   * Spec 061: a complete answer is stored as a draft when the rater leaves the item, including
+   * when they return to confirmation. Incomplete answers stay on the page, as before.
+   */
+  persistBeforeLeave(): Observable<boolean> {
+    if (this.skipPersistOnLeave || this.persistedOnLeave || this.cancelling() || this.blockLost()) {
+      return of(true);
+    }
+    const item = this.item();
+    const impact = this.impact();
+    const operation = this.operation();
+    if (
+      !item ||
+      !impact ||
+      !operation ||
+      !isAllowedPair(impact, operation) ||
+      this.comment().length > COMMENT_MAX_LENGTH
+    ) {
+      return of(true);
+    }
+    const href = Links.of(item).href('save-response');
+    if (!href) {
+      this.toast.error(unexpectedErrorMessage());
+      return of(false);
+    }
+    this.saving.set(true);
+    const position = item.position;
+    return this.labels
+      .saveResponse(href, {
+        changeImpact: impact,
+        maintenanceOperation: operation,
+        comment: this.comment().length > 0 ? this.comment() : null,
+      })
+      .pipe(
+        tap((task) => {
+          this.language.clearUnsaved(unsavedKey(task.id, position));
+          this.persistedOnLeave = true;
+          this.saving.set(false);
+        }),
+        map(() => true),
+        catchError((error: unknown) => {
+          this.saving.set(false);
+          this.blockLost.set(
+            problemSlug(problemOf(error)) === 'reservation-expired' ||
+              (error instanceof HttpErrorResponse && error.status === 404),
+          );
+          this.toast.error(this.messageOf(error));
+          return of(false);
+        }),
+      );
+  }
+
+  /** Keeps a complete answer in the tab if the route guard did not store it (spec 061). */
+  private stashUnsavedIfNeeded(): void {
+    if (this.skipPersistOnLeave || this.persistedOnLeave || this.cancelling() || this.blockLost()) {
+      return;
+    }
+    const item = this.item();
+    const impact = this.impact();
+    const operation = this.operation();
+    if (!item || !impact || !operation || !isAllowedPair(impact, operation)) {
+      return;
+    }
+    const taskId = this.labels.task()?.id ?? 0;
+    this.language.saveUnsaved(unsavedKey(taskId, item.position), {
+      impact,
+      operation,
+      comment: this.comment(),
+    });
+  }
+
   private show(item: ItemBody): void {
+    this.persistedOnLeave = false;
     this.item.set(item);
     const taskId = this.labels.task()?.id ?? 0;
     const key = unsavedKey(taskId, item.position);
