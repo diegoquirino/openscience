@@ -43,7 +43,7 @@ import { ItemBody, LabelService, NoActiveTaskError, TaskBody } from '../label.se
             (click)="submit()"
           >
             <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">send</mat-icon>
-            <span i18n="@@label.review.submit">Submit answers: the entered answers only count for real to finish 1 task of {{ classificationCount() }} classifications if you confirm the send by clicking this button</span>
+            <span i18n="@@label.review.submit">[CLICK HERE!] TO FINISH THIS BLOCK OF CLASSIFICATIONS!</span>
           </button>
           @if (submitting()) {
             <mat-spinner diameter="24"></mat-spinner>
@@ -216,8 +216,6 @@ export class LabelReviewComponent implements OnInit {
   protected readonly items = signal<ItemBody[]>([]);
   /** Position of the first item without a draft, or `null` when every item has one. */
   protected readonly firstPending = computed(() => this.items().find((item) => item.draft === null)?.position ?? null);
-  /** Classification count of the held task (block size), shown as X on the send button. */
-  protected readonly classificationCount = computed(() => this.task()?.size ?? this.items().length);
   protected readonly sendDisabled = computed(
     () => this.firstPending() !== null || this.submitting() || this.expired(),
   );

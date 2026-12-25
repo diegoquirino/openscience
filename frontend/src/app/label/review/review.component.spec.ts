@@ -103,9 +103,7 @@ describe('LabelReviewComponent', () => {
     expect(send.classList.contains('send-confirm')).toBe(true);
     const intro = root.querySelector('p.intro');
     expect(intro?.nextElementSibling?.querySelector('button.submit')).toBe(send);
-    expect(send.textContent).toContain('2');
-    expect(send.textContent).toContain('classifications');
-    expect(send.textContent).toContain('clicking this button');
+    expect(send.textContent).toContain('[CLICK HERE!] TO FINISH THIS BLOCK OF CLASSIFICATIONS!');
   });
 
   it('disables Submit and points to the first pending item when an item has no draft', async () => {

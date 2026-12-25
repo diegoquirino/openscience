@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class SystemVersion {
 
-    static final String FALLBACK = "1.2.0+dev";
+    static final String FALLBACK = "1.2.1+dev";
 
     private final String value;
 
