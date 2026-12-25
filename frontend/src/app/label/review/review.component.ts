@@ -31,7 +31,24 @@ import { ItemBody, LabelService, NoActiveTaskError, TaskBody } from '../label.se
       @if (busy()) {
         <mat-spinner diameter="40"></mat-spinner>
       } @else if (task()) {
-        <p i18n="@@label.review.intro">Check your answers. Open an item to change it, then submit the block.</p>
+        <p class="intro" i18n="@@label.review.intro">Check your answers. Open an item to change it, then submit the block.</p>
+
+        <div class="send-row">
+          <button
+            mat-flat-button
+            type="button"
+            class="submit send-confirm"
+            data-testid="review-send"
+            [disabled]="sendDisabled()"
+            (click)="submit()"
+          >
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">send</mat-icon>
+            <span i18n="@@label.review.submit">Submit answers: the entered answers only count for real to finish 1 task of {{ classificationCount() }} classifications if you confirm the send by clicking this button</span>
+          </button>
+          @if (submitting()) {
+            <mat-spinner diameter="24"></mat-spinner>
+          }
+        </div>
 
         <ol class="items">
           @for (item of items(); track item.position) {
@@ -79,26 +96,6 @@ import { ItemBody, LabelService, NoActiveTaskError, TaskBody } from '../label.se
               <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">arrow_forward</mat-icon>
               <span i18n="@@label.review.firstPending">Go to the first pending item</span>
             </a>
-            <button mat-flat-button type="button" class="submit" disabled>
-              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">send</mat-icon>
-              <span i18n="@@label.review.submit">Submit block</span>
-            </button>
-          </div>
-        } @else {
-          <div class="actions">
-            <button
-              mat-flat-button
-              type="button"
-              class="submit"
-              [disabled]="submitting() || expired()"
-              (click)="submit()"
-            >
-              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">send</mat-icon>
-              <span i18n="@@label.review.submit">Submit block</span>
-            </button>
-            @if (submitting()) {
-              <mat-spinner diameter="24"></mat-spinner>
-            }
           </div>
         }
       } @else {
@@ -115,6 +112,41 @@ import { ItemBody, LabelService, NoActiveTaskError, TaskBody } from '../label.se
       gap: 1rem;
       justify-items: start;
       padding: 1.5rem 0;
+    }
+    .intro {
+      margin: 0;
+    }
+    .send-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+    .submit.send-confirm {
+      height: auto;
+      min-height: 3rem;
+      max-width: 42rem;
+      width: 100%;
+      padding: 0.75rem 1.1rem;
+      background-color: #1b7a3a;
+      color: #fff;
+      --mdc-filled-button-container-color: #1b7a3a;
+      --mdc-filled-button-label-text-color: #fff;
+      --mat-filled-button-state-layer-color: #fff;
+      --mat-filled-button-ripple-color: color-mix(in srgb, #fff 18%, transparent);
+    }
+    .submit.send-confirm:disabled {
+      background-color: color-mix(in srgb, #1b7a3a 38%, #fff);
+      color: color-mix(in srgb, #fff 82%, #1b7a3a);
+      --mdc-filled-button-disabled-container-color: color-mix(in srgb, #1b7a3a 38%, #fff);
+      --mdc-filled-button-disabled-label-text-color: color-mix(in srgb, #1a3d24 70%, #fff);
+    }
+    .submit.send-confirm .mdc-button__label,
+    .submit.send-confirm span {
+      white-space: normal;
+      text-align: start;
+      line-height: 1.35;
     }
     .items {
       list-style: none;
@@ -184,6 +216,11 @@ export class LabelReviewComponent implements OnInit {
   protected readonly items = signal<ItemBody[]>([]);
   /** Position of the first item without a draft, or `null` when every item has one. */
   protected readonly firstPending = computed(() => this.items().find((item) => item.draft === null)?.position ?? null);
+  /** Classification count of the held task (block size), shown as X on the send button. */
+  protected readonly classificationCount = computed(() => this.task()?.size ?? this.items().length);
+  protected readonly sendDisabled = computed(
+    () => this.firstPending() !== null || this.submitting() || this.expired(),
+  );
 
   ngOnInit(): void {
     this.load();
@@ -191,7 +228,7 @@ export class LabelReviewComponent implements OnInit {
 
   protected load(): void {
     this.busy.set(true);
-        this.expired.set(false);
+    this.expired.set(false);
     this.task.set(null);
     this.labels
       .currentTask()
@@ -211,11 +248,11 @@ export class LabelReviewComponent implements OnInit {
 
   protected submit(): void {
     const task = this.task();
-    if (!task || this.submitting()) {
+    if (!task || this.sendDisabled()) {
       return;
     }
     this.submitting.set(true);
-        this.labels.submit(task).subscribe({
+    this.labels.submit(task).subscribe({
       next: (done) => {
         this.submitting.set(false);
         void this.router.navigate(['/label/done'], {

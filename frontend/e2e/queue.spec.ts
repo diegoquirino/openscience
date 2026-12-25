@@ -151,7 +151,7 @@ test.describe('one participant labels blocks until none is left for them', () =>
     await expect(page).toHaveURL(/\/pt-BR\/label\/review$/);
     await expect(page.locator('li.item')).toHaveCount(held.size);
     await expect(page.locator('li.item.pending')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Enviar bloco' }).click();
+    await page.getByRole('button', { name: /Enviar respostas/ }).click();
 
     // Spec 042: one block per system — Minitest-only queue → none left for this rater.
     await expect(page).toHaveURL(/\/pt-BR\/label\/done\?outcome=none-available-for-you$/);

@@ -98,7 +98,14 @@ describe('LabelReviewComponent', () => {
     expect(rows[0].querySelector('.comment')?.textContent).toContain('because');
     expect(rows[1].querySelector('.comment')?.textContent).toContain('—');
     expect(rows[1].querySelector('a.edit')?.getAttribute('href')).toBe('/label/items/2');
-    expect((root.querySelector('button.submit') as HTMLButtonElement).disabled).toBe(false);
+    const send = root.querySelector('button.submit') as HTMLButtonElement;
+    expect(send.disabled).toBe(false);
+    expect(send.classList.contains('send-confirm')).toBe(true);
+    const intro = root.querySelector('p.intro');
+    expect(intro?.nextElementSibling?.querySelector('button.submit')).toBe(send);
+    expect(send.textContent).toContain('2');
+    expect(send.textContent).toContain('classifications');
+    expect(send.textContent).toContain('clicking this button');
   });
 
   it('disables Submit and points to the first pending item when an item has no draft', async () => {
